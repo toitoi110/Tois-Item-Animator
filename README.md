@@ -6,15 +6,12 @@ v1.7.3
 
 利用規約・注意事項（必ずお読みください）
 
-1. 二次配布の禁止
-   本プラグインデータの二次配布、無断転載、自作発言を固く禁じます。
+1. 本プラグインデータの二次配布、自作発言を固く禁じます。
 
-2. 免責事項
-   本プラグインの導入・使用により発生した、いかなる不具合や損害についても、製作者は責任を負いません。
+2. 本プラグインの導入・使用により発生した、いかなる不具合や損害についても、製作者は責任を負いません。
    必ず自己責任においてご使用ください。
 
-3. 改変について
-   個人的な用途でのコード改変は自由ですが、改変したものの配布は禁止します。
+3. 個人的な用途でのコード改変は自由ですが、改変したものの配布は禁止します。
 
 製作者
 toitoi110
@@ -44,17 +41,14 @@ give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={st
 
 ---
 
-Terms of Use & Important Notes (Please Read Carefully)
+Terms of Use and Important Notes (Please Read Carefully)
 
-1. Redistribution Prohibited
-Redistribution, unauthorized reuploading, or claiming this plugin data as your own work is strictly prohibited.
+1. Redistribution of this plugin’s data and claiming it as your own work are strictly prohibited.
 
-2. Disclaimer
-The developer assumes no responsibility for any issues, damages, or malfunctions caused by installing or using this plugin.
-Use this plugin at your own risk.
+2. The creator assumes no responsibility for any malfunctions or damages resulting from the installation or use of this plugin.
+   Please use this plugin at your own risk.
 
-3. Modifications
-You are free to modify the code for personal use. However, redistribution of modified versions is prohibited.
+3. You are free to modify the code for personal use, but distributing modified versions is prohibited.
 
 Author
 toitoi110
