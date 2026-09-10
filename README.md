@@ -1,6 +1,6 @@
 
 Toi's Item Animator
-v1.7
+v1.7.3
 
 ---
 
