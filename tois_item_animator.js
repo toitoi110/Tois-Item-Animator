@@ -2304,9 +2304,8 @@ void main() {
         const rootRestRotation = rootGroup?.mesh
             ? new THREE.Euler().copy(rootGroup.mesh.rotation)
             : new THREE.Euler(0, 0, 0);
-        const rootRestScale = rootGroup?.mesh
-            ? rootGroup.mesh.scale.clone()
-            : new THREE.Vector3(1, 1, 1);
+        // 3人称アニメーションではrootのscaleを常に1に固定（アニメーションによるスケール変化やt=0のスケール設定を無視）
+        const rootRestScale = new THREE.Vector3(1, 1, 1);
 
         for (let i = 0; i <= frameCount; i++) {
             const time = Math.min(i / fps, duration);
