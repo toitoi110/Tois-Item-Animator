@@ -2378,33 +2378,34 @@ void main() {
         }).init();
         handGroup.addTo(rootGroup);
 
-        // 右腕 (4x12x4, 肩ピボット: [-6, 22, 0])
+        // Tois Armory 標準中間サイズ腕: 1.75 x 2.0 x 6.0 (Z軸長、前方を向いた腕)
+        // 右腕 (ピボット: [2.5, 2, 0])
         const rightHand = new Group({
             name: 'right_hand',
-            origin: [-6, 22, 0]
+            origin: [2.5, 2, 0]
         }).init();
         rightHand.addTo(handGroup);
 
         const dummyRight = new Cube({
             name: 'dummy_right',
-            from: [-8, 12, -2],
-            to: [-4, 24, 2],
-            origin: [-6, 22, 0]
+            from: [1.625, 1, 0],
+            to: [3.375, 3, 6],
+            origin: [2.5, 2, 0]
         }).init();
         dummyRight.addTo(rightHand);
 
-        // 左腕 (4x12x4, 肩ピボット: [6, 22, 0])
+        // 左腕 (ピボット: [-2.5, 2, 0])
         const leftHand = new Group({
             name: 'left_hand',
-            origin: [6, 22, 0]
+            origin: [-2.5, 2, 0]
         }).init();
         leftHand.addTo(handGroup);
 
         const dummyLeft = new Cube({
             name: 'dummy_left',
-            from: [4, 12, -2],
-            to: [8, 24, 2],
-            origin: [6, 22, 0]
+            from: [-3.375, 1, 0],
+            to: [-1.625, 3, 6],
+            origin: [-2.5, 2, 0]
         }).init();
         dummyLeft.addTo(leftHand);
 
