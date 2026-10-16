@@ -1390,7 +1390,7 @@ void main() {
             }
 
             const file = files[i];
-            writeJsonFile(file.path, file.content);
+            writeJsonFile(file.path, file.content, file.isRawText);
 
             vue.current++;
             vue.message = file.name || path.basename(file.path);
@@ -4147,7 +4147,7 @@ void main() {
     /**
      * ファイルを書き込み
      */
-    function writeJsonFile(filePath, content) {
+    function writeJsonFile(filePath, content, isRawText = false) {
         const fs = require('fs');
         const path = require('path');
 
@@ -4156,8 +4156,12 @@ void main() {
             fs.mkdirSync(dir, { recursive: true });
         }
 
-        // Minify
-        fs.writeFileSync(filePath, JSON.stringify(content));
+        // RawTextまたはJSON
+        if (isRawText) {
+            fs.writeFileSync(filePath, content, 'utf8');
+        } else {
+            fs.writeFileSync(filePath, JSON.stringify(content), 'utf8');
+        }
     }
 
     /**
