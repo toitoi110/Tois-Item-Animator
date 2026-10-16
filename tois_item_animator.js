@@ -37,8 +37,17 @@
             'settings.fps.desc'                : 'アニメーションを何フレーム/秒に分割して出力するかを指定します。\n高いほど動きが滑らかになりますが、出力ファイル数・サイズが増加します。\n推奨: 20～30。',
             'settings.swap.label'              : 'スワップ時の手の振り',
             'settings.swap.desc'               : 'ONにすると、アイテムを切り替えた際にバニラの「手を下げて上げる」アニメーションが再生されます。\n通常は OFF にして、このプラグインで手の動きを完全に制御します。',
-            'settings.slim_wide.label'         : 'Wide/Slim 自動切替 (floats[1])',
-            'settings.slim_wide.desc'          : 'ONにすると、スキンの腕タイプ（Steve/Alex）に応じて手のモデルを自動切替します。\ncustom_model_data の floats[1] を使用します。\nOFFにすると常にWideモデルのみ使用し、floats[1] をアニメーションブレンディング等の別用途に開放できます。',
+            'settings.section.hand'            : '**腕モデル・バージョン設定**',
+            'settings.version.label'           : 'Minecraft Version',
+            'settings.version.desc'            : '出力対象のバージョン。26.3選択時のみバニラシェーダー腕が利用可能です。',
+            'settings.hand_mode.label'         : '腕モデルの出力',
+            'settings.hand_mode.desc'          : 'モデル内に腕用ダミーキューブが存在する場合の出力方法。\n「なし」にすると腕は一切出力されません（デフォルト）。\n「バニラシェーダー腕」は26.3選択時のみ利用可能です。',
+            'settings.hand_mode.none'          : 'なし（アイテムのみ・デフォルト）',
+            'settings.hand_mode.cube'          : '通常のキューブモデル',
+            'settings.hand_mode.shader'        : 'バニラシェーダー腕 (26.3限定)',
+            'settings.generate_arm_rig.label'  : '腕ダミーキューブの生成',
+            'settings.generate_arm_rig.btn'    : '＋ 腕ダミーをroot配下に生成',
+            'settings.generate_arm_rig.desc'   : 'root/配下に hand/right_hand, hand/left_hand と標準サイズ（4×12×4）のダミーキューブを自動配置します。',
             'settings.section.display'         : '**表示設定**',
             'settings.gui_light.label'         : 'GUIライト',
             'settings.gui_light.side'          : 'Side（横から照らす・デフォルト）',
@@ -114,6 +123,16 @@
             'settings.anim_info.tp3'           : '3人称再生: {tp3List}',
             'settings.anim_info.none'          : '（未設定 — プロジェクト内の全アニメーション）',
             'settings.anim_info.empty'         : 'なし',
+            // ── 腕リグ・シェーダー関連メッセージ ──
+            'arm_rig.action.name'              : '腕リグを生成',
+            'arm_rig.action.desc'              : 'root配下に腕ダミーキューブ（hand/right_hand, hand/left_hand）を生成します。',
+            'arm_rig.created'                  : 'root配下に腕ダミーキューブ（hand/right_hand, hand/left_hand）を生成しました。',
+            'arm_rig.already_exists'           : 'すでに「hand」グループが存在します。上書きして再生成しますか？',
+            'arm_rig.no_root'                  : '「root」グループが存在しないため、新規作成して腕を配置しました。',
+            'export.error.no_hand_group'       : 'バニラシェーダー腕が選択されていますが、「hand」グループ配下に「right_hand」または「left_hand」が見つかりません。',
+            'export.error.hand_multi_cubes'    : 'バニラシェーダー腕では、各腕グループ（{side}）内のキューブは厳密に1個（4×12×4）である必要があります（現在 {count} 個）。',
+            'export.error.hand_shader_version' : 'バニラシェーダー腕は Minecraft 26.3 専用です。Minecraft Version で 26.3 を選択してください。',
+            'export.warning.hand_scaled'       : '腕ダミーキューブ（{side}）にスケール変換が含まれています。シェーダーの幾何判定が崩れる可能性があるため、スケール変更は行わないでください。',
         },
         en: {
             // ── Settings dialog ──
@@ -139,8 +158,17 @@
             'settings.fps.desc'                : 'Specifies how many frames per second the animation is split into for export.\nHigher values produce smoother motion but increase the number and size of output files.\nRecommended: 20–30.',
             'settings.swap.label'              : 'Hand Swing on Swap',
             'settings.swap.desc'               : 'When ON, the vanilla hand-lowering animation plays when switching items.\nIt is usually better to turn this OFF and fully control hand motion with this plugin.',
-            'settings.slim_wide.label'         : 'Wide/Slim Auto-switch (floats[1])',
-            'settings.slim_wide.desc'          : 'When ON, the hand model automatically switches based on the skin arm type (Steve/Alex).\nUses custom_model_data floats[1].\nWhen OFF, only the Wide model is used, freeing floats[1] for other uses such as animation blending.',
+            'settings.section.hand'            : '**Arm Model & Version Settings**',
+            'settings.version.label'           : 'Minecraft Version',
+            'settings.version.desc'            : 'Target version for export. Vanilla Hand Shader is only available in 26.3.',
+            'settings.hand_mode.label'         : 'Arm Model Export',
+            'settings.hand_mode.desc'          : 'How arm dummy cubes in the model are exported.\n"None": No arm is exported (default).\n"Vanilla Hand Shader" is exclusive to 26.3.',
+            'settings.hand_mode.none'          : 'None (Item only, default)',
+            'settings.hand_mode.cube'          : 'Standard Cube Model',
+            'settings.hand_mode.shader'        : 'Vanilla Hand Shader (26.3 only)',
+            'settings.generate_arm_rig.label'  : 'Generate Arm Rig',
+            'settings.generate_arm_rig.btn'    : '＋ Generate Arm Rig under root',
+            'settings.generate_arm_rig.desc'   : 'Generates hand/right_hand and hand/left_hand with standard dummy cubes (4x12x4) under root/.',
             'settings.section.display'         : '**Display Settings**',
             'settings.gui_light.label'         : 'GUI Light',
             'settings.gui_light.side'          : 'Side (default)',
@@ -219,6 +247,16 @@
             'settings.anim_info.tp3'           : '3rd Person: {tp3List}',
             'settings.anim_info.none'          : '(Not configured - All animations in project)',
             'settings.anim_info.empty'         : 'None',
+            // ── Arm Rig & Shader Messages ──
+            'arm_rig.action.name'              : 'Generate Arm Rig',
+            'arm_rig.action.desc'              : 'Generate arm dummy cubes under root (hand/right_hand, hand/left_hand).',
+            'arm_rig.created'                  : 'Generated arm dummy cubes (hand/right_hand, hand/left_hand) under root/.',
+            'arm_rig.already_exists'           : 'The "hand" group already exists. Overwrite and recreate?',
+            'arm_rig.no_root'                  : '"root" group was not found; created a new root group and generated arm dummy cubes.',
+            'export.error.no_hand_group'       : 'Vanilla Hand Shader is selected, but "right_hand" or "left_hand" was not found under the "hand" group.',
+            'export.error.hand_multi_cubes'    : 'In Vanilla Hand Shader mode, each arm group ({side}) must contain exactly 1 cube (4x12x4), but found {count}.',
+            'export.error.hand_shader_version' : 'Vanilla Hand Shader requires Minecraft 26.3. Please select 26.3 under Minecraft Version.',
+            'export.warning.hand_scaled'       : 'Arm dummy cube ({side}) has scaling transformations applied. Scale modifications may break shader geometric detection; please keep scale uniform.',
         }
     };
 
@@ -244,6 +282,7 @@
     let bakeBezierAction;
     let clearBezierAction;
     let helpBezierAction;
+    let createArmRigAction;
     let menu;
     let groupBehaviorOverride;
 
@@ -267,13 +306,375 @@
             export_files_per_second: 1000,
             hand_animation_on_swap: false,
             thirdperson_animations: [],
-            use_slim_wide_switching: true,
+            export_version: '26.3',
+            hand_mode: 'none',
             blend_animations: []
         };
     }
 
     // 現在のプロジェクトの設定（参照用）
     let projectSettings = getDefaultSettings();
+
+    // ============================================
+    // Minecraft 26.3 バニラシェーダーハンド用 GLSL (Vulkan/RenderPearl)
+    // ============================================
+    const SHADER_26_3_FSH = `#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+#ifdef GLINT
+#include <minecraft:globals.glsl>
+#endif
+#include <minecraft:fog.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:oit.glsl>
+
+uniform sampler2D Sampler0;
+
+#ifdef DISSOLVE
+uniform sampler2D DissolveMaskSampler;
+#endif
+
+#ifdef GLINT
+uniform sampler2D GlintSampler;
+#endif
+
+layout(location = 0) in float sphericalVertexDistance;
+layout(location = 1) in float cylindricalVertexDistance;
+#ifdef PER_FACE_LIGHTING
+layout(location = 2) in vec4 vertexPerFaceColorBack;
+layout(location = 3) in vec4 vertexPerFaceColorFront;
+#else
+layout(location = 2) in vec4 vertexColor;
+#endif
+
+#ifndef EMISSIVE
+layout(location = 4) in vec4 lightMapColor;
+#endif
+
+#ifndef NO_OVERLAY
+layout(location = 5) in vec4 overlayColor;
+#endif
+
+layout(location = 6) in vec2 texCoord0;
+#ifdef GLINT
+layout(location = 7) in vec2 texCoordGlint;
+#endif
+
+#ifndef OIT_ALPHA_ONLY
+layout(location = 0) out vec4 fragColor;
+#endif
+
+vec4 calculateFinalColor(vec4 color) {
+    #ifndef NO_OVERLAY
+    color.rgb = mix(overlayColor.rgb, color.rgb, overlayColor.a);
+    #endif
+
+    #ifndef EMISSIVE
+    color *= lightMapColor;
+    #endif
+
+    #ifdef GLINT
+    vec4 glintColor = GlintAlpha * texture(GlintSampler, texCoordGlint);
+    // Matches BlendFuntion.GLINT
+    color.rgb += glintColor.rgb * glintColor.rgb;
+    #endif
+
+    #ifdef OIT_ACCUMULATE
+    color = sampleColorForAccumulation(color);
+    vec4 fogColor = vec4(FogColor.rgb * color.a, FogColor.a);
+    #else
+    vec4 fogColor = FogColor;
+    #endif
+
+    return apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, fogColor);
+}
+
+layout(location = 8) in vec2 texCoordRight;
+layout(location = 9) in vec2 texCoordLeft;
+layout(location = 10) flat in int vIsWorld;
+layout(location = 11) in vec3 vLocalPos;
+layout(location = 12) flat in int vIsLeftArm;
+layout(location = 13) flat in float vRatio;
+
+bool isSlim() {
+    vec4 samp1 = texelFetch(Sampler0, ivec2(54, 20), 0);
+    vec4 samp2 = texelFetch(Sampler0, ivec2(55, 20), 0);
+    return samp1.a < 0.1 || (((samp1.r + samp1.g + samp1.b) < 0.1) && ((samp2.r + samp2.g + samp2.b) < 0.1) && samp1.a > 0.9 && samp2.a > 0.9);
+}
+
+vec2 getArmUV(vec2 headUV, bool slim, bool isLeftSideGlobal) {
+    float u = headUV.x * 64.0; float v = headUV.y * 64.0;
+    bool isHat = u >= 32.0; float local_u = mod(u, 8.0); float local_v = mod(v, 8.0);
+    vec2 armUV = vec2(0.0); int face = -1; float base_u = isHat ? u - 32.0 : u;
+    if (v >= 8.0 && v <= 16.0) {
+        if (base_u >= 8.0 && base_u <= 16.0) face = 0;
+        else if (base_u >= 24.0 && base_u <= 32.0) face = 1;
+        else if (base_u >= 0.0 && base_u <= 8.0) face = 2;
+        else if (base_u >= 16.0 && base_u <= 24.0) face = 3;
+    } else if (v >= 0.0 && v <= 8.0) {
+        if (base_u >= 8.0 && base_u <= 16.0) face = 4;
+        else if (base_u >= 16.0 && base_u <= 24.0) face = 5;
+    }
+    float startX = 0.0, endX = 0.0, startY = 0.0, endY = 0.0;
+    bool swapUV = false; bool isLeftArm = isLeftSideGlobal; 
+    if (!isLeftArm) {
+        if (face == 0) { startX = slim ? 47.0 : 48.0; endX = slim ? 50.0 : 52.0; startY = 20.0; endY = 16.0; swapUV = false; }
+        else if (face == 1) { startX = slim ? 47.0 : 48.0; endX = 44.0; startY = 20.0; endY = 16.0; swapUV = false; }
+        else if (face == 2) { startX = 44.0; endX = 40.0; startY = 20.0; endY = 32.0; swapUV = true; }
+        else if (face == 3) { startX = slim ? 47.0 : 48.0; endX = slim ? 51.0 : 52.0; startY = 32.0; endY = 20.0; swapUV = true; }
+        else if (face == 4) { startX = 44.0; endX = slim ? 47.0 : 48.0; startY = 20.0; endY = 32.0; swapUV = false; }
+        else if (face == 5) { startX = slim ? 54.0 : 56.0; endX = slim ? 51.0 : 52.0; startY = 20.0; endY = 32.0; swapUV = false; }
+    } else {
+        if (face == 0) { startX = slim ? 39.0 : 40.0; endX = slim ? 42.0 : 44.0; startY = 52.0; endY = 48.0; swapUV = false; }
+        else if (face == 1) { startX = slim ? 39.0 : 40.0; endX = 36.0; startY = 52.0; endY = 48.0; swapUV = false; }
+        else if (face == 2) { startX = 36.0; endX = 32.0; startY = 52.0; endY = 64.0; swapUV = true; }
+        else if (face == 3) { startX = slim ? 39.0 : 40.0; endX = slim ? 43.0 : 44.0; startY = 64.0; endY = 52.0; swapUV = true; }
+        else if (face == 4) { startX = 36.0; endX = slim ? 39.0 : 40.0; startY = 52.0; endY = 64.0; swapUV = false; }
+        else if (face == 5) { startX = slim ? 46.0 : 48.0; endX = slim ? 43.0 : 44.0; startY = 52.0; endY = 64.0; swapUV = false; }
+    }
+    if (face == -1) return headUV;
+    if (swapUV) { armUV.x = mix(startX, endX, local_v / 8.0); armUV.y = mix(startY, endY, local_u / 8.0); }
+    else { armUV.x = mix(startX, endX, local_u / 8.0); armUV.y = mix(startY, endY, local_v / 8.0); }
+    if (isHat) { if (isLeftArm) armUV.x += 16.0; else armUV.y += 16.0; }
+    return armUV / 64.0;
+}
+
+void main() {
+    vec2 texCoord = texCoord0;
+    bool isHand = false;
+    bool isLeftSideGlobal = false;
+    bool isArmUVRange = false;
+    if (vIsWorld == 1) {
+        isArmUVRange = (texCoord0.y < 0.26) || (texCoord0.x >= 0.5 && texCoord0.y >= 0.15);
+        vec3 dPosdx = dFdx(vLocalPos);
+        vec3 dPosdy = dFdy(vLocalPos);
+        vec2 dUVdx = dFdx(texCoord0);
+        vec2 dUVdy = dFdy(texCoord0);
+        float det = dUVdx.x * dUVdy.y - dUVdx.y * dUVdy.x;
+        if (abs(det) > 1e-9) {
+            vec3 dPosdu = ( dUVdy.y * dPosdx - dUVdx.y * dPosdy) / det;
+            vec3 dPosdv = (-dUVdy.x * dPosdx + dUVdx.x * dPosdy) / det;
+            float width = length(dPosdu) * 0.125;
+            float height = length(dPosdv) * 0.125;
+            float minDim = min(width, height);
+            float maxDim = max(width, height);
+            if (minDim > 0.0001) {
+                float aspect = maxDim / minDim;
+                if (isArmUVRange) {
+                    float tol = 0.02; float strictTol = 0.015;
+                    bool isRightSide = abs(aspect - 2.88) < tol || abs(aspect - 2.94) < tol || abs(aspect - 3.294) < tol || abs(aspect - 1.121) < strictTol || abs(aspect - 1.02) < strictTol;
+                    bool isLeftSide = abs(aspect - 3.06) < tol || abs(aspect - 2.97) < tol || abs(aspect - 3.500) < tol || abs(aspect - 1.176) < strictTol || abs(aspect - 1.03) < strictTol;
+                    if (isLeftSide) isLeftSideGlobal = true;
+                    bool isArmSquare = abs(aspect - 1.000) < tol && maxDim < 0.35;
+                    bool isSlimFront = abs(aspect - 4.0) < tol || abs(aspect - 3.8) < tol || abs(aspect - 4.2) < tol;
+                    bool isSlimTop = abs(aspect - 1.333) < tol;
+                    if (isRightSide || isLeftSide || isArmSquare || isSlimFront || isSlimTop) {
+                        isHand = true;
+                    }
+                }
+            }
+        }
+    }
+    if (isHand) {
+        texCoord = getArmUV(texCoord0, isSlim(), isLeftSideGlobal);
+    }
+
+    vec4 color = texture(Sampler0, texCoord);
+
+    #ifdef OIT_ADDITIVE
+    color.a = min(0.99, color.a);
+    #endif
+
+    #ifdef ALPHA_CUTOUT
+    if (color.a < ALPHA_CUTOUT) {
+        discard;
+    }
+    #endif
+
+    #ifdef PER_FACE_LIGHTING
+    vec4 faceVertexColor = gl_FrontFacing ? vertexPerFaceColorFront : vertexPerFaceColorBack;
+    #else
+    vec4 faceVertexColor = vertexColor;
+    #endif
+
+    #ifdef DISSOLVE
+    if (faceVertexColor.a < texture(DissolveMaskSampler, texCoord0).a) {
+        discard;
+    }
+    // The dissolve effect entirely replaces translucency
+    faceVertexColor.a = 1.0;
+    #endif
+
+    color *= faceVertexColor * ColorModulator;
+
+    #ifdef GLINT
+    color.a = max(color.a, GlintAlpha);
+    #endif
+
+    #ifdef OIT_ALPHA_ONLY
+    executeAlphaOnlyPhase(gl_FragCoord.z, color.a);
+    #else
+    fragColor = calculateFinalColor(color);
+    #endif
+}
+`;
+
+    const SHADER_26_3_VSH = `#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+#if defined(PER_FACE_LIGHTING) || !defined(NO_CARDINAL_LIGHTING)
+#include <minecraft:light.glsl>
+#endif
+#include <minecraft:fog.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:projection.glsl>
+#include <minecraft:sample_lightmap.glsl>
+
+layout(location = 0) in vec3 Position;
+layout(location = 1) in vec4 Color;
+layout(location = 2) in vec2 UV0;
+layout(location = 3) in ivec2 UV1;
+layout(location = 4) in ivec2 UV2;
+layout(location = 5) in vec3 Normal;
+
+#if !defined(NO_OVERLAY) && !defined(OIT_ALPHA_ONLY)
+uniform sampler2D Sampler1;
+#endif
+
+#if !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
+uniform sampler2D Sampler2;
+#endif
+
+layout(location = 0) out float sphericalVertexDistance;
+layout(location = 1) out float cylindricalVertexDistance;
+
+#ifdef PER_FACE_LIGHTING
+layout(location = 2) out vec4 vertexPerFaceColorBack;
+layout(location = 3) out vec4 vertexPerFaceColorFront;
+#else
+layout(location = 2) out vec4 vertexColor;
+#endif
+
+#ifndef EMISSIVE
+layout(location = 4) out vec4 lightMapColor;
+#endif
+
+#ifndef NO_OVERLAY
+layout(location = 5) out vec4 overlayColor;
+#endif
+
+layout(location = 6) out vec2 texCoord0;
+#ifdef GLINT
+layout(location = 7) out vec2 texCoordGlint;
+#endif
+
+layout(location = 8) out vec2 texCoordRight;
+layout(location = 9) out vec2 texCoordLeft;
+layout(location = 10) flat out int vIsWorld;
+layout(location = 11) out vec3 vLocalPos;
+layout(location = 12) flat out int vIsLeftArm;
+layout(location = 13) flat out float vRatio;
+
+void main() {
+    vLocalPos = (ModelViewMat * vec4(Position, 1.0)).xyz;
+    vIsLeftArm = 0;
+    float scaleX = length(ModelViewMat[0].xyz);
+    float scaleZ = length(ModelViewMat[2].xyz);
+    float ratio = 1.0;
+    if (scaleZ > 0.0001) {
+        ratio = scaleX / scaleZ;
+        if (ratio < 0.71 || (ratio > 0.80 && ratio < 0.946)) {
+            vIsLeftArm = 1;
+        }
+    }
+
+    gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+
+    sphericalVertexDistance = fog_spherical_distance(Position);
+    cylindricalVertexDistance = fog_cylindrical_distance(Position);
+
+#ifdef PER_FACE_LIGHTING
+    vec2 light = minecraft_compute_light(Light0_Direction, Light1_Direction, Normal);
+    vertexPerFaceColorBack = minecraft_mix_light_separate(-light, Color);
+    vertexPerFaceColorFront = minecraft_mix_light_separate(light, Color);
+#elif defined(NO_CARDINAL_LIGHTING)
+    vertexColor = Color;
+#else
+    vertexColor = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, Color);
+#endif
+
+#if !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
+    lightMapColor = sample_lightmap(Sampler2, UV2);
+#endif
+
+#if !defined(NO_OVERLAY) && !defined(OIT_ALPHA_ONLY)
+    overlayColor = texelFetch(Sampler1, UV1, 0);
+#endif
+
+    texCoord0 = UV0;
+
+#ifdef APPLY_TEXTURE_MATRIX
+    texCoord0 = (TextureMat * vec4(UV0, 0.0, 1.0)).xy;
+#endif
+
+#ifdef GLINT
+    texCoordGlint = (TextureMat * vec4(UV0, 0.0, 1.0)).xy;
+#endif
+
+    texCoordRight = texCoord0;
+    texCoordLeft = texCoord0;
+    vIsWorld = 0;
+    if (ProjMat[2][3] != 0.0 && abs(ModelViewMat[3][3] - 1.0) < 0.001) {
+        vIsWorld = 1;
+        int face = (int(gl_VertexIndex) % 48) / 4;
+        int vertex = int(gl_VertexIndex) % 4;
+        bool isOuter = face >= 6;
+        int localFace = face % 6;
+        vec2 baseUV; vec2 size; int rot;
+        if (vIsLeftArm == 1) { // Left Arm
+            if (localFace == 0) { baseUV = vec2(16, 26); size = vec2(-2, -6); rot = 270; }
+            else if (localFace == 1) { baseUV = vec2(20, 26); size = vec2(-2, -6); rot = 90; }
+            else if (localFace == 2) { baseUV = vec2(20, 32); size = vec2(2, 6); rot = 0; }
+            else if (localFace == 3) { baseUV = vec2(22, 26); size = vec2(-2, 6); rot = 0; }
+            else if (localFace == 4) { baseUV = vec2(20, 26); size = vec2(2, -2); rot = 0; }
+            else { baseUV = vec2(18, 24); size = vec2(2, 2); rot = 180; }
+            if (isOuter) { baseUV.x += 16.0; }
+        } else { // Right Arm
+            if (localFace == 0) { baseUV = vec2(22, 16); size = vec2(2, 6); rot = 90; }
+            else if (localFace == 1) { baseUV = vec2(24, 10); size = vec2(-2, -6); rot = 90; }
+            else if (localFace == 2) { baseUV = vec2(24, 16); size = vec2(2, 6); rot = 0; }
+            else if (localFace == 3) { baseUV = vec2(26, 10); size = vec2(-2, 6); rot = 0; }
+            else if (localFace == 4) { baseUV = vec2(24, 10); size = vec2(2, -2); rot = 0; }
+            else { baseUV = vec2(22, 8); size = vec2(2, 2); rot = 180; }
+            if (isOuter) { baseUV.x += 16.0; }
+        }
+        vec2 uv;
+        if (rot == 0) {
+            if (vertex == 0) uv = baseUV;
+            else if (vertex == 1) uv = baseUV + vec2(0, size.y);
+            else if (vertex == 2) uv = baseUV + size;
+            else if (vertex == 3) uv = baseUV + vec2(size.x, 0);
+        } else if (rot == 90) {
+            if (vertex == 0) uv = baseUV + vec2(size.x, 0);
+            else if (vertex == 1) uv = baseUV;
+            else if (vertex == 2) uv = baseUV + vec2(0, size.y);
+            else if (vertex == 3) uv = baseUV + size;
+        } else if (rot == 180) {
+            if (vertex == 0) uv = baseUV + size;
+            else if (vertex == 1) uv = baseUV + vec2(size.x, 0);
+            else if (vertex == 2) uv = baseUV;
+            else if (vertex == 3) uv = baseUV + vec2(0, size.y);
+        } else if (rot == 270) {
+            if (vertex == 0) uv = baseUV + vec2(0, size.y);
+            else if (vertex == 1) uv = baseUV + size;
+            else if (vertex == 2) uv = baseUV + vec2(size.x, 0);
+            else if (vertex == 3) uv = baseUV;
+        }
+        texCoordRight = uv / 64.0;
+        texCoordLeft = uv / 64.0;
+    }
+}
+`;
 
     /**
      * 現在のプロジェクトIDを取得
@@ -825,6 +1226,35 @@
         const hasIdle = Animator.animations.some(anim => anim.name === 'idle');
         if (!hasIdle) {
             errors.push('「idle」アニメーションが見つかりません。');
+        }
+
+        // バニラシェーダー腕のバリデーション
+        if (projectSettings.hand_mode === 'shader') {
+            if (projectSettings.export_version !== '26.3') {
+                errors.push(t('export.error.hand_shader_version'));
+            }
+
+            const { rightGroup, leftGroup } = findArmGroups(rootGroup);
+            if (!rightGroup && !leftGroup) {
+                errors.push(t('export.error.no_hand_group'));
+            } else {
+                if (rightGroup) {
+                    const rCubes = getAllCubesInGroup(rightGroup);
+                    if (rCubes.length === 0) {
+                        errors.push(t('export.error.hand_multi_cubes', { side: 'right_hand', count: 0 }));
+                    } else if (rCubes.length > 1) {
+                        errors.push(t('export.error.hand_multi_cubes', { side: 'right_hand', count: rCubes.length }));
+                    }
+                }
+                if (leftGroup) {
+                    const lCubes = getAllCubesInGroup(leftGroup);
+                    if (lCubes.length === 0) {
+                        errors.push(t('export.error.hand_multi_cubes', { side: 'left_hand', count: 0 }));
+                    } else if (lCubes.length > 1) {
+                        errors.push(t('export.error.hand_multi_cubes', { side: 'left_hand', count: lCubes.length }));
+                    }
+                }
+            }
         }
 
         return {
@@ -1882,13 +2312,105 @@
     }
 
     /**
+     * 腕グループ（hand, right, left）を取得するヘルパー
+     */
+    function findArmGroups(rootGroup) {
+        if (!rootGroup) return { handGroup: null, rightGroup: null, leftGroup: null, armGroups: [] };
+        const handGroup = findGroupByName('hand', rootGroup.children);
+        const searchParent = handGroup || rootGroup;
+        const rightGroup = findGroupByName('right_hand', searchParent.children) || findGroupByName('right_arm', searchParent.children);
+        const leftGroup = findGroupByName('left_hand', searchParent.children) || findGroupByName('left_arm', searchParent.children);
+        const armGroups = [];
+        if (handGroup) armGroups.push(handGroup);
+        if (rightGroup && !armGroups.includes(rightGroup)) armGroups.push(rightGroup);
+        if (leftGroup && !armGroups.includes(leftGroup)) armGroups.push(leftGroup);
+        return { handGroup, rightGroup, leftGroup, armGroups };
+    }
+
+    /**
+     * root/配下に腕ダミーキューブ（hand/right_hand, hand/left_hand）を自動生成
+     */
+    function createHandRig() {
+        let rootGroup = findGroupByName('root');
+
+        if (!rootGroup) {
+            Undo.initEdit({ outliner: true, elements: [], selection: true });
+            rootGroup = new Group({
+                name: 'root',
+                origin: [0, 0, 0]
+            }).init();
+            buildHandHierarchy(rootGroup);
+            return;
+        }
+
+        const handGroup = findGroupByName('hand', rootGroup.children);
+        if (handGroup) {
+            Blockbench.showMessageBox({
+                title: t('settings.dialog.title'),
+                message: t('arm_rig.already_exists'),
+                buttons: ['上書き再生成', t('ase.btn.cancel')],
+                confirm: 0,
+                cancel: 1
+            }, (result) => {
+                if (result === 0) {
+                    Undo.initEdit({ outliner: true, elements: [], selection: true });
+                    handGroup.remove();
+                    buildHandHierarchy(rootGroup);
+                }
+            });
+            return;
+        }
+
+        Undo.initEdit({ outliner: true, elements: [], selection: true });
+        buildHandHierarchy(rootGroup);
+    }
+
+    function buildHandHierarchy(rootGroup) {
+        const handGroup = new Group({
+            name: 'hand',
+            origin: [0, 0, 0]
+        }).init();
+        handGroup.addTo(rootGroup);
+
+        // 右腕 (4x12x4, 肩ピボット: [-6, 22, 0])
+        const rightHand = new Group({
+            name: 'right_hand',
+            origin: [-6, 22, 0]
+        }).init();
+        rightHand.addTo(handGroup);
+
+        const dummyRight = new Cube({
+            name: 'dummy_right',
+            from: [-8, 12, -2],
+            to: [-4, 24, 2],
+            origin: [-6, 22, 0]
+        }).init();
+        dummyRight.addTo(rightHand);
+
+        // 左腕 (4x12x4, 肩ピボット: [6, 22, 0])
+        const leftHand = new Group({
+            name: 'left_hand',
+            origin: [6, 22, 0]
+        }).init();
+        leftHand.addTo(handGroup);
+
+        const dummyLeft = new Cube({
+            name: 'dummy_left',
+            from: [4, 12, -2],
+            to: [8, 24, 2],
+            origin: [6, 22, 0]
+        }).init();
+        dummyLeft.addTo(leftHand);
+
+        Canvas.updateView({ elements: [dummyRight, dummyLeft], outliner: true });
+        Undo.finishEdit('Generate Arm Rig');
+        Blockbench.showQuickMessage(t('arm_rig.created'));
+    }
+
+    /**
      * 3人称用: 特定時間のフレームをベイク
      * Animator.preview()後にrootグループのposition/rotationをt=0基準値に固定し
      * 子要素のワールド行列を再計算することでrootのアニメーション変換を除去する
-     * @param {number} time - ベイクするアニメーション時間
-     * @param {THREE.Vector3} rootRestPosition - rootのt=0位置（基準）
-     * @param {THREE.Euler} rootRestRotation - rootのt=0回転（基準）
-     * @param {THREE.Vector3} rootRestScale - rootのt=0スケール（基準）
      */
     function bakeFrameWithMeshAPI_3P(time, rootRestPosition, rootRestRotation, rootRestScale) {
         const rootGroup = findGroupByName('root');
@@ -1908,14 +2430,10 @@
 
         // items のみ収集（3人称では手モデル不要）
         const frameData = { items: [] };
-
-        const handGroup = findGroupByName('hand', rootGroup.children);
-        const armSearchParent = handGroup || rootGroup;
-        const rightArm = findGroupByName('right_arm', armSearchParent.children);
-        const leftArm = findGroupByName('left_arm', armSearchParent.children);
+        const { armGroups } = findArmGroups(rootGroup);
 
         for (const child of rootGroup.children) {
-            if (child === handGroup || child === rightArm || child === leftArm) continue;
+            if (armGroups.includes(child)) continue;
 
             if (child instanceof Group && child.visibility) {
                 frameData.items.push(...bakeCubesWithMeshAPI(getAllCubesInGroup(child)));
@@ -1944,36 +2462,33 @@
 
         const frameData = {
             hand: {
-                right_wide: null,
-                right_slim: null,
-                left_wide: null,
-                left_slim: null
+                right: null,
+                left: null
             },
             items: []
         };
 
-        // 腕（right_arm / left_arm）の取得。handグループの下、またはroot直下から探す。
-        const handGroup = findGroupByName('hand', rootGroup.children);
-        const armSearchParent = handGroup || rootGroup;
-        const rightArm = findGroupByName('right_arm', armSearchParent.children);
-        const leftArm = findGroupByName('left_arm', armSearchParent.children);
+        const { rightGroup, leftGroup, armGroups } = findArmGroups(rootGroup);
+        const handMode = projectSettings.hand_mode || 'none';
 
-        if (rightArm) {
-            const wide = findGroupByName('wide', rightArm.children);
-            const slim = findGroupByName('slim', rightArm.children);
-            if (wide) frameData.hand.right_wide = bakeCubesWithMeshAPI(getAllCubesInGroup(wide));
-            if (slim) frameData.hand.right_slim = bakeCubesWithMeshAPI(getAllCubesInGroup(slim));
-        }
-        if (leftArm) {
-            const wide = findGroupByName('wide', leftArm.children);
-            const slim = findGroupByName('slim', leftArm.children);
-            if (wide) frameData.hand.left_wide = bakeCubesWithMeshAPI(getAllCubesInGroup(wide));
-            if (slim) frameData.hand.left_slim = bakeCubesWithMeshAPI(getAllCubesInGroup(slim));
+        if (handMode !== 'none') {
+            if (rightGroup) {
+                const cubes = getAllCubesInGroup(rightGroup);
+                if (cubes.length > 0) {
+                    frameData.hand.right = bakeCubesWithMeshAPI(cubes);
+                }
+            }
+            if (leftGroup) {
+                const cubes = getAllCubesInGroup(leftGroup);
+                if (cubes.length > 0) {
+                    frameData.hand.left = bakeCubesWithMeshAPI(cubes);
+                }
+            }
         }
 
         // それ以外の全てのキューブを "items" にまとめる
         for (const child of rootGroup.children) {
-            if (child === handGroup || child === rightArm || child === leftArm) continue;
+            if (armGroups.includes(child)) continue;
             
             if (child instanceof Group && child.visibility) {
                 frameData.items.push(...bakeCubesWithMeshAPI(getAllCubesInGroup(child)));
@@ -3243,12 +3758,82 @@
         const idleBasePath = baseModelPath;
 
         // ========================================
-        // ヘルパー: transformationを含むモデルエントリを生成
+        // ヘルパー: transformationを含むモデルエントリを生成 (specialBase / initialTransform 対応)
         // ========================================
-        function makeModelEntry(modelPath, transformation) {
+        function makeModelEntry(modelPath, transformation, specialBase = null, initialTransform = null) {
+            if (specialBase) {
+                let entry = {
+                    type: 'minecraft:special',
+                    base: specialBase,
+                    model: { type: 'minecraft:player_head' }
+                };
+                if (initialTransform) {
+                    entry = {
+                        type: 'minecraft:composite',
+                        models: [ entry ],
+                        transformation: initialTransform
+                    };
+                }
+                if (transformation) {
+                    entry = {
+                        type: 'minecraft:composite',
+                        models: [ entry ],
+                        transformation: transformation
+                    };
+                }
+                return entry;
+            }
+
             const entry = { type: 'minecraft:model', model: modelPath };
             if (transformation) entry.transformation = transformation;
             return entry;
+        }
+
+        // ========================================
+        // ヘルパー: player_head腕用 initialTransform 計算
+        // ========================================
+        function calculateInitialTransform(originalCube, side) {
+            if (!originalCube || !originalCube.from || !originalCube.to) return null;
+
+            const inflate = originalCube.inflate || 0;
+            const dx = (originalCube.to[0] - originalCube.from[0]) + inflate * 2;
+            const dy = (originalCube.to[1] - originalCube.from[1]) + inflate * 2;
+            const dz = (originalCube.to[2] - originalCube.from[2]) + inflate * 2;
+
+            let sx = dx / 8.0;
+            let sy = dy / 8.0;
+            let sz = dz / 8.0;
+
+            if (side === 'right') {
+                sx *= 1.02;
+                sy *= 1.00;
+                sz *= 0.98;
+            } else if (side === 'left') {
+                sx *= 0.99;
+                sy *= 1.02;
+                sz *= 1.01;
+            }
+
+            const r = v => Math.round(v * 10000000) / 10000000;
+            const localYawOffset = -4.5;
+            const rotEuler = side === 'left' ? [0, -4.5 - localYawOffset, 180] : [0, 4.5 + localYawOffset, -180];
+            const r_rad = rotEuler.map(d => d * Math.PI / 180);
+            const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(r_rad[0], r_rad[1], r_rad[2], 'XYZ'));
+
+            const localOffset = new THREE.Vector3(8, 12, 8);
+            const pivot = new THREE.Vector3(8, 8, 8).sub(localOffset);
+            const s = new THREE.Vector3(sx, sy, sz);
+
+            const rotScaledPivot = pivot.clone().multiply(s).applyQuaternion(quat);
+            const targetCenter = new THREE.Vector3(8, 8, 8);
+            const baseTrans = targetCenter.clone().sub(rotScaledPivot).divideScalar(16);
+
+            return {
+                translation: [r(baseTrans.x), r(baseTrans.y), r(baseTrans.z)],
+                left_rotation: [r(quat.x), r(quat.y), r(quat.z), r(quat.w)],
+                right_rotation: [0, 0, 0, 1],
+                scale: [r(s.x), r(s.y), r(s.z)]
+            };
         }
 
         // ========================================
@@ -3308,49 +3893,37 @@
             const frame = frames[mainFrameIdx];
             const compositeModels = [];
 
-            if (frame.hand) {
-                const genHandModels = (handType, sidePath, shortSidePath) => {
-                    const cubes = frame.hand[handType];
+            if (frame.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
+                const isShaderHand = projectSettings.hand_mode === 'shader';
+
+                const genHandModels = (side) => {
+                    const cubes = frame.hand[side];
                     if (!cubes || cubes.length === 0) return null;
                     const models = [];
+                    const specialBase = isShaderHand ? `${baseModelPath}/h/${side}_hand` : null;
+                    const shortSide = side === 'right' ? 'r' : 'l';
+
                     for (let ci = 0; ci < cubes.length; ci++) {
-                        const modelPath = `${baseModelPath}/h/${shortSidePath}/${ci}`;
-                        const transKey  = `hand/${sidePath}/${ci}`;
+                        const modelPath = `${baseModelPath}/h/${shortSide}/${ci}`;
+                        const transKey  = `hand/${side}/${ci}`;
                         const transformation = getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer);
-                        models.push(makeModelEntry(modelPath, transformation));
+
+                        let initialTransform = null;
+                        if (isShaderHand) {
+                            const originalCube = frames[0]?.hand?.[side]?.[ci]?.cube;
+                            initialTransform = calculateInitialTransform(originalCube, side);
+                        }
+
+                        models.push(makeModelEntry(modelPath, transformation, specialBase, initialTransform));
                     }
                     return { type: 'minecraft:composite', models };
                 };
 
-                const rightWideModel = genHandModels('right_wide', 'right/wide', 'r/w');
-                const rightSlimModel = projectSettings.use_slim_wide_switching
-                    ? genHandModels('right_slim', 'right/slim', 'r/s') : null;
-                if (rightWideModel || rightSlimModel) {
-                    if (projectSettings.use_slim_wide_switching && rightSlimModel) {
-                        compositeModels.push({
-                            type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: 1,
-                            entries: [{ threshold: 1, model: rightSlimModel }],
-                            fallback: rightWideModel || rightSlimModel
-                        });
-                    } else {
-                        compositeModels.push(rightWideModel || rightSlimModel);
-                    }
-                }
+                const rightModel = genHandModels('right');
+                if (rightModel) compositeModels.push(rightModel);
 
-                const leftWideModel = genHandModels('left_wide', 'left/wide', 'l/w');
-                const leftSlimModel = projectSettings.use_slim_wide_switching
-                    ? genHandModels('left_slim', 'left/slim', 'l/s') : null;
-                if (leftWideModel || leftSlimModel) {
-                    if (projectSettings.use_slim_wide_switching && leftSlimModel) {
-                        compositeModels.push({
-                            type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: 1,
-                            entries: [{ threshold: 1, model: leftSlimModel }],
-                            fallback: leftWideModel || leftSlimModel
-                        });
-                    } else {
-                        compositeModels.push(leftWideModel || leftSlimModel);
-                    }
-                }
+                const leftModel = genHandModels('left');
+                if (leftModel) compositeModels.push(leftModel);
             }
 
             if (frame.items && frame.items.length > 0) {
@@ -3762,31 +4335,101 @@
             // ========================================
             const frame0 = frames[0];
 
-            if (frame0.hand) {
-                const handTypes = [
-                    { key: 'right_wide', dir: 'right/wide', short: 'r/w' },
-                    { key: 'right_slim', dir: 'right/slim', short: 'r/s' },
-                    { key: 'left_wide',  dir: 'left/wide',  short: 'l/w' },
-                    { key: 'left_slim',  dir: 'left/slim',  short: 'l/s' }
-                ];
+            if (frame0.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
+                if (projectSettings.hand_mode === 'shader') {
+                    // バニラシェーダーハンド対応: display用空モデルを出力
+                    const handDir = path.join(baseModelDir, 'h');
 
-                for (const handType of handTypes) {
-                    const handCubes = frame0.hand[handType.key];
-                    if (handCubes && handCubes.length > 0) {
-                        const handDir = path.join(baseModelDir, 'h', ...handType.short.split('/'));
-                        let cubeIndex = 0;
-                        for (const cubeData of handCubes) {
-                            const modelKey = `hand/${handType.dir}/${cubeIndex}`;
-                            if (!baseModelGenerated.has(modelKey)) {
-                                const baseModel = generateBaseModelJson(cubeData.element, cubeData.displayData, cubeData.cube);
-                                filesToWrite.push({
-                                    path: path.join(handDir, `${cubeIndex}.json`),
-                                    content: baseModel,
-                                    name: `h/${handType.short}/${cubeIndex}`
-                                });
-                                baseModelGenerated.add(modelKey);
+                    const rightHandModel = {
+                        format_version: "1.21.11",
+                        credit: "Made with Toi's Item Animator",
+                        textures: { particle: "block/soul_sand" },
+                        display: {
+                            thirdperson_righthand: { scale: [0, 0, 0] },
+                            thirdperson_lefthand: { scale: [0, 0, 0] },
+                            firstperson_righthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
+                            firstperson_lefthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
+                            ground: { scale: [0, 0, 0] },
+                            gui: { scale: [0, 0, 0] },
+                            fixed: { scale: [0, 0, 0] }
+                        }
+                    };
+
+                    const leftHandModel = {
+                        format_version: "1.21.11",
+                        credit: "Made with Toi's Item Animator",
+                        textures: { particle: "block/soul_sand" },
+                        display: {
+                            thirdperson_righthand: { scale: [0, 0, 0] },
+                            thirdperson_lefthand: { scale: [0, 0, 0] },
+                            firstperson_righthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
+                            firstperson_lefthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
+                            ground: { scale: [0, 0, 0] },
+                            gui: { scale: [0, 0, 0] },
+                            fixed: { scale: [0, 0, 0] }
+                        }
+                    };
+
+                    if (!baseModelGenerated.has('vanilla_hand_right')) {
+                        filesToWrite.push({
+                            path: path.join(handDir, 'right_hand.json'),
+                            content: rightHandModel,
+                            name: 'h/right_hand'
+                        });
+                        baseModelGenerated.add('vanilla_hand_right');
+                    }
+                    if (!baseModelGenerated.has('vanilla_hand_left')) {
+                        filesToWrite.push({
+                            path: path.join(handDir, 'left_hand.json'),
+                            content: leftHandModel,
+                            name: 'h/left_hand'
+                        });
+                        baseModelGenerated.add('vanilla_hand_left');
+                    }
+
+                    // 26.3 シェーダーファイルの出力
+                    const resourcePackDir = path.dirname(projectSettings.pack_mcmeta_path);
+                    const shadersDir = path.join(resourcePackDir, 'assets', 'minecraft', 'shaders', 'core');
+                    if (!baseModelGenerated.has('vanilla_shader_files')) {
+                        filesToWrite.push({
+                            path: path.join(shadersDir, 'entity.fsh'),
+                            content: SHADER_26_3_FSH,
+                            name: 'shaders/core/entity.fsh',
+                            isRawText: true
+                        });
+                        filesToWrite.push({
+                            path: path.join(shadersDir, 'entity.vsh'),
+                            content: SHADER_26_3_VSH,
+                            name: 'shaders/core/entity.vsh',
+                            isRawText: true
+                        });
+                        baseModelGenerated.add('vanilla_shader_files');
+                    }
+                } else if (projectSettings.hand_mode === 'cube') {
+                    // 通常キューブ腕モデルの出力
+                    const handTypes = [
+                        { key: 'right', short: 'r' },
+                        { key: 'left',  short: 'l' }
+                    ];
+
+                    for (const handType of handTypes) {
+                        const handCubes = frame0.hand[handType.key];
+                        if (handCubes && handCubes.length > 0) {
+                            const handDir = path.join(baseModelDir, 'h', handType.short);
+                            let cubeIndex = 0;
+                            for (const cubeData of handCubes) {
+                                const modelKey = `hand/${handType.key}/${cubeIndex}`;
+                                if (!baseModelGenerated.has(modelKey)) {
+                                    const baseModel = generateBaseModelJson(cubeData.element, cubeData.displayData, cubeData.cube);
+                                    filesToWrite.push({
+                                        path: path.join(handDir, `${cubeIndex}.json`),
+                                        content: baseModel,
+                                        name: `h/${handType.short}/${cubeIndex}`
+                                    });
+                                    baseModelGenerated.add(modelKey);
+                                }
+                                cubeIndex++;
                             }
-                            cubeIndex++;
                         }
                     }
                 }
@@ -3830,20 +4473,15 @@
                 const frameTransformations = {};
 
                 // hand モデルのtransformation計算
-                if (frame.hand) {
-                    const handTypes = [
-                        { key: 'right_wide', dir: 'right/wide' },
-                        { key: 'right_slim', dir: 'right/slim' },
-                        { key: 'left_wide', dir: 'left/wide' },
-                        { key: 'left_slim', dir: 'left/slim' }
-                    ];
+                if (frame.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
+                    const handKeys = ['right', 'left'];
 
-                    for (const handType of handTypes) {
-                        const handCubes = frame.hand[handType.key];
+                    for (const side of handKeys) {
+                        const handCubes = frame.hand[side];
                         if (handCubes && handCubes.length > 0) {
                             let cubeIndex = 0;
                             for (const cubeData of handCubes) {
-                                const transKey = `hand/${handType.dir}/${cubeIndex}`;
+                                const transKey = `hand/${side}/${cubeIndex}`;
                                 const transformation = computeTransformationForFrame(cubeData.displayData);
                                 if (transformation) {
                                     frameTransformations[transKey] = transformation;
@@ -3902,19 +4540,14 @@
                     const bf = blendFrames[fi];
                     const bft = {};
 
-                    if (bf.hand) {
-                        const handTypes = [
-                            { key: 'right_wide', dir: 'right/wide' },
-                            { key: 'right_slim', dir: 'right/slim' },
-                            { key: 'left_wide',  dir: 'left/wide'  },
-                            { key: 'left_slim',  dir: 'left/slim'  }
-                        ];
-                        for (const ht of handTypes) {
-                            const hcubes = bf.hand[ht.key];
+                    if (bf.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
+                        const handKeys = ['right', 'left'];
+                        for (const side of handKeys) {
+                            const hcubes = bf.hand[side];
                             if (hcubes && hcubes.length > 0) {
                                 let ci = 0;
                                 for (const cd of hcubes) {
-                                    const tk = `hand/${ht.dir}/${ci}`;
+                                    const tk = `hand/${side}/${ci}`;
                                     const t = computeTransformationForFrame(cd.displayData);
                                     if (t) bft[tk] = t;
                                     ci++;
@@ -4384,6 +5017,42 @@
                     buttons: [t('settings.open_anim_selector.btn')],
                     click(index) { openAnimationSelectorEditor(); }
                 },
+                // ─── 腕・バージョン設定 ──────────────────
+                section_hand: {
+                    type: 'info',
+                    text: t('settings.section.hand')
+                },
+                export_version: {
+                    label: t('settings.version.label'),
+                    type: 'select',
+                    value: projectSettings.export_version || '26.3',
+                    options: {
+                        '26.2': t('settings.version.26_2'),
+                        '26.3': t('settings.version.26_3')
+                    },
+                    description: t('settings.version.desc')
+                },
+                hand_mode: {
+                    label: t('settings.hand_mode.label'),
+                    type: 'select',
+                    value: projectSettings.hand_mode || 'none',
+                    options: {
+                        none: t('settings.hand_mode.none'),
+                        cube: t('settings.hand_mode.cube'),
+                        shader: t('settings.hand_mode.shader')
+                    },
+                    description: t('settings.hand_mode.desc')
+                },
+                generate_arm_rig: {
+                    label: t('settings.generate_arm_rig.label'),
+                    type: 'buttons',
+                    buttons: [t('settings.generate_arm_rig.btn')],
+                    description: t('settings.generate_arm_rig.desc'),
+                    click(index) {
+                        createHandRig();
+                    }
+                },
+
                 // ─── アニメーション設定 ──────────────────
                 section_anim: { type: 'info', text: t('settings.section.anim') },
 
@@ -4400,12 +5069,6 @@
                     type: 'checkbox',
                     value: projectSettings.hand_animation_on_swap,
                     description: t('settings.swap.desc')
-                },
-                use_slim_wide_switching: {
-                    label: t('settings.slim_wide.label'),
-                    type: 'checkbox',
-                    value: projectSettings.use_slim_wide_switching !== false,
-                    description: t('settings.slim_wide.desc')
                 },
 
                 // ─── 表示設定 ─────────────────────
@@ -4463,9 +5126,10 @@
                 projectSettings.model_path_prefix       = formResult.model_path_prefix;
                 projectSettings.item_path_prefix        = formResult.item_path_prefix;
                 projectSettings.pack_mcmeta_path        = formResult.pack_mcmeta_path;
+                projectSettings.export_version          = formResult.export_version;
+                projectSettings.hand_mode               = formResult.hand_mode;
                 projectSettings.fps_constant            = formResult.fps_constant;
                 projectSettings.hand_animation_on_swap  = formResult.hand_animation_on_swap;
-                projectSettings.use_slim_wide_switching = formResult.use_slim_wide_switching;
                 projectSettings.export_speed_mode       = formResult.export_speed_mode;
                 projectSettings.export_files_per_second = formResult.export_files_per_second;
 
@@ -4998,6 +5662,17 @@
                 click: showSettingsDialog
             });
 
+            // 腕リグ生成アクション
+            createArmRigAction = new Action('tois_item_create_arm_rig', {
+                name: t('arm_rig.action.name'),
+                description: t('arm_rig.action.desc'),
+                icon: 'accessibility_new',
+                condition: () => Format && Format.id === FORMAT_ID,
+                click: function() {
+                    createHandRig();
+                }
+            });
+
             // エクスポートアクション
             exportAction = new Action('tois_item_export', {
                 name: t('action.export.name'),
@@ -5011,7 +5686,7 @@
             // 1. MenuBar.menus[id] に登録
             // 2. this.label (DOM要素) を作成
             // 3. クリックイベントを設定
-            menu = new BarMenu('tois_item', [settingsAction, bakeBezierAction, clearBezierAction, helpBezierAction, exportAction], {
+            menu = new BarMenu('tois_item', [settingsAction, createArmRigAction, bakeBezierAction, clearBezierAction, helpBezierAction, exportAction], {
                 condition: () => Format && Format.id === FORMAT_ID,
                 name: "Toi's Item Animator"
             });
@@ -5049,6 +5724,7 @@
 
             if (format) format.delete();
             if (settingsAction) settingsAction.delete();
+            if (createArmRigAction) createArmRigAction.delete();
             if (bakeBezierAction) bakeBezierAction.delete();
             if (clearBezierAction) clearBezierAction.delete();
             if (helpBezierAction) helpBezierAction.delete();
