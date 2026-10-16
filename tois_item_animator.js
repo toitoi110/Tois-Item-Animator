@@ -2282,7 +2282,11 @@ void main() {
         const duration = animation.length;
         const frameCount = Math.ceil(duration * fps);
 
-        animation.select();
+        // idleアニメーションのframe 0でのrootの位置・回転・スケールを「3人称の基準」として取得
+        // 各フレームではrootをこの基準値に固定し、アニメーションによる移動・回転・スケールを除去する
+        const rootGroup = findGroupByName('root');
+        const idleAnim = Animator.animations.find(a => a.name === 'idle') || animation;
+        idleAnim.select();
 
         Group.all.forEach(group => {
             if (group.mesh) {
@@ -2295,17 +2299,18 @@ void main() {
         Cube.all.forEach(cube => { if (cube.mesh) cube.mesh.updateMatrixWorld(true); });
         Group.all.forEach(group => { if (group.mesh) group.mesh.updateMatrixWorld(true); });
 
-        // t=0でのrootの位置・回転を「基準」として保存
-        // 各フレームではrootをこの基準位置に固定し、アニメーションによる移動・回転のみ除去する
-        const rootGroup = findGroupByName('root');
         const rootRestPosition = rootGroup?.mesh
             ? rootGroup.mesh.position.clone()
             : new THREE.Vector3(0, 0, 0);
         const rootRestRotation = rootGroup?.mesh
             ? new THREE.Euler().copy(rootGroup.mesh.rotation)
             : new THREE.Euler(0, 0, 0);
-        // 3人称アニメーションではrootのscaleを常に1に固定（アニメーションによるスケール変化やt=0のスケール設定を無視）
-        const rootRestScale = new THREE.Vector3(1, 1, 1);
+        const rootRestScale = rootGroup?.mesh
+            ? rootGroup.mesh.scale.clone()
+            : new THREE.Vector3(1, 1, 1);
+
+        // ベイク対象のアニメーションを選択し直す
+        animation.select();
 
         for (let i = 0; i <= frameCount; i++) {
             const time = Math.min(i / fps, duration);
@@ -2430,6 +2435,7 @@ void main() {
             rootGroup.mesh.position.copy(rootRestPosition);
             rootGroup.mesh.rotation.copy(rootRestRotation);
             rootGroup.mesh.scale.copy(rootRestScale);
+            rootGroup.mesh.updateMatrix();
             // 全子孫のワールド行列を再計算
             rootGroup.mesh.updateMatrixWorld(true);
         }
