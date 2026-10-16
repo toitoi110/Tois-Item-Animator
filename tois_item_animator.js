@@ -5509,7 +5509,7 @@ void main() {
         author: 'Toi',
         description: 'Export gun models with frame-based animations for Minecraft 1.21.11+',
         icon: 'sports_esports',
-        version: '2.0.0',
+        version: '1.8.0',
         variant: 'desktop',
         min_version: '5.0.0',
         await_loading: true,
