@@ -389,6 +389,7 @@ vec4 calculateFinalColor(vec4 color) {
     return apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, fogColor);
 }
 
+
 layout(location = 8) in vec2 texCoordRight;
 layout(location = 9) in vec2 texCoordLeft;
 layout(location = 10) flat in int vIsWorld;
@@ -440,6 +441,7 @@ vec2 getArmUV(vec2 headUV, bool slim, bool isLeftSideGlobal) {
 }
 
 void main() {
+    
     vec2 texCoord = texCoord0;
     bool isHand = false;
     bool isLeftSideGlobal = false;
@@ -568,6 +570,7 @@ layout(location = 6) out vec2 texCoord0;
 layout(location = 7) out vec2 texCoordGlint;
 #endif
 
+
 layout(location = 8) out vec2 texCoordRight;
 layout(location = 9) out vec2 texCoordLeft;
 layout(location = 10) flat out int vIsWorld;
@@ -575,7 +578,10 @@ layout(location = 11) out vec3 vLocalPos;
 layout(location = 12) flat out int vIsLeftArm;
 layout(location = 13) flat out float vRatio;
 
+
+
 void main() {
+
     vLocalPos = (ModelViewMat * vec4(Position, 1.0)).xyz;
     vIsLeftArm = 0;
     float scaleX = length(ModelViewMat[0].xyz);
@@ -673,8 +679,8 @@ void main() {
         texCoordRight = uv / 64.0;
         texCoordLeft = uv / 64.0;
     }
-}
-`;
+
+}`;
 
     /**
      * 現在のプロジェクトIDを取得
