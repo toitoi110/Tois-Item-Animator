@@ -1,6 +1,6 @@
 
 Toi's Item Animator
-v1.8.0
+v2.0.0
 
 ---
 
@@ -18,21 +18,20 @@ toitoi110
 
 ---
 
-# 簡単に使い方について
+# 簡単に使い方について（Minecraft 26.2 / 26.3 対応）
 
-1. Blockbenchプラグインを使用して、モデル・アニメーションを作成して出力
+1. Blockbench でモデルとアニメーションを作成します（最上位グループ `root` と `idle` アニメーションが必須です）
 
-2. minecraft内でアイテムを取得し、item_modelを`名前空間:プレフィックス/アイテムID/アニメーションID`に設定
+2. メニューの「出力設定」から Item ID / 名前空間 / `pack.mcmeta` などを設定して出力します（剛体最適化と定義圧縮は自動で行われます）
 
-3. カスタムモデルデータのstrings[0]を、必要なら手のテクスチャパスに設定 (手のモデルの出力に関してはBlockbench内でプラグインの使い方を開いてください)
+3. Minecraft 内でアイテムを取得し、`item_model` コンポーネントを `名前空間:アイテム定義パス/アイテムID/アニメーションID`（アイテム定義パス空欄時は `名前空間:アイテムID/アニメーションID`）に設定します
 
-4. カスタムモデルデータのfloats[1]を、0または1に設定して手のモデルのWide/Slimを設定
-
-5. カスタムモデルデータのfloats[0]を、アニメーションの表示したいフレーム数に連続的に設定してアニメーションを再生
+4. `custom_model_data.floats[0]` に再生したいフレーム番号を連続的に設定してアニメーションを再生します
 
 アイテム取得コマンド例:
-give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={strings:["default_hand"],floats:[0,0]}]
+give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={floats:[0]}]
 
+※ 腕モデル（キューブ腕／26.3 バニラシェーダー腕）、条件式による表示切替、アニメーションブレンディング、3人称・左利き設定、Bezier IK の詳細は Blockbench 上部メニュー「Toi's Item Animator」→「情報・ヘルプ」をご参照ください。
 
 
 
@@ -67,16 +66,17 @@ and then configure display and animation settings.
 
 ---
 
-# Basic Usage
+# Basic Usage (Minecraft 26.2 / 26.3)
 
-1. Create and export your model and animations using the Blockbench plugin.
+1. Create your model and animations in Blockbench (a top-level `root` group and an `idle` animation are required).
 
-2. Set the item_model component to:
-namespace:prefix/item_id/animation_id
+2. Open "Export Settings", configure Item ID / Namespace / `pack.mcmeta`, and export (rigid-body merging and definition optimization run automatically).
 
-3. If necessary, set custom_model_data.strings[0] to the hand texture path.
-(For details on exporting the hand model, open the plugin usage guide inside Blockbench.)
+3. Set the item's `item_model` component to `namespace:item_path/item_id/animation_id` (or `namespace:item_id/animation_id` if Item Definition Path is empty).
 
-4. Set custom_model_data.floats[1] to 0 or 1 to configure the hand model type (Wide/Slim).
+4. Continuously update `custom_model_data.floats[0]` to the target frame index to play the animation.
 
-5. Set custom_model_data.floats[0] continuously to the desired animation frame number to play the animation.
+Example command:
+give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={floats:[0]}]
+
+※ For details on arm models (Cube / 26.3 Vanilla Hand Shader), group visibility conditions, animation blending, 3rd-person/offhand export, and Bezier IK, open "Toi's Item Animator" → "Information & Help" inside Blockbench.

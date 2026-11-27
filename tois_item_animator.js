@@ -18,105 +18,170 @@
             'settings.dialog.title'            : "Toi's Item Animator - 出力設定",
             'settings.section.basic'           : '**基本設定**',
             'settings.item_id.label'           : 'Item ID',
-            'settings.item_id.desc'            : 'リソースパック内でのアイテム識別子。アイテムモデル定義ファイル/モデルファイルのフォルダ名に使われます。小文字・アンダースコアのみ使用可能。',
+            'settings.item_id.desc'            : 'リソースパック内でのアイテム識別子。アイテム定義・モデルファイルの出力フォルダ名に使用されます。（小文字・数字・アンダースコア推奨）',
             'settings.namespace.label'         : '名前空間',
-            'settings.namespace.desc'          : 'モデルを出力するリソースパックの名前空間。',
+            'settings.namespace.desc'          : 'モデルを出力するリソースパックの名前空間（例: myproject）。',
             'settings.section.paths'           : '**パス設定**',
             'settings.model_path.label'        : 'モデルパス',
-            'settings.model_path.desc'         : 'モデルファイルの出力先。assets/名前空間/models/モデルパス/アイテムID/ に出力されます。weapon/sword のように階層も指定できます。',
-            'settings.item_path.label'         : 'アイテムモデル定義パス',
-            'settings.item_path.desc'          : 'アイテムモデル定義ファイルの出力先。assets/名前空間/items/アイテムモデル定義パス/アイテムID/ に出力されます。itemsフォルダ直下に設定する場合は省略してください。',
+            'settings.model_path.desc'         : 'モデルファイルの出力先。assets/名前空間/models/モデルパス/アイテムID/ に出力されます（例: weapon/sword）。',
+            'settings.item_path.label'         : 'アイテム定義パス',
+            'settings.item_path.desc'          : 'アイテム定義ファイルの出力先。assets/名前空間/items/アイテム定義パス/アイテムID/ に出力されます（items直下に出す場合は空欄）。',
             'settings.section.resourcepack'    : '**リソースパック**',
             'settings.pack_mcmeta.label'       : 'pack.mcmeta',
-            'settings.pack_mcmeta.desc'        : 'リソースパックの pack.mcmeta ファイルを選択してください。\nこのファイルと同じ階層にある assets/ フォルダ内にすべてのファイルが出力されます。',
+            'settings.pack_mcmeta.desc'        : '出力先リソースパックの pack.mcmeta を選択してください。\n同階層の assets/ フォルダ配下へ出力されます。',
             'settings.section.export_anims'    : '**エクスポートするアニメーション**',
-            'settings.anim_info.note'          : '\n\n※ この表示は設定画面を開き直すと最新の状態に更新されます。',
+            'settings.anim_info.note'          : '\n\n※ ダイアログ内のボタンから設定を変更すると即座に反映されます。',
             'settings.open_anim_selector.btn'  : 'アニメーションを選択・設定',
             'settings.section.anim'            : '**アニメーション設定**',
             'settings.fps.label'               : 'FPS',
-            'settings.fps.desc'                : 'アニメーションを何フレーム/秒に分割して出力するかを指定します。\n高いほど動きが滑らかになりますが、出力ファイル数・サイズが増加します。\n推奨: 20～30。',
+            'settings.fps.desc'                : 'アニメーションを1秒あたり何フレームに分割して出力するかを指定します。\n高いほど滑らかになりますがファイルサイズが増加します。（推奨: 20～30）',
             'settings.swap.label'              : 'スワップ時の手の振り',
-            'settings.swap.desc'               : 'ONにすると、アイテムを切り替えた際にバニラの「手を下げて上げる」アニメーションが再生されます。\n通常は OFF にして、このプラグインで手の動きを完全に制御します。',
+            'settings.swap.desc'               : 'ONにするとアイテム切替時のバニラの手振りアニメーションが再生されます。\nアニメーションを本プラグイン側で完全制御する場合は OFF を推奨します。',
             'settings.section.hand'            : '**腕モデル・バージョン設定**',
             'settings.version.label'           : 'Minecraft Version',
-            'settings.version.desc'            : '出力対象のバージョン。26.3選択時のみバニラシェーダー腕が利用可能です。',
+            'settings.version.26_2'            : 'Minecraft 26.2',
+            'settings.version.26_3'            : 'Minecraft 26.3',
+            'settings.version.desc'            : '出力対象バージョンを選択します。「バニラシェーダー腕」は Minecraft 26.3 専用です。',
             'settings.hand_mode.label'         : '腕モデルの出力',
-            'settings.hand_mode.desc'          : 'モデル内に腕用ダミーキューブが存在する場合の出力方法。\n「なし」にすると腕は一切出力されません（デフォルト）。\n「バニラシェーダー腕」は26.3選択時のみ利用可能です。',
+            'settings.hand_mode.desc'          : 'モデル内の腕グループ（hand/right_hand, left_hand）の出力方式です。\n「なし」: 腕を出力しません。\n「通常のキューブモデル」: 腕キューブをそのまま出力します。\n「バニラシェーダー腕」: player_head とシェーダーを用いてプレイヤー自身のスキン腕を描画します（26.3専用）。',
             'settings.hand_mode.none'          : 'なし（アイテムのみ・デフォルト）',
             'settings.hand_mode.cube'          : '通常のキューブモデル',
-            'settings.hand_mode.shader'        : 'バニラシェーダー腕 (26.3限定)',
+            'settings.hand_mode.shader'        : 'バニラシェーダー腕 (26.3専用)',
             'settings.overwrite_shaders.label' : '既存シェーダーを上書き',
-            'settings.overwrite_shaders.desc'  : 'バニラシェーダー腕を出力する際、リソースパック内に既存の shaders/core/entity.fsh・entity.vsh がある場合に上書きします。\nOFF（デフォルト）の場合、既に存在するファイルは上書きせず保持し、存在しないファイルのみ出力します。',
+            'settings.overwrite_shaders.desc'  : 'バニラシェーダー腕の出力時、既存の shaders/core/entity.fsh・entity.vsh を上書きします。\nOFF（デフォルト）の場合、既存ファイルは保持し不足分のみ生成します。',
             'settings.section.display'         : '**表示設定**',
             'settings.gui_light.label'         : 'GUIライト',
-            'settings.gui_light.side'          : 'Side（横から照らす・デフォルト）',
-            'settings.gui_light.front'         : 'Front（正面から均一に照らす）',
-            'settings.gui_light.desc'          : 'インベントリなどのGUI上での光源の位置。',
-            'settings.support_lefthand.label'  : '左利き（左手）に対応',
-            'settings.support_lefthand.desc'   : 'ONにすると firstperson_lefthand / thirdperson_lefthand を別ケースとして出力し、左手のDisplay設定を継承します（左手未設定時は右手設定を左右反転して継承）。\nOFFの場合は右利き専用として出力ファイルを軽量化します。',
+            'settings.gui_light.side'          : 'Side（側面ライティング・デフォルト）',
+            'settings.gui_light.front'         : 'Front（正面ライティング）',
+            'settings.gui_light.desc'          : 'インベントリやGUI画面でのライティング方式を選択します。',
+            'settings.support_lefthand.label'  : '左利き（オフハンド）に対応',
+            'settings.support_lefthand.desc'   : 'ONにすると firstperson_lefthand / thirdperson_lefthand を独立ケースとして出力し、左手Display設定を反映します（未設定時は右手設定を左右反転して継承）。\nOFFの場合は右手と共通化してファイルサイズを抑えます。',
             'settings.section.blend'           : '**アニメーションブレンディング**',
             'settings.blend_editor.label'      : 'アニメーションブレンディング',
-            'settings.blend_editor.btn'        : '設定を編集',
-            'settings.blend_editor.desc'       : '複数のアニメーションを、カスタムモデルデータのfloatsの複数のインデックスにそれぞれ割り当てることで、アニメーションをブレンドして再生する機能です。アニメーションの長さによってはアイテムモデル定義ファイルが極端に肥大化しやすいことには注意してください。',
+            'settings.blend_editor.btn'        : 'ブレンド設定を開く',
+            'settings.blend_editor.desc'       : '別のアニメーションを custom_model_data.floats に割り当てて加算合成します。\nレイヤー数やフレーム数が増えるとアイテム定義ファイルが大きくなるためご注意ください。',
             'settings.section.advanced'        : '**高度な設定**',
             'settings.speed_mode.label'        : '出力速度',
             'settings.speed_mode.unlimited'    : '無制限（最速）',
-            'settings.speed_mode.custom'       : 'カスタム（秒間ファイル数を指定）',
-            'settings.speed_mode.desc'         : '出力速度を制限してBlockbenchのフリーズを防ぎます。\nアニメーション数やFPSが多い場合、「無制限」ではUIが固まることがあります。\nフリーズする場合は「カスタム」を選択し、秒間ファイル数を下げてください。',
+            'settings.speed_mode.custom'       : 'カスタム（秒間ファイル数を制限）',
+            'settings.speed_mode.desc'         : '大量ファイルの出力時にBlockbenchがフリーズするのを防ぎます。\n動作が重い場合は「カスタム」を選んで秒間ファイル数を下げてください。',
             'settings.files_per_sec.label'     : '1秒間の出力ファイル制限',
-            'settings.files_per_sec.desc'      : '1秒間に出力される最大のファイル数を設定します。値が大きいほど速く完了しますが、負荷が大きくなります。環境によって調整してください。',
+            'settings.files_per_sec.desc'      : 'カスタムモード時の1秒あたりの最大出力ファイル数です。（推奨: 500～2000）',
             // ── アニメーション選択ダイアログ ──
             'ase.dialog.title'       : 'エクスポートアニメーション設定',
             'ase.col.name'           : 'アニメーション名',
             'ase.col.export'         : 'エクスポート',
             'ase.col.tp3'            : '3人称再生',
-            'ase.btn.all_export'     : '☑ エクスポート全選択',
-            'ase.btn.none_export'    : '☐ エクスポート全解除',
+            'ase.btn.all_export'     : '☑ すべて選択',
+            'ase.btn.none_export'    : '☐ すべて解除',
             'ase.empty'              : 'アニメーションがありません。Blockbenchでアニメーションを作成してください。',
             'ase.hint.export'        : '✅ <b>エクスポート</b>: アイテム定義を生成するアニメーション',
-            'ase.hint.tp3'           : '🎥 <b>3人称再生</b>: 3人称視点でもフレームアニメーションを再生する（OFFの場合はidle frame0の静止状態）',
+            'ase.hint.tp3'           : '🎥 <b>3人称再生</b>: 3人称視点でもアニメーションを再生（OFF時は idle フレーム0で静止）',
             'ase.btn.cancel'         : 'キャンセル',
             'ase.btn.save'           : '保存',
             'ase.saved'              : 'アニメーション設定を保存しました',
             // ── ブレンディング設定ダイアログ ──
             'bia.dialog.title'       : 'アニメーションブレンディング設定',
-            'bia.col.blend_name'     : 'アニメーションブレンディング名',
+            'bia.col.blend_name'     : 'ブレンドアニメーション',
             'bia.col.floats_index'   : 'floats index',
             'bia.col.apply_to'       : '適用先アニメーション',
             'bia.all_anims'          : '全てのアニメーション (*)',
             'bia.no_anims'           : '（アニメーションがありません）',
-            'bia.no_blend'           : 'アニメーションブレンディングがありません。「+ 追加」で追加してください。',
+            'bia.no_blend'           : 'ブレンド設定がありません。「＋ ブレンドを追加」から追加してください。',
             'bia.no_anim_option'     : '（アニメーションなし）',
             'bia.btn.add'            : '＋ ブレンドを追加',
-            'bia.btn.remove'         : '✕',
             'bia.remove.title'       : '削除',
-            'bia.hint'               : '一つのアニメーションに、複数のアニメーションを合成して再生できるようにします。<br>合成されるアニメーションはそれぞれ独立した custom model data の floats のインデックスを持ち、それぞれの値に応じて、現在再生されているアニメーションに加算される形でそれぞれのアニメーションが再生されます。',
+            'bia.hint'               : '選択したアニメーションを指定した custom_model_data.floats インデックスへ割り当て、メインアニメーションに加算合成して同時再生します。',
             'bia.btn.cancel'         : 'キャンセル',
             'bia.btn.save'           : '保存',
             'bia.saved'              : 'アニメーションブレンディング設定を保存しました',
-            // ── エクスポートメッセージ ──
-            'export.error.title'           : 'エクスポートエラー',
-            'export.error.model_structure' : 'モデル構造に問題があります:\n\n',
-            'export.error.settings'        : '出力設定が完了していません。「出力設定」を開いてpack.mcmetaを選択してください。',
-            'export.error.no_anims'        : 'エクスポート対象のアニメーションが選択されていません。',
-            'export.error.unsaved_tex.title': '未保存のテクスチャ',
+            // ── メニュー・アクション ──
+            'action.settings.name'       : '出力設定',
+            'action.settings.desc'       : 'エクスポート設定を開く',
+            'arm_rig.action.name'        : '腕リグを生成',
+            'arm_rig.action.desc'        : 'root配下に腕ダミーキューブ（hand/right_hand, left_hand）を生成',
+            'action.bezier_bake.name'    : 'Bake Bezier Curve',
+            'action.bezier_bake.desc'    : '選択中のアニメーションにBezier曲線IKをベイク',
+            'action.bezier_clear.name'   : 'Clear Bezier Curve',
+            'action.bezier_clear.desc'   : 'Bezier曲線IKでベイクしたキーフレームを削除',
+            'action.export_results.name' : '出力結果を確認',
+            'action.export_results.desc' : '最後にエクスポートしたアニメーション・フレーム数を確認',
+            'action.info_help.name'      : '情報・ヘルプ',
+            'action.info_help.desc'      : 'プラグインの概要・条件式・各種機能・Bezier IKの使い方を確認',
+            'action.export.name'         : '出力',
+            'action.export.desc'         : 'アイテムモデルとアニメーションをエクスポート',
+            // ── バリデーション ──
+            'validate.no_root'                 : '「root」グループが見つかりません。',
+            'validate.no_idle'                 : '「idle」アニメーションが見つかりません。',
+            // ── 条件式エラー ──
+            'cond.err.floats_format'           : '不正なfloats条件: "{token}"（floats.インデックス=値 の形式が必要です）',
+            'cond.err.floats_idx'              : '不正なfloatsインデックス: "{idx}"（0以上の整数が必要です）',
+            'cond.err.floats_min'              : '不正なfloats範囲の最小値: "{val}"',
+            'cond.err.floats_max'              : '不正なfloats範囲の最大値: "{val}"',
+            'cond.err.floats_empty_range'      : '不正なfloats範囲: ".."（最小値または最大値が必要です）',
+            'cond.err.floats_val'              : '不正なfloats値: "{val}"',
+            'cond.err.strings_format'          : '不正なstrings条件: "{token}"（strings.インデックス=値 の形式が必要です）',
+            'cond.err.strings_idx'             : '不正なstringsインデックス: "{idx}"（0以上の整数が必要です）',
+            'cond.err.strings_empty'           : '不正なstrings値: "{token}"（空の値は指定できません）',
+            'cond.err.flags_idx'               : '不正なflagsインデックス: "{idx}"（0以上の整数が必要です）',
+            'cond.err.unknown_atom'            : '不正な条件: "{token}"（"floats.", "strings.", または "flags." で始まる必要があります）',
+            'cond.err.unexpected_char'         : '予期しない文字 "{ch}"（位置 {pos}）: "[" が必要です',
+            'cond.err.no_close_bracket'        : '閉じ括弧 "]" が見つかりません: "{tail}"',
+            'cond.err.multiple_blocks'         : '条件は1つの [...] ブロックにまとめてください（OR条件は [[...][...]] 形式）: "{name}"',
+            'cond.err.group_prefix'            : 'グループ "{name}": {err}',
+            // ── 腕リグ・Bezier IK ──
+            'arm_rig.created'                  : 'root配下に腕ダミーキューブ（hand/right_hand, left_hand）を生成しました。',
+            'arm_rig.already_exists'           : 'すでに「hand」グループが存在します。上書きして再生成しますか？',
+            'arm_rig.overwrite'                : '上書き再生成',
+            'bezier.no_anim'                   : 'アニメーションが選択されていません',
+            'bezier.baking_title'              : 'Bezier IK ベイク中...',
+            'bezier.invalid_group'             : 'ID [{id}] のグループ構成が不正です。\nstart: {start}個 / end: {end}個 / curve: {curve}個\n\n※ startとendはそれぞれ必ず「1つずつ」作成してください。',
+            'bezier.overlapping_pivots'        : 'ID [{id}] のcurveグループ内の関節ピボットが全て同じ座標に重なっているため、カーブを計算できません。',
+            'bezier.baked_msg'                 : '{count}件のベジェ曲線をベイクしました',
+            'bezier.cleared_msg'               : '{count}件のベジェ曲線のキーフレームをクリアしました',
+            'bezier.bake_error'                : 'Bezier ベイクエラー: {err}',
+            'bezier.clear_error'               : 'Bezier クリアエラー: {err}',
+            // ── エクスポート・プログレス・完了 ──
+            'export.error.title'               : 'エクスポートエラー',
+            'export.error.model_structure'     : 'モデル構造または条件式に問題があります:\n\n',
+            'export.error.settings'            : '出力設定が完了していません。「出力設定」から Item ID と pack.mcmeta を設定してください。',
+            'export.error.no_anims'            : 'エクスポート対象のアニメーションが選択されていません。',
+            'export.error.unsaved_tex.title'   : '未保存のテクスチャ',
+            'export.error.unsaved_tex'         : '{count}個の未保存テクスチャがあります。エクスポート前にすべてファイル保存してください。',
+            'export.error.no_hand_group'       : 'バニラシェーダー腕が選択されていますが、「hand」グループ配下に「right_hand」または「left_hand」が見つかりません。',
+            'export.error.hand_multi_cubes'    : 'バニラシェーダー腕では、各腕グループ（{side}）内のキューブは厳密に1個である必要があります（現在 {count} 個）。',
+            'export.error.hand_shader_version' : 'バニラシェーダー腕は Minecraft 26.3 専用です。Minecraft Version で 26.3 を選択してください。',
+            'export.prep.title'                : '事前処理中: {item_id}',
+            'export.prep.preparing'            : '準備中...',
+            'export.prep.anim_processing'      : 'アニメーション "{name}" を準備中...',
+            'export.prep.anim_baking'          : '"{name}" をベイク中...',
+            'export.prep.trans_calc'           : '"{name}" の変換行列を計算中...',
+            'export.prep.blend_baking'         : '"{name}" 用ブレンド "{blend_id}" をベイク中...',
+            'export.prep.tp3_baking'           : '"{name}" の3人称をベイク中...',
+            'export.prep.rigid_merge'          : '剛体モデルの統合解析中...',
+            'export.prep.anim_count'           : '{current} / {total} アニメーション',
+            'export.prep.frame_count'          : 'フレーム {current} / {total}',
+            'export.progress.title'            : 'エクスポート中: {item_id}',
             'export.progress.creating_dirs'    : 'フォルダを作成中...',
-            'export.progress.generating_defs'  : 'アイテムモデル定義ファイルを生成中...',
+            'export.progress.generating_defs'  : 'アイテム定義ファイルを生成中...',
             'export.progress.generating_progress': 'アイテム定義を生成中: {name} ({current}/{total})',
+            'export.cancelled'                 : 'エクスポートがキャンセルされました',
+            'progress.preparing'               : '準備中...',
+            'progress.cancel'                  : 'キャンセル',
+            'progress.cancelling'              : 'キャンセル中...',
             'export.complete.title'            : 'エクスポート完了',
             'export.complete.title_warnings'   : 'エクスポート完了（警告あり）',
             'export.complete.desc'             : '{count}個のアニメーション（{files}ファイル）をエクスポートしました。',
             'export.complete.frames'           : 'フレーム数:',
             'export.complete.clamp_warnings'   : '{count}件のクランプ警告:',
-            'export.complete.console_detail'   : '詳細はコンソール (Ctrl+Shift+I) を確認してください',
-            'export.summary.frame_line'        : '• {name}: {frames}フレーム',
-            'export.prep.anim_count'           : '{current} / {total} アニメーション',
-            'export.prep.frame_count'          : 'フレーム {current} / {total}',
+            'export.complete.console_detail'   : '詳細は開発者ツールコンソール (Ctrl+Shift+I) を確認してください',
             'export.complete.no_clamp_warnings': '（クランプ警告なし）',
-            // ── フォーマットページ ──
+            'export.summary.frame_line'        : '• {name}: {frames}フレーム',
+            'export.summary.tp3_part'          : ' [3人称: {frames}フレーム]',
+            'export.summary.blend_part'        : ' [ブレンド: {count}件]',
+            // ── フォーマット・クランプ ──
             'format.title'                     : 'フォーマット情報',
-            'format.desc'                      : '* フレームベースのアニメーションエクスポートに対応\n* Minecraft 1.21.11+ のアイテム定義形式をサポート\n* Java Block/Item の全機能を継承',
-            // ── クランプ警告 ──
+            'format.desc'                      : '* Minecraft 26.2 / 26.3 対応のフレームアニメーション出力\n* 自動軽量化（剛体モデル統合・4×4行列最適化）搭載\n* 3人称・左利き・ブレンド合成・グループ条件式・Bezier IKに対応',
             'clamp.warning.downscale'          : 'ダウンスケール補正が限界({max}倍)を超えています: 必要={need}倍',
             'clamp.warning.offset'             : '{axis}軸オフセットが限界(±80)を超えています: {val}',
             // ── 設定インフォ ──
@@ -124,121 +189,164 @@
             'settings.anim_info.tp3'           : '3人称再生: {tp3List}',
             'settings.anim_info.none'          : '（未設定 — プロジェクト内の全アニメーション）',
             'settings.anim_info.empty'         : 'なし',
-            // ── 腕リグ・シェーダー関連メッセージ ──
-            'arm_rig.action.name'              : '腕リグを生成',
-            'arm_rig.action.desc'              : 'root配下に腕ダミーキューブ（hand/right_hand, hand/left_hand）を生成します。',
-            'arm_rig.created'                  : 'root配下に腕ダミーキューブ（hand/right_hand, hand/left_hand）を生成しました。',
-            'arm_rig.already_exists'           : 'すでに「hand」グループが存在します。上書きして再生成しますか？',
-            'arm_rig.no_root'                  : '「root」グループが存在しないため、新規作成して腕を配置しました。',
-            'export.error.no_hand_group'       : 'バニラシェーダー腕が選択されていますが、「hand」グループ配下に「right_hand」または「left_hand」が見つかりません。',
-            'export.error.hand_multi_cubes'    : 'バニラシェーダー腕では、各腕グループ（{side}）内のキューブは厳密に1個（4×12×4）である必要があります（現在 {count} 個）。',
-            'export.error.hand_shader_version' : 'バニラシェーダー腕は Minecraft 26.3 専用です。Minecraft Version で 26.3 を選択してください。',
-            'export.warning.hand_scaled'       : '腕ダミーキューブ（{side}）にスケール変換が含まれています。シェーダーの幾何判定が崩れる可能性があるため、スケール変更は行わないでください。',
-            // ── 追加機能（保存ガード・結果確認・条件式・軽量化） ──
-            'action.export_results.name'       : '出力結果を確認',
-            'action.export_results.desc'       : '最後にエクスポートした際のフレーム数を確認',
-            'action.condition_help.name'       : '条件式ヘルプ',
-            'action.condition_help.desc'       : 'グループ名に書く表示条件の書き方を確認',
-            'export.prep.rigid_merge'          : '剛体モデルの統合解析中...',
-            'export.error.condition_syntax'    : '条件式の構文エラーがあります:\n\n',
+            // ── 保存ガード・出力結果・統合ヘルプ ──
             'save.empty_kf.title'              : 'キーフレーム消失の警告',
-            'save.empty_kf.msg'                : '以下の定義済みアニメーションにキーフレームが1つも存在しません:\n\n・{anims}\n\n意図しないキーフレーム全削除や保存バグの可能性があります。確認してください。',
+            'save.empty_kf.msg'                : '以下の定義済みアニメーションにキーフレームが1つも存在しません:\n\n• {anims}\n\n意図しないキーフレーム全削除や保存不具合の可能性があります。確認してください。',
             'results.dialog.title'             : 'エクスポート出力結果',
             'results.empty.title'              : '出力結果を確認',
-            'results.empty.msg'                : 'エクスポート履歴が見つかりませんでした。一度モデルのエクスポートを行ってください。',
+            'results.empty.msg'                : 'エクスポート履歴が見つかりませんでした。一度モデルをエクスポートしてください。',
             'results.last_time'                : '最終エクスポート日時: {time}',
             'results.unknown_time'             : '不明',
             'results.close'                    : '閉じる',
             'results.frame_unit'               : 'フレーム',
             'results.tp3_tag'                  : ' [3人称: {count}フレーム]',
             'results.blend_tag'                : ' [ブレンド: {names}]',
-            'cond_help.dialog.title'           : '条件式ヘルプ - グループ名の表示条件',
-            'cond_help.close'                  : '閉じる',
-            'export.summary.tp3_part'          : ' [3人称: {frames}フレーム]',
-            'export.summary.blend_part'        : ' [ブレンド: {count}件]',
+            'info_help.dialog.title'           : "Toi's Item Animator v2.0.0 - 情報・ヘルプ",
+            'info_help.close'                  : '閉じる',
+            'info_help.tab.overview'           : '概要・基本',
+            'info_help.tab.conditions'         : '条件式',
+            'info_help.tab.features'           : '機能・軽量化',
+            'info_help.tab.bezier'             : 'Bezier IK',
+            'help.fallback_label'              : 'ヘルプ',
         },
         en: {
             // ── Settings dialog ──
             'settings.dialog.title'            : "Toi's Item Animator - Export Settings",
             'settings.section.basic'           : '**Basic Settings**',
             'settings.item_id.label'           : 'Item ID',
-            'settings.item_id.desc'            : 'Item identifier in the resource pack. Used as the folder name for model files and item model definition files. Only lowercase letters and underscores are allowed.',
+            'settings.item_id.desc'            : 'Item identifier inside the resource pack. Used as the subfolder name for item definitions and models (lowercase letters, digits, and underscores recommended).',
             'settings.namespace.label'         : 'Namespace',
-            'settings.namespace.desc'          : 'The namespace of the resource pack to export models into.',
+            'settings.namespace.desc'          : 'Target resource pack namespace (e.g. myproject).',
             'settings.section.paths'           : '**Path Settings**',
             'settings.model_path.label'        : 'Model Path',
-            'settings.model_path.desc'         : 'Output path for model files. Files are exported to assets/namespace/models/ModelPath/ItemID/. Hierarchical paths like weapon/sword are supported.',
-            'settings.item_path.label'         : 'Item Model Definition Path',
-                        'settings.item_path.desc'          : 'Output path for item model definition files. Files are exported to assets/namespace/items/ItemPath/ItemID/. Leave blank to output directly under the items folder.',
+            'settings.model_path.desc'         : 'Output subpath for model files: assets/namespace/models/ModelPath/ItemID/ (e.g. weapon/sword).',
+            'settings.item_path.label'         : 'Item Definition Path',
+            'settings.item_path.desc'          : 'Output subpath for item definition files: assets/namespace/items/ItemPath/ItemID/ (leave blank to place directly under items/).',
             'settings.section.resourcepack'    : '**Resource Pack**',
             'settings.pack_mcmeta.label'       : 'pack.mcmeta',
-            'settings.pack_mcmeta.desc'        : 'Select the pack.mcmeta file of the resource pack.\nAll files will be exported into the assets/ folder located next to this file.',
+            'settings.pack_mcmeta.desc'        : 'Select the pack.mcmeta file of your target resource pack.\nAll exported assets are written under its sibling assets/ folder.',
             'settings.section.export_anims'    : '**Export Animations**',
-            'settings.anim_info.note'          : '\n\n※ This list updates when you reopen the settings dialog.',
+            'settings.anim_info.note'          : '\n\n※ Changes made in the selector dialog are applied immediately.',
             'settings.open_anim_selector.btn'  : 'Select / Configure Animations',
             'settings.section.anim'            : '**Animation Settings**',
             'settings.fps.label'               : 'FPS',
-            'settings.fps.desc'                : 'Specifies how many frames per second the animation is split into for export.\nHigher values produce smoother motion but increase the number and size of output files.\nRecommended: 20–30.',
+            'settings.fps.desc'                : 'Frames per second sampled when baking animations.\nHigher values look smoother but increase file size (recommended: 20–30).',
             'settings.swap.label'              : 'Hand Swing on Swap',
-            'settings.swap.desc'               : 'When ON, the vanilla hand-lowering animation plays when switching items.\nIt is usually better to turn this OFF and fully control hand motion with this plugin.',
+            'settings.swap.desc'               : 'When ON, vanilla plays its swap hand-lowering swing animation.\nRecommended OFF when controlling item/hand animation completely via this plugin.',
             'settings.section.hand'            : '**Arm Model & Version Settings**',
             'settings.version.label'           : 'Minecraft Version',
-            'settings.version.desc'            : 'Target version for export. Vanilla Hand Shader is only available in 26.3.',
+            'settings.version.26_2'            : 'Minecraft 26.2',
+            'settings.version.26_3'            : 'Minecraft 26.3',
+            'settings.version.desc'            : 'Select the target Minecraft version. Vanilla Hand Shader requires Minecraft 26.3.',
             'settings.hand_mode.label'         : 'Arm Model Export',
-            'settings.hand_mode.desc'          : 'How arm dummy cubes in the model are exported.\n"None": No arm is exported (default).\n"Vanilla Hand Shader" is exclusive to 26.3.',
+            'settings.hand_mode.desc'          : 'How arm dummy groups (hand/right_hand, left_hand) are exported.\n"None": Export item only.\n"Standard Cube Model": Export arm cubes directly.\n"Vanilla Hand Shader": Render the player skin arm using player_head and shaders (26.3 only).',
             'settings.hand_mode.none'          : 'None (Item only, default)',
             'settings.hand_mode.cube'          : 'Standard Cube Model',
             'settings.hand_mode.shader'        : 'Vanilla Hand Shader (26.3 only)',
             'settings.overwrite_shaders.label' : 'Overwrite Existing Shaders',
-            'settings.overwrite_shaders.desc'  : 'When exporting with Vanilla Hand Shader, overwrites existing shaders/core/entity.fsh and entity.vsh files in the resource pack.\nWhen OFF (default), existing files are preserved and only missing files are written.',
+            'settings.overwrite_shaders.desc'  : 'Overwrites existing shaders/core/entity.fsh and entity.vsh when exporting Vanilla Hand Shader.\nWhen OFF (default), existing files are preserved and only missing ones are created.',
             'settings.section.display'         : '**Display Settings**',
             'settings.gui_light.label'         : 'GUI Light',
             'settings.gui_light.side'          : 'Side (default)',
-            'settings.gui_light.front'         : 'Front (uniform illumination)',
-            'settings.gui_light.desc'          : 'Lighting direction on GUI screens such as the inventory.',
+            'settings.gui_light.front'         : 'Front (uniform lighting)',
+            'settings.gui_light.desc'          : 'Lighting direction used in inventory and GUI displays.',
             'settings.support_lefthand.label'  : 'Support Left-Hand (Offhand)',
-            'settings.support_lefthand.desc'   : 'When ON, exports firstperson_lefthand and thirdperson_lefthand as separate cases inheriting left-hand Display settings (falling back to mirrored right-hand settings if unset).\nWhen OFF, shares right-hand transforms to keep exported files smaller.',
+            'settings.support_lefthand.desc'   : 'When ON, exports firstperson_lefthand and thirdperson_lefthand as separate cases using left-hand Display settings (mirrored from right-hand if unset).\nWhen OFF, shares right-hand transforms to keep files smaller.',
             'settings.section.blend'           : '**Animation Blending**',
             'settings.blend_editor.label'      : 'Animation Blending',
-            'settings.blend_editor.btn'        : 'Edit Settings',
-            'settings.blend_editor.desc'       : 'A feature that blends multiple animations by assigning each to a separate index of custom_model_data floats. Note that item model definition files can become very large depending on animation length.',
+            'settings.blend_editor.btn'        : 'Open Blend Editor',
+            'settings.blend_editor.desc'       : 'Additive animation blending driven by custom_model_data.floats indices.\nNote that combining long animations or many layers increases item definition size.',
             'settings.section.advanced'        : '**Advanced Settings**',
             'settings.speed_mode.label'        : 'Export Speed',
             'settings.speed_mode.unlimited'    : 'Unlimited (fastest)',
-            'settings.speed_mode.custom'       : 'Custom (specify files per second)',
-            'settings.speed_mode.desc'         : 'Limits export speed to prevent Blockbench from freezing.\nIf the UI freezes with many animations or high FPS, select Custom and reduce the file limit.\nChoose Custom and lower the value if Blockbench freezes.',
+            'settings.speed_mode.custom'       : 'Custom (limit files/sec)',
+            'settings.speed_mode.desc'         : 'Throttles batch file writes to avoid freezing Blockbench during large exports.\nChoose Custom and lower the limit if UI responsiveness drops.',
             'settings.files_per_sec.label'     : 'Max Files per Second',
-            'settings.files_per_sec.desc'      : 'Sets the maximum number of files exported per second. Higher values finish faster but increase load. Adjust according to your environment.',
+            'settings.files_per_sec.desc'      : 'Maximum files written per second in Custom mode (recommended: 500–2000).',
             // ── Animation selector dialog ──
             'ase.dialog.title'       : 'Export Animation Settings',
             'ase.col.name'           : 'Animation Name',
             'ase.col.export'         : 'Export',
             'ase.col.tp3'            : '3rd Person',
-            'ase.btn.all_export'     : '☑ Select All (Export)',
-            'ase.btn.none_export'    : '☐ Deselect All (Export)',
+            'ase.btn.all_export'     : '☑ Select All',
+            'ase.btn.none_export'    : '☐ Deselect All',
             'ase.empty'              : 'No animations found. Please create animations in Blockbench.',
             'ase.hint.export'        : '✅ <b>Export</b>: Animations for which item definitions are generated',
-            'ase.hint.tp3'           : '🎥 <b>3rd Person</b>: Play frame animation in third-person view (when OFF, shows idle frame 0)',
+            'ase.hint.tp3'           : '🎥 <b>3rd Person</b>: Play animation in third-person view (when OFF, shows idle frame 0)',
             'ase.btn.cancel'         : 'Cancel',
             'ase.btn.save'           : 'Save',
             'ase.saved'              : 'Animation settings saved',
             // ── Blending editor dialog ──
             'bia.dialog.title'       : 'Animation Blending Settings',
-            'bia.col.blend_name'     : 'Blend Animation Name',
+            'bia.col.blend_name'     : 'Blend Animation',
             'bia.col.floats_index'   : 'floats index',
             'bia.col.apply_to'       : 'Apply To',
             'bia.all_anims'          : 'All animations (*)',
             'bia.no_anims'           : '(No animations)',
-            'bia.no_blend'           : 'No animation blending configured. Click "+ Add" to add one.',
+            'bia.no_blend'           : 'No blend layers configured. Click "+ Add Blend" to add one.',
             'bia.no_anim_option'     : '(No animations)',
             'bia.btn.add'            : '+ Add Blend',
-            'export.cancelled'             : 'Export cancelled',
-            // ── Menu actions ──
-            'action.settings.name'  : 'Export Settings',
-            'action.settings.desc'  : 'Open export settings',
-            'action.export.name'    : 'Export',
-            'action.export.desc'    : 'Export the model',
+            'bia.remove.title'       : 'Remove',
+            'bia.hint'               : 'Assigns secondary animations to custom_model_data.floats indices so they blend additively on top of active main animations.',
+            'bia.btn.cancel'         : 'Cancel',
+            'bia.btn.save'           : 'Save',
+            'bia.saved'              : 'Animation blending settings saved',
+            // ── Menu Actions ──
+            'action.settings.name'       : 'Export Settings',
+            'action.settings.desc'       : 'Open export settings',
+            'arm_rig.action.name'        : 'Generate Arm Rig',
+            'arm_rig.action.desc'        : 'Generate arm dummy cubes under root (hand/right_hand, left_hand)',
+            'action.bezier_bake.name'    : 'Bake Bezier Curve',
+            'action.bezier_bake.desc'    : 'Bake Bezier Curve IK into keyframes for the selected animation',
+            'action.bezier_clear.name'   : 'Clear Bezier Curve',
+            'action.bezier_clear.desc'   : 'Clear baked Bezier Curve IK keyframes from the selected animation',
+            'action.export_results.name' : 'View Export Results',
+            'action.export_results.desc' : 'View animation and frame counts from the last export',
+            'action.info_help.name'      : 'Information & Help',
+            'action.info_help.desc'      : 'View plugin overview, condition syntax, features, and Bezier IK guide',
+            'action.export.name'         : 'Export',
+            'action.export.desc'         : 'Export item models and animations',
+            // ── Validation ──
+            'validate.no_root'                 : '"root" group was not found.',
+            'validate.no_idle'                 : '"idle" animation was not found.',
+            // ── Condition Errors ──
+            'cond.err.floats_format'           : 'Invalid floats condition: "{token}" (expected floats.index=value)',
+            'cond.err.floats_idx'              : 'Invalid floats index: "{idx}" (non-negative integer required)',
+            'cond.err.floats_min'              : 'Invalid minimum in floats range: "{val}"',
+            'cond.err.floats_max'              : 'Invalid maximum in floats range: "{val}"',
+            'cond.err.floats_empty_range'      : 'Invalid floats range: ".." (min or max required)',
+            'cond.err.floats_val'              : 'Invalid floats value: "{val}"',
+            'cond.err.strings_format'          : 'Invalid strings condition: "{token}" (expected strings.index=value)',
+            'cond.err.strings_idx'             : 'Invalid strings index: "{idx}" (non-negative integer required)',
+            'cond.err.strings_empty'           : 'Invalid strings value: "{token}" (value cannot be empty)',
+            'cond.err.flags_idx'               : 'Invalid flags index: "{idx}" (non-negative integer required)',
+            'cond.err.unknown_atom'            : 'Invalid condition: "{token}" (must start with "floats.", "strings.", or "flags.")',
+            'cond.err.unexpected_char'         : 'Unexpected character "{ch}" at pos {pos}: "[" expected',
+            'cond.err.no_close_bracket'        : 'Missing closing bracket "]": "{tail}"',
+            'cond.err.multiple_blocks'         : 'Combine conditions inside a single [...] block (use [[...][...]] for OR): "{name}"',
+            'cond.err.group_prefix'            : 'Group "{name}": {err}',
+            // ── Arm Rig & Bezier IK ──
+            'arm_rig.created'                  : 'Generated arm dummy cubes (hand/right_hand, left_hand) under root/.',
+            'arm_rig.already_exists'           : 'The "hand" group already exists. Overwrite and recreate?',
+            'arm_rig.overwrite'                : 'Overwrite',
+            'bezier.no_anim'                   : 'No animation selected',
+            'bezier.baking_title'              : 'Baking Bezier IK...',
+            'bezier.invalid_group'             : 'Invalid Bezier group setup for ID [{id}].\nstart: {start}, end: {end}, curve: {curve}\n\nCreate exactly 1 start group and 1 end group.',
+            'bezier.overlapping_pivots'        : 'Cannot compute Bezier curve for ID [{id}]: all segment pivots share the same position.',
+            'bezier.baked_msg'                 : 'Baked {count} bezier curve(s)',
+            'bezier.cleared_msg'               : 'Cleared keyframes for {count} bezier curve(s)',
+            'bezier.bake_error'                : 'Bezier Bake Error: {err}',
+            'bezier.clear_error'               : 'Bezier Clear Error: {err}',
             // ── Exporting Process ──
+            'export.error.title'               : 'Export Error',
+            'export.error.model_structure'     : 'Model structure or condition syntax errors:\n\n',
+            'export.error.settings'            : 'Export settings are incomplete. Please set Item ID and pack.mcmeta in Export Settings.',
+            'export.error.no_anims'            : 'No animations selected for export.',
+            'export.error.unsaved_tex.title'   : 'Unsaved Textures',
+            'export.error.unsaved_tex'         : '{count} unsaved texture(s) without a file path. Please save all textures before exporting.',
+            'export.error.no_hand_group'       : 'Vanilla Hand Shader is selected, but "right_hand" or "left_hand" was not found under "hand".',
+            'export.error.hand_multi_cubes'    : 'In Vanilla Hand Shader mode, each arm group ({side}) must contain strictly 1 cube, but found {count}.',
+            'export.error.hand_shader_version' : 'Vanilla Hand Shader requires Minecraft 26.3. Please select 26.3 under Minecraft Version.',
             'export.prep.title'                : 'Preprocessing: {item_id}',
             'export.prep.preparing'            : 'Preparing...',
             'export.prep.anim_processing'      : 'Preprocessing animation "{name}"...',
@@ -246,48 +354,38 @@
             'export.prep.trans_calc'           : 'Calculating transformations for "{name}"...',
             'export.prep.blend_baking'         : 'Baking blend "{blend_id}" for "{name}"...',
             'export.prep.tp3_baking'           : 'Baking 3rd person for "{name}"...',
-            'export.progress.title'            : 'Exporting: {item_id}',
-            'export.progress.creating_dirs'    : 'Creating directories...',
-            'export.progress.generating_defs'  : 'Generating item model definition files...',
-            'export.progress.generating_progress': 'Generating item definition: {name} ({current}/{total})',
-            'export.complete.title'            : 'Export Complete',
-            'export.complete.title_warnings'   : 'Export Complete (with warnings)',
-            'export.complete.desc'             : 'Exported {count} animation(s) ({files} files).',
-            'export.complete.frames'           : 'Frames:',
-            'export.complete.clamp_warnings'   : '{count} clamp warning(s):',
-            'export.complete.console_detail'   : 'Check the console (Ctrl+Shift+I) for details',
-            'export.summary.frame_line'        : '• {name}: {frames} frames',
+            'export.prep.rigid_merge'          : 'Analyzing rigid-body merging...',
             'export.prep.anim_count'           : '{current} / {total} animation(s)',
             'export.prep.frame_count'          : 'Frame {current} / {total}',
+            'export.progress.title'            : 'Exporting: {item_id}',
+            'export.progress.creating_dirs'    : 'Creating directories...',
+            'export.progress.generating_defs'  : 'Generating item definition files...',
+            'export.progress.generating_progress': 'Generating item definition: {name} ({current}/{total})',
+            'export.cancelled'                 : 'Export cancelled',
+            'progress.preparing'               : 'Preparing...',
+            'progress.cancel'                  : 'Cancel',
+            'progress.cancelling'              : 'Cancelling...',
+            'export.complete.title'            : 'Export Complete',
+            'export.complete.title_warnings'   : 'Export Complete (with warnings)',
+            'export.complete.desc'             : 'Exported {count} animation(s) ({files} file(s)).',
+            'export.complete.frames'           : 'Frames:',
+            'export.complete.clamp_warnings'   : '{count} clamp warning(s):',
+            'export.complete.console_detail'   : 'Check the DevTools console (Ctrl+Shift+I) for details',
             'export.complete.no_clamp_warnings': '(No clamp warnings)',
-            // ── Format Page ──
+            'export.summary.frame_line'        : '• {name}: {frames} frames',
+            'export.summary.tp3_part'          : ' [3P: {frames} frames]',
+            'export.summary.blend_part'        : ' [Blend: {count}]',
+            // ── Format Page & Clamp Warnings ──
             'format.title'                     : 'Format Information',
-            'format.desc'                      : '* Supports frame-based animation export\n* Supports Minecraft 1.21.11+ item definition format\n* Inherits all features of Java Block/Item',
-            // ── Clamp Warnings ──
+            'format.desc'                      : '* Frame-based animation export for Minecraft 26.2 / 26.3\n* Automatic optimization (rigid-body merging & 4x4 matrix transforms)\n* Supports 3rd person, offhand, blending, visibility conditions & Bezier IK',
             'clamp.warning.downscale'          : 'Downscale correction exceeds limit ({max}x): Required = {need}x',
             'clamp.warning.offset'             : '{axis}-axis offset exceeds limit (±80): {val}',
             // ── Settings Info ──
             'settings.anim_info.export'        : 'Export: {exportList}',
             'settings.anim_info.tp3'           : '3rd Person: {tp3List}',
-            'settings.anim_info.none'          : '(Not configured - All animations in project)',
+            'settings.anim_info.none'          : '(Not configured - All non-blend animations)',
             'settings.anim_info.empty'         : 'None',
-            // ── Arm Rig & Shader Messages ──
-            'arm_rig.action.name'              : 'Generate Arm Rig',
-            'arm_rig.action.desc'              : 'Generate arm dummy cubes under root (hand/right_hand, hand/left_hand).',
-            'arm_rig.created'                  : 'Generated arm dummy cubes (hand/right_hand, hand/left_hand) under root/.',
-            'arm_rig.already_exists'           : 'The "hand" group already exists. Overwrite and recreate?',
-            'arm_rig.no_root'                  : '"root" group was not found; created a new root group and generated arm dummy cubes.',
-            'export.error.no_hand_group'       : 'Vanilla Hand Shader is selected, but "right_hand" or "left_hand" was not found under the "hand" group.',
-            'export.error.hand_multi_cubes'    : 'In Vanilla Hand Shader mode, each arm group ({side}) must contain exactly 1 cube (4x12x4), but found {count}.',
-            'export.error.hand_shader_version' : 'Vanilla Hand Shader requires Minecraft 26.3. Please select 26.3 under Minecraft Version.',
-            'export.warning.hand_scaled'       : 'Arm dummy cube ({side}) has scaling transformations applied. Scale modifications may break shader geometric detection; please keep scale uniform.',
-            // ── Added features (Save Guard, Results, Conditions, Optimization) ──
-            'action.export_results.name'       : 'View Export Results',
-            'action.export_results.desc'       : 'View frame counts from the last export',
-            'action.condition_help.name'       : 'Condition Syntax Help',
-            'action.condition_help.desc'       : 'View how to write visibility conditions in group names',
-            'export.prep.rigid_merge'          : 'Analyzing rigid-body model merging...',
-            'export.error.condition_syntax'    : 'Condition syntax errors found:\n\n',
+            // ── Save Guard, Results, Info & Help ──
             'save.empty_kf.title'              : 'Missing Keyframes Warning',
             'save.empty_kf.msg'                : 'The following animations have a duration but contain 0 keyframes:\n\n• {anims}\n\nThis may indicate accidental keyframe deletion or a save issue. Please check.',
             'results.dialog.title'             : 'Export Results',
@@ -296,13 +394,16 @@
             'results.last_time'                : 'Last Export: {time}',
             'results.unknown_time'             : 'Unknown',
             'results.close'                    : 'Close',
-            'results.frame_unit'               : 'frames',
+            'results.frame_unit'               : ' frames',
             'results.tp3_tag'                  : ' [3P: {count} frames]',
             'results.blend_tag'                : ' [Blend: {names}]',
-            'cond_help.dialog.title'           : 'Condition Syntax Help - Group Visibility Conditions',
-            'cond_help.close'                  : 'Close',
-            'export.summary.tp3_part'          : ' [3P: {frames} frames]',
-            'export.summary.blend_part'        : ' [Blend: {count}]',
+            'info_help.dialog.title'           : "Toi's Item Animator v2.0.0 - Information & Help",
+            'info_help.close'                  : 'Close',
+            'info_help.tab.overview'           : 'Overview',
+            'info_help.tab.conditions'         : 'Conditions',
+            'info_help.tab.features'           : 'Features',
+            'info_help.tab.bezier'             : 'Bezier IK',
+            'help.fallback_label'              : 'Help',
         }
     };
 
@@ -327,10 +428,9 @@
     let exportAction;
     let bakeBezierAction;
     let clearBezierAction;
-    let helpBezierAction;
     let createArmRigAction;
     let exportResultsAction;
-    let conditionHelpAction;
+    let infoHelpAction;
     let menu;
     let groupBehaviorOverride;
 
@@ -949,7 +1049,7 @@ void main() {
             // display.scaleで補正できる範囲を確認（最大4倍）
             const compensationScale = 1 / downscale;
             if (compensationScale > MAX_DISPLAY_SCALE) {
-                warnings.push(`ダウンスケール補正が限界(${MAX_DISPLAY_SCALE}倍)を超えています: 必要=${compensationScale.toFixed(2)}倍`);
+                warnings.push(t('clamp.warning.downscale', { max: MAX_DISPLAY_SCALE, need: compensationScale.toFixed(2) }));
             }
         }
 
@@ -957,7 +1057,7 @@ void main() {
         for (let i = 0; i < 3; i++) {
             if (Math.abs(offset[i]) > 80) {
                 const axis = ['X', 'Y', 'Z'][i];
-                warnings.push(`${axis}軸オフセットが限界(±80)を超えています: ${offset[i].toFixed(2)}`);
+                warnings.push(t('clamp.warning.offset', { axis, val: offset[i].toFixed(2) }));
             }
         }
 
@@ -1317,13 +1417,13 @@ void main() {
             const rest = token.substring('floats.'.length);
             const eqIdx = rest.indexOf('=');
             if (eqIdx === -1) {
-                return { node: null, error: `不正なfloats条件: "${token}" (floats.インデックス=値 の形式が必要です)` };
+                return { node: null, error: t('cond.err.floats_format', { token }) };
             }
             const indexStr = rest.substring(0, eqIdx).trim();
             const rangeStr = rest.substring(eqIdx + 1).trim();
             const index = parseInt(indexStr, 10);
             if (isNaN(index) || index < 0 || String(index) !== indexStr) {
-                return { node: null, error: `不正なfloatsインデックス: "${indexStr}" (0以上の整数が必要です)` };
+                return { node: null, error: t('cond.err.floats_idx', { idx: indexStr }) };
             }
             let min = null, max = null;
             const doubleDotIdx = rangeStr.indexOf('..');
@@ -1332,18 +1432,18 @@ void main() {
                 const maxStr = rangeStr.substring(doubleDotIdx + 2);
                 if (minStr.length > 0) {
                     min = parseFloat(minStr);
-                    if (isNaN(min)) return { node: null, error: `不正なfloats範囲の最小値: "${minStr}"` };
+                    if (isNaN(min)) return { node: null, error: t('cond.err.floats_min', { val: minStr }) };
                 }
                 if (maxStr.length > 0) {
                     max = parseFloat(maxStr);
-                    if (isNaN(max)) return { node: null, error: `不正なfloats範囲の最大値: "${maxStr}"` };
+                    if (isNaN(max)) return { node: null, error: t('cond.err.floats_max', { val: maxStr }) };
                 }
                 if (min === null && max === null) {
-                    return { node: null, error: `不正なfloats範囲: ".." (最小値または最大値が必要です)` };
+                    return { node: null, error: t('cond.err.floats_empty_range') };
                 }
             } else {
                 const val = parseFloat(rangeStr);
-                if (isNaN(val)) return { node: null, error: `不正なfloats値: "${rangeStr}"` };
+                if (isNaN(val)) return { node: null, error: t('cond.err.floats_val', { val: rangeStr }) };
                 min = val;
                 max = val;
             }
@@ -1353,16 +1453,16 @@ void main() {
             const rest = token.substring('strings.'.length);
             const eqIdx = rest.indexOf('=');
             if (eqIdx === -1) {
-                return { node: null, error: `不正なstrings条件: "${token}" (strings.インデックス=値 の形式が必要です)` };
+                return { node: null, error: t('cond.err.strings_format', { token }) };
             }
             const indexStr = rest.substring(0, eqIdx).trim();
             const valStr = rest.substring(eqIdx + 1).trim();
             const index = parseInt(indexStr, 10);
             if (isNaN(index) || index < 0 || String(index) !== indexStr) {
-                return { node: null, error: `不正なstringsインデックス: "${indexStr}" (0以上の整数が必要です)` };
+                return { node: null, error: t('cond.err.strings_idx', { idx: indexStr }) };
             }
             if (!valStr) {
-                return { node: null, error: `不正なstrings値: "${token}" (空の値は指定できません)` };
+                return { node: null, error: t('cond.err.strings_empty', { token }) };
             }
             return { node: { type: 'strings', index, value: valStr, negate }, error: null };
         }
@@ -1370,11 +1470,11 @@ void main() {
             const indexStr = token.substring('flags.'.length).trim();
             const index = parseInt(indexStr, 10);
             if (isNaN(index) || index < 0 || String(index) !== indexStr) {
-                return { node: null, error: `不正なflagsインデックス: "${indexStr}" (0以上の整数が必要です)` };
+                return { node: null, error: t('cond.err.flags_idx', { idx: indexStr }) };
             }
             return { node: { type: 'flags', index, negate }, error: null };
         }
-        return { node: null, error: `不正な条件: "${token}" ("floats.", "strings.", または "flags." で始まる必要があります)` };
+        return { node: null, error: t('cond.err.unknown_atom', { token }) };
     }
 
     function parseConditionItem(item) {
@@ -1404,13 +1504,13 @@ void main() {
                 }
 
                 if (rest[pos] !== '[') {
-                    errors.push(`予期しない文字 "${rest[pos]}" (位置 ${pos}): "[" が必要です`);
+                    errors.push(t('cond.err.unexpected_char', { ch: rest[pos], pos }));
                     break;
                 }
 
                 const closePos = findMatchingBracket(rest, pos);
                 if (closePos === -1) {
-                    errors.push('閉じ括弧 "]" が見つかりません');
+                    errors.push(t('cond.err.no_close_bracket', { tail: rest.substring(pos) }));
                     break;
                 }
 
@@ -1484,7 +1584,7 @@ void main() {
             return {
                 baseName,
                 condition: null,
-                errors: [`閉じ括弧 "]" が見つかりません: "${name.substring(openPos)}"`]
+                errors: [t('cond.err.no_close_bracket', { tail: name.substring(openPos) })]
             };
         }
         const trailing = name.substring(closePos + 1).trim();
@@ -1492,7 +1592,7 @@ void main() {
             return {
                 baseName,
                 condition: null,
-                errors: [`条件は1つの [...] ブロックにまとめてください（OR条件は [[...][...]] 形式）: "${name}"`]
+                errors: [t('cond.err.multiple_blocks', { name })]
             };
         }
         const innerContent = name.substring(openPos + 1, closePos);
@@ -1512,7 +1612,7 @@ void main() {
                 const parsed = parseGroupConditions(group.name);
                 if (parsed.errors && parsed.errors.length > 0) {
                     for (const err of parsed.errors) {
-                        errorMessages.push(`グループ "${group.name}": ${err}`);
+                        errorMessages.push(t('cond.err.group_prefix', { name: group.name, err }));
                     }
                 }
             }
@@ -1548,14 +1648,14 @@ void main() {
         // root グループチェック
         const rootGroup = findGroupByName('root');
         if (!rootGroup) {
-            errors.push('「root」グループが見つかりません。');
+            errors.push(t('validate.no_root'));
             return { valid: false, errors };
         }
 
         // idle アニメーションチェック
         const hasIdle = Animator.animations.some(anim => anim.name === 'idle');
         if (!hasIdle) {
-            errors.push('「idle」アニメーションが見つかりません。');
+            errors.push(t('validate.no_idle'));
         }
 
         // 条件式構文チェック
@@ -1651,7 +1751,7 @@ void main() {
                 data: () => ({
                     current: 0,
                     total: totalSteps,
-                    message: '準備中...',
+                    message: t('progress.preparing'),
                     cancelled: false
                 }),
                 computed: {
@@ -1670,7 +1770,7 @@ void main() {
                         </div>
                         <div style="text-align: right; margin-top: 16px;">
                             <button @click="cancelled = true" :disabled="cancelled">
-                                {{ cancelled ? 'キャンセル中...' : 'キャンセル' }}
+                                {{ cancelled ? '${t('progress.cancelling')}' : '${t('progress.cancel')}' }}
                             </button>
                         </div>
                     </div>
@@ -1743,58 +1843,6 @@ void main() {
      */
 
     // --- BEZIER IK HELPERS ---
-    function showBezierHelpDialog() {
-        const isJa = getCurrentLang() === 'ja';
-        const dialog = new Dialog({
-            id: 'bezier_help_dialog',
-            title: isJa ? 'ベジェ曲線IKの使い方' : 'Bezier Curve IK Help',
-            width: 600,
-            lines: isJa ? [
-                '<style>#bezier_help_dialog .dialog_content { min-width: 550px; }</style>',
-                '<h2>ベジェ曲線IK機能について</h2>',
-                '<p>指定したベジェ曲線の軌道に沿ってパーツを自動配置し、キーフレームとしてベイクする機能です。</p>',
-                '<h3>基本的な使い方</h3>',
-                '<ol>',
-                '<li><strong>[bezier.start.任意のID]</strong> グループを作成し、曲線の「始点」でキーフレームを打ちます。</li>',
-                '<li><strong>[bezier.end.任意のID]</strong> グループを作成し、曲線の「終点」でキーフレームを打ちます。</li>',
-                '<li><strong>[bezier.handle.任意のID]</strong> グループを作成し、曲線の「制御点（コントロールポイント）」でキーフレームを打ちます。（複数可）</li>',
-                '<li><strong>[bezier.curve=任意のID]</strong> グループを作成し、曲線に沿わせたいパーツ群をその中に入れます。</li>',
-                '<li>アニメーションを再生状態にして、「Bake Bezier Curve」を実行します。</li>',
-                '</ol>',
-                '<h3>綺麗に繋げるための重要ルール</h3>',
-                '<ul>',
-                '<li><strong>パーツを一列に並べる</strong>: エディターの初期状態では、[bezier.curve=ID] 内のパーツを <strong>Y軸方向（上下）に一直線に</strong> 並べてください。（アウトライナーの上から下に向かって順番に繋がります）</li>',
-                '<li><strong>ピボットを関節に置く</strong>: 各パーツのピボット（原点）は、<strong>次のパーツ（アウトライナーで一つ下のパーツ）と繋がる関節の位置</strong> に配置してください。</li>',
-                '</ul>',
-                '<h3>たるみ・間隔の自動調整</h3>',
-                '<p>StartとEndの距離がパーツの合計長より「短い」場合、パーツは圧縮されず、制御点の方向へ自動的にたるんで（曲がって）長さを吸収します。</p>',
-                '<p>逆に「届かない」ほど離れている場合は、パーツは引き伸ばされず、均等な隙間をあけて一直線に配置されます。</p>'
-            ] : [
-                '<style>#bezier_help_dialog .dialog_content { min-width: 550px; }</style>',
-                '<h2>Bezier Curve IK Feature</h2>',
-                '<p>This feature automatically positions and bakes keyframes for parts along a specified Bezier Curve path.</p>',
-                '<h3>Basic Usage</h3>',
-                '<ol>',
-                '<li>Create a group named <strong>[bezier.start.ID]</strong> and set a keyframe at the desired Start Point of the curve.</li>',
-                '<li>Create a group named <strong>[bezier.end.ID]</strong> and set a keyframe at the desired End Point.</li>',
-                '<li>Create one or more groups named <strong>[bezier.handle.ID]</strong> to act as Control Points for the curve (optional).</li>',
-                '<li>Create a group named <strong>[bezier.curve=ID]</strong> and place the parts you want to follow the curve inside it.</li>',
-                '<li>Play the animation and run "Bake Bezier Curve" from the menu.</li>',
-                '</ol>',
-                '<h3>Important Rules for Seamless Connections</h3>',
-                '<ul>',
-                '<li><strong>Align Parts Linearly</strong>: In the default editor state, arrange all parts inside the [bezier.curve=ID] group in a <strong>straight line along the Y-axis</strong>. (They will connect from top to bottom based on their order in the outliner.)</li>',
-                '<li><strong>Place Pivots at Joints</strong>: For each part, place its pivot point exactly at the <strong>joint where it connects to the next part</strong> (the one below it in the outliner).</li>',
-                '</ul>',
-                '<h3>Auto-Slack / Gap Feature</h3>',
-                '<p>If the distance between Start and End is shorter than the total length of the parts, the parts will not be compressed. Instead, the curve will automatically bend (slacken) towards the Control Points to absorb the excess length.</p>',
-                '<p>If the distance is longer, the parts will not stretch. Instead, they will form a straight line with even gaps between them.</p>'
-            ],
-            singleButton: true
-        });
-        dialog.show();
-    }
-
     function getGroupKeyframes(animation, group) {
         if (!animation || !group) return [];
         const animator = animation.animators[group.uuid];
@@ -2031,7 +2079,7 @@ void main() {
             if (!Format || Format.id !== FORMAT_ID) return;
             const animation = Animator.selected;
             if (!animation) {
-                Blockbench.showQuickMessage(getCurrentLang() === 'ja' ? 'アニメーションが選択されていません' : 'No animation selected', 2000);
+                Blockbench.showQuickMessage(t('bezier.no_anim'), 2000);
                 return;
             }
 
@@ -2109,7 +2157,7 @@ void main() {
               let progressDialog = null;
               let currentStep = 0;
               if (totalSteps > 0) {
-                  progressDialog = createProgressDialog(getCurrentLang() === 'ja' ? 'Bezier IK ベイク中...' : 'Baking Bezier IK...', totalSteps);
+                  progressDialog = createProgressDialog(t('bezier.baking_title'), totalSteps);
               }
               
               let bakedCount = 0;
@@ -2118,7 +2166,12 @@ void main() {
                 if (nodes.start.length !== 1 || nodes.end.length !== 1 || nodes.curve.length < 1) {
                     Blockbench.showMessageBox({
                         title: 'Bezier IK Error',
-                        message: `ID [${id}] のグループ構成が不正です。\nstart: ${nodes.start.length}個\nend: ${nodes.end.length}個\ncurve: ${nodes.curve.length}個\n\n※startとendはそれぞれ必ず「1つずつ」作成してください。`,
+                        message: t('bezier.invalid_group', {
+                            id,
+                            start: nodes.start.length,
+                            end: nodes.end.length,
+                            curve: nodes.curve.length
+                        }),
                         buttons: ['OK']
                     });
                     console.warn(`Skipping bezier curve ID ${id}: Invalid structure`);
@@ -2172,7 +2225,7 @@ void main() {
                         let posB = b.origin[sortAxis];
                         return posA - posB;
                     });
-                    if (segments.length === 0) return;
+                    if (segments.length === 0) continue;
 
                     let distances = [];
                     let totalChainLength = 0;
@@ -2189,10 +2242,10 @@ void main() {
                     if (totalChainLength === 0) {
                         Blockbench.showMessageBox({
                             title: 'Bezier IK Error',
-                            message: `ID [${id}] のcurveグループ内のキューブ（関節）が全て同じ座標に重なっています。\nキューブ同士のピボット座標が全て同じ場合、カーブが計算できません。`,
+                            message: t('bezier.overlapping_pivots', { id }),
                             buttons: ['OK']
                         });
-                        return;
+                        continue;
                     }
 
                     const keyframesStart = getGroupKeyframes(animation, startNode);
@@ -2458,17 +2511,23 @@ void main() {
                 bakedCount++;
             }
 
-            if (progressDialog) progressDialog.hide();
-              if (bakedCount > 0) {
+            if (progressDialog) {
+                if (typeof progressDialog.close === 'function') progressDialog.close();
+                else if (typeof progressDialog.hide === 'function') progressDialog.hide();
+            }
+            if (bakedCount > 0) {
                 Undo.finishEdit('bake_bezier');
-                Blockbench.showQuickMessage(getCurrentLang() === 'ja' ? `${bakedCount}件のベジェ曲線をベイクしました` : `Baked ${bakedCount} bezier curves`, 3000);
+                if (typeof updateKeyframeSelection === 'function') updateKeyframeSelection();
+                if (typeof Canvas !== 'undefined' && typeof Canvas.updateAllBones === 'function') Canvas.updateAllBones();
+                if (typeof Animator !== 'undefined' && typeof Animator.preview === 'function') Animator.preview();
+                Blockbench.showQuickMessage(t('bezier.baked_msg', { count: bakedCount }), 3000);
             } else {
                 Undo.finishEdit('bake_bezier');
             }
         } catch (error) {
             console.error(error);
             Undo.finishEdit('bake_bezier');
-            Blockbench.showQuickMessage('Bezier Bake Error: ' + error, 3000);
+            Blockbench.showQuickMessage(t('bezier.bake_error', { err: error }), 3000);
         }
     }
 
@@ -2477,7 +2536,7 @@ void main() {
             if (!Format || Format.id !== FORMAT_ID) return;
             const animation = Animator.selected;
             if (!animation) {
-                Blockbench.showQuickMessage(getCurrentLang() === 'ja' ? 'アニメーションが選択されていません' : 'No animation selected', 2000);
+                Blockbench.showQuickMessage(t('bezier.no_anim'), 2000);
                 return;
             }
 
@@ -2539,14 +2598,14 @@ void main() {
                 if (typeof updateKeyframeSelection === 'function') updateKeyframeSelection();
                 if (typeof Canvas !== 'undefined' && typeof Canvas.updateAllBones === 'function') Canvas.updateAllBones();
                 if (typeof Animator !== 'undefined' && typeof Animator.preview === 'function') Animator.preview();
-                Blockbench.showQuickMessage(getCurrentLang() === 'ja' ? `${clearedCount}件のベジェ曲線のキーフレームをクリアしました` : `Cleared keyframes for ${clearedCount} bezier curves`, 3000);
+                Blockbench.showQuickMessage(t('bezier.cleared_msg', { count: clearedCount }), 3000);
             } else {
                 Undo.finishEdit('clear_bezier');
             }
         } catch (error) {
             console.error(error);
             Undo.finishEdit('clear_bezier');
-            Blockbench.showQuickMessage('Bezier Clear Error: ' + error, 3000);
+            Blockbench.showQuickMessage(t('bezier.clear_error', { err: error }), 3000);
         }
     }
     // --- END BEZIER IK HELPERS ---
@@ -2688,7 +2747,7 @@ void main() {
             Blockbench.showMessageBox({
                 title: t('settings.dialog.title'),
                 message: t('arm_rig.already_exists'),
-                buttons: ['上書き再生成', t('ase.btn.cancel')],
+                buttons: [t('arm_rig.overwrite'), t('ase.btn.cancel')],
                 confirm: 0,
                 cancel: 1
             }, (result) => {
@@ -6195,7 +6254,7 @@ void main() {
                 if (!/[?？]/.test(el.textContent || '')) return;
 
                 const bar = el.closest('[id^="form_bar_"], .form_bar, .form_group');
-                const lbl = bar?.querySelector('label, .form_label')?.textContent?.trim() || 'ヘルプ';
+                const lbl = bar?.querySelector('label, .form_label')?.textContent?.trim() || t('help.fallback_label');
 
                 el.dataset.toisHelpDesc  = desc;
                 el.dataset.toisHelpLabel = lbl;
@@ -6760,66 +6819,197 @@ void main() {
     }
 
     // ============================================
-    // 条件式ヘルプダイアログ & 出力結果確認ダイアログ
+    // 統合「情報・ヘルプ」ダイアログ & 出力結果確認ダイアログ
     // ============================================
 
-    function showConditionHelpDialog() {
+    function showInfoHelpDialog() {
         const isJa = getCurrentLang() === 'ja';
-        const helpContent = isJa ? `
-<div style="padding: 10px; max-height: 70vh; overflow-y: auto; font-size: 13px; line-height: 1.6;">
-<h2 style="margin-top: 0;">グループ名 条件式の書き方</h2>
-<p>グループ名の後ろに <code>[条件式]</code> を付けることで、特定の条件を満たす場合のみ配下のキューブを表示できます。</p>
-<h3>基本構文</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">ベースグループ名[条件式]</pre>
-<hr style="border-color: #444;">
-<h3>1. floats条件（custom_model_data.floats）</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">floats.インデックス=値        → 完全一致
-floats.インデックス=最小..最大  → 範囲指定
-floats.インデックス=最小..     → 最小以上
-floats.インデックス=..最大     → 最大以下
-例: blade[floats.2=1..5]</pre>
-<hr style="border-color: #444;">
-<h3>2. strings条件（custom_model_data.strings）</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">strings.インデックス=文字列
-例: aura[strings.1=fire]</pre>
-<hr style="border-color: #444;">
-<h3>3. flags条件（custom_model_data.flags）</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">flags.インデックス
-例: glow[flags.0]</pre>
-<hr style="border-color: #444;">
-<h3>4. 否定・AND・OR・ネスト</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">否定: !floats.2=0 / !strings.1=none / !flags.0
-AND (カンマ区切り): part[floats.2=1..3, flags.0]
-OR  (ネスト角括弧): part[[strings.1=fire][strings.1=ice]]
-ブロック否定: part[![floats.2=1, flags.0]]</pre>
-<p style="font-size:11px;color:#999;">※ [bezier.start.*] / [bezier.end.*] / [bezier.handle.*] / [bezier.curve=*] はベジェ曲線IK用グループとして自動判別されます。</p>
-</div>` : `
-<div style="padding: 10px; max-height: 70vh; overflow-y: auto; font-size: 13px; line-height: 1.6;">
-<h2 style="margin-top: 0;">Group Visibility Conditions</h2>
-<p>Append <code>[condition]</code> to a group name to show its cubes only when the condition matches.</p>
-<h3>Syntax</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">BaseGroupName[condition]</pre>
-<hr style="border-color: #444;">
-<h3>1. floats / strings / flags (custom_model_data)</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">floats.index=val | min..max | min.. | ..max   (e.g. blade[floats.2=1..5])
-strings.index=value                           (e.g. aura[strings.1=fire])
-flags.index                                   (e.g. glow[flags.0])</pre>
-<hr style="border-color: #444;">
-<h3>2. Negation / AND / OR / Nesting</h3>
-<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">Negation: !floats.2=0 / !strings.1=none / !flags.0
-AND (comma): part[floats.2=1..3, flags.0]
-OR (brackets): part[[strings.1=fire][strings.1=ice]]
-Block negation: part[![floats.2=1, flags.0]]</pre>
-<p style="font-size:11px;color:#999;">Note: [bezier.start.*], [bezier.end.*], [bezier.handle.*], and [bezier.curve=*] are reserved for Bezier IK.</p>
-</div>`;
+        const panels = isJa ? {
+            overview: `
+                <h2 style="margin-top:0;">Toi's Item Animator v2.0.0</h2>
+                <p>Minecraft 26.2 / 26.3 向けに、自由な角度・回転・ブレンド・条件分岐を持つアイテムアニメーションをリソースパックへエクスポートします。</p>
+                <h3>必須のモデル構造</h3>
+                <ul>
+                    <li>最上位グループ名: <code>root</code></li>
+                    <li>必須アニメーション: <code>idle</code>（3人称OFF時の静止状態およびフォールバック基準として使用）</li>
+                    <li>腕モデル（任意）: <code>root/hand/right_hand</code>, <code>left_hand</code>（メニュー「腕リグを生成」で自動作成可）</li>
+                </ul>
+                <h3>Minecraft 内での再生方法</h3>
+                <ol>
+                    <li><strong>出力設定</strong> から Item ID / 名前空間 / <code>pack.mcmeta</code> を指定して <strong>出力</strong> を実行します。</li>
+                    <li>アイテムの <code>item_model</code> コンポーネントを <code>名前空間:アイテム定義パス/アイテムID/アニメーション名</code> に設定します（パス空欄時は <code>名前空間:アイテムID/アニメーション名</code>）。</li>
+                    <li><code>custom_model_data.floats[0]</code> にフレーム番号（0, 1, 2...）を連続して指定するとアニメーションが再生されます。</li>
+                </ol>
+                <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">/give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={floats:[0]}]</pre>
+            `,
+            conditions: `
+                <h2 style="margin-top:0;">グループ名 表示条件式</h2>
+                <p>グループ名の末尾に <code>[条件式]</code> を付けると、Minecraft の <code>custom_model_data</code> に応じて配下パーツの表示／非表示を動的に切り替えられます。</p>
+                <h3>1. floats / strings / flags 条件</h3>
+                <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">floats.インデックス=値        → 完全一致（例: blade[floats.2=1]）
+floats.インデックス=最小..最大  → 範囲指定（例: blade[floats.2=1..5]）
+floats.インデックス=最小..     → 最小以上（例: blade[floats.2=3..]）
+floats.インデックス=..最大     → 最大以下（例: blade[floats.2=..2]）
+strings.インデックス=文字列    → 文字列一致（例: aura[strings.1=fire]）
+flags.インデックス            → フラグON時表示（例: glow[flags.0]）</pre>
+                <h3>2. 否定・AND・OR・ネスト</h3>
+                <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">否定 (!):          part[!floats.2=0] / part[!strings.1=none] / part[!flags.0]
+AND (, 区切り):    part[floats.2=1..3, flags.0]
+OR ([[ ][ ]]):     part[[strings.1=fire][strings.1=ice]]
+ブロック否定 (![]): part[![floats.2=1, flags.0]]</pre>
+                <p style="font-size:11px;color:var(--color-subtle_text);">※ <code>[bezier.start.*]</code> / <code>[bezier.end.*]</code> / <code>[bezier.handle.*]</code> / <code>[bezier.curve=*]</code> は Bezier IK 用予約名として条件式チェックから自動除外されます。</p>
+            `,
+            features: `
+                <h2 style="margin-top:0;">主な機能と自動軽量化</h2>
+                <h3>自動軽量化（MC 26.2 / 26.3 対応）</h3>
+                <ul>
+                    <li><strong>静的剛体統合</strong>: 1人称（右手・左手）・3人称・ブレンド・GUI等すべてを通して同じ動きをするパーツ群を 1 つのモデルファイルへ自動統合します（通常キューブ腕にも対応）。</li>
+                    <li><strong>アイテム定義最適化</strong>: 4×4 行列 <code>transformation</code>・<code>minecraft:</code> 名前空間省略・重複フレーム枝刈り・分岐ホイスティングにより JSON サイズを大幅削減します。</li>
+                </ul>
+                <h3>表現・エクスポート機能</h3>
+                <ul>
+                    <li><strong>腕モデル出力</strong>: 「なし」/「通常のキューブモデル」/「バニラシェーダー腕（26.3専用・プレイヤーのスキン腕を表示）」を選択できます。「既存シェーダーを上書き」OFF時は既存シェーダーを保護します。</li>
+                    <li><strong>3人称再生 &amp; 左利き対応</strong>: アニメーションごとに3人称アニメーション出力を切り替えられます。左利き対応をONにすると左手 Display 設定を継承した専用ケースを出力します。</li>
+                    <li><strong>アニメーションブレンディング</strong>: <code>custom_model_data.floats</code> の任意インデックスで別アニメーションを加算合成できます。</li>
+                    <li><strong>安全機能</strong>: プロジェクト保存時のキーフレーム消失検知アラート、メニュー「出力結果を確認」での最終エクスポート履歴参照を備えています。</li>
+                </ul>
+            `,
+            bezier: `
+                <h2 style="margin-top:0;">ベジェ曲線 IK（Bezier Curve IK）</h2>
+                <p>指定したベジェ曲線の軌道に沿って鎖・コード・マントなどの連続パーツを自動配置し、アニメーションのキーフレームとしてベイクします。</p>
+                <h3>グループ構成と手順</h3>
+                <ol>
+                    <li><code>[bezier.start.ID]</code> グループを作成し、曲線の始点にキーフレームを打ちます（同じIDに1つ）。</li>
+                    <li><code>[bezier.end.ID]</code> グループを作成し、曲線の終点にキーフレームを打ちます（同じIDに1つ）。</li>
+                    <li>必要に応じて <code>[bezier.handle.ID]</code> グループで制御点を作成します（複数可）。</li>
+                    <li><code>[bezier.curve=ID]</code> グループを作成し、曲線に沿わせたい関節グループ群を子として並べます。</li>
+                    <li>アニメーションを選択した状態でメニューの <strong>Bake Bezier Curve</strong> を実行します（やり直す場合は <strong>Clear Bezier Curve</strong>）。</li>
+                </ol>
+                <h3>綺麗に繋げるコツと仕様</h3>
+                <ul>
+                    <li><strong>一直線配置</strong>: Edit画面の初期状態ではパーツを一列（軸方向）に並べ、各関節グループのピボットを次のパーツとの接続点に置いてください。</li>
+                    <li><strong>自動たるみ／間隔調整</strong>: 始点〜終点が全長より短いときはハンドル側へ自然にたるみ、長いときは引き伸ばさず等間隔で配置されます。</li>
+                    <li><strong>エクスポート自動除外</strong>: <code>start / end / handle</code> 配下の目印キューブはモデル出力時に自動的に除外されます。</li>
+                </ul>
+            `
+        } : {
+            overview: `
+                <h2 style="margin-top:0;">Toi's Item Animator v2.0.0</h2>
+                <p>Exports custom item models with free-angle frame animations, blending, and visibility conditions to Minecraft 26.2 / 26.3 resource packs.</p>
+                <h3>Required Model Structure</h3>
+                <ul>
+                    <li>Top-level group: <code>root</code></li>
+                    <li>Required animation: <code>idle</code> (also used for fallback and non-animated 3rd-person pose)</li>
+                    <li>Arm rig (optional): <code>root/hand/right_hand</code>, <code>left_hand</code> (can be created via "Generate Arm Rig")</li>
+                </ul>
+                <h3>Playing Animations In-Game</h3>
+                <ol>
+                    <li>Configure Item ID, Namespace, and <code>pack.mcmeta</code> in <strong>Export Settings</strong>, then run <strong>Export</strong>.</li>
+                    <li>Set the item's <code>item_model</code> component to <code>namespace:item_path/item_id/anim_name</code> (or <code>namespace:item_id/anim_name</code> if Item Definition Path is blank).</li>
+                    <li>Continuously update <code>custom_model_data.floats[0]</code> with frame indices (0, 1, 2...) to animate.</li>
+                </ol>
+                <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">/give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={floats:[0]}]</pre>
+            `,
+            conditions: `
+                <h2 style="margin-top:0;">Group Visibility Conditions</h2>
+                <p>Append <code>[condition]</code> to any group name under <code>root</code> to dynamically toggle its cubes based on <code>custom_model_data</code>.</p>
+                <h3>1. floats / strings / flags</h3>
+                <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">floats.index=value       → Exact match (e.g. blade[floats.2=1])
+floats.index=min..max    → Inclusive range (e.g. blade[floats.2=1..5])
+floats.index=min..       → Greater or equal (e.g. blade[floats.2=3..])
+floats.index=..max       → Less or equal (e.g. blade[floats.2=..2])
+strings.index=value      → String match (e.g. aura[strings.1=fire])
+flags.index              → Boolean flag true (e.g. glow[flags.0])</pre>
+                <h3>2. Negation, AND, OR &amp; Nesting</h3>
+                <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">Negation (!):       part[!floats.2=0] / part[!strings.1=none] / part[!flags.0]
+AND (comma):        part[floats.2=1..3, flags.0]
+OR ([[ ][ ]]):      part[[strings.1=fire][strings.1=ice]]
+Block negation (![]): part[![floats.2=1, flags.0]]</pre>
+                <p style="font-size:11px;color:var(--color-subtle_text);">Note: <code>[bezier.start.*]</code>, <code>[bezier.end.*]</code>, <code>[bezier.handle.*]</code>, and <code>[bezier.curve=*]</code> are reserved for Bezier IK and skipped by the condition parser.</p>
+            `,
+            features: `
+                <h2 style="margin-top:0;">Features &amp; Automatic Optimization</h2>
+                <h3>Resource Pack Optimization (MC 26.2 / 26.3)</h3>
+                <ul>
+                    <li><strong>Rigid-Body Model Merging</strong>: Automatically merges cubes that move rigidly together across all animations, 1P/3P, offhand, blends, and GUI contexts into a single model file (works for cube hand models too).</li>
+                    <li><strong>Definition Tree Compression</strong>: Converts transforms to 4x4 row-major matrices, strips <code>minecraft:</code> prefixes, deduplicates identical frames, and hoists shared branches.</li>
+                </ul>
+                <h3>Animation &amp; Workflow Features</h3>
+                <ul>
+                    <li><strong>Arm Modes</strong>: Choose None, Standard Cube Model, or Vanilla Hand Shader (26.3 only, renders player skin arms). Disable "Overwrite Existing Shaders" to protect custom shaders.</li>
+                    <li><strong>3rd-Person &amp; Offhand</strong>: Toggle 3rd-person playback per animation and enable dedicated left-hand cases inheriting left-hand Display settings.</li>
+                    <li><strong>Additive Blending</strong>: Blend secondary animations additively using extra <code>custom_model_data.floats</code> indices.</li>
+                    <li><strong>Safety Tools</strong>: Missing-keyframe check on project save and "View Export Results" summary history.</li>
+                </ul>
+            `,
+            bezier: `
+                <h2 style="margin-top:0;">Bezier Curve IK</h2>
+                <p>Automatically positions a chain of parts (chains, cables, capes, etc.) along a Bezier curve and bakes them into animation keyframes.</p>
+                <h3>Setup &amp; Usage</h3>
+                <ol>
+                    <li>Create one <code>[bezier.start.ID]</code> group and animate the curve start point.</li>
+                    <li>Create one <code>[bezier.end.ID]</code> group and animate the curve end point.</li>
+                    <li>Optionally create one or more <code>[bezier.handle.ID]</code> control point groups.</li>
+                    <li>Create a <code>[bezier.curve=ID]</code> group containing the segment groups in outliner order.</li>
+                    <li>Select your target animation and run <strong>Bake Bezier Curve</strong> (or <strong>Clear Bezier Curve</strong> to reset).</li>
+                </ol>
+                <h3>Best Practices &amp; Behavior</h3>
+                <ul>
+                    <li><strong>Linear Rest Pose</strong>: Align chain parts in a straight line with each segment pivot placed at the joint connecting to the next segment.</li>
+                    <li><strong>Auto Slack / Spacing</strong>: Shorter spans naturally bend toward handles without squashing; longer spans space segments evenly without stretching.</li>
+                    <li><strong>Helper Exclusion</strong>: Cubes inside <code>start / end / handle</code> groups are automatically excluded from model exports.</li>
+                </ul>
+            `
+        };
+
+        const html = `
+            <style>
+                #tia-info-help-tabs { display:flex; gap:6px; border-bottom:2px solid var(--color-border); padding-bottom:8px; margin-bottom:12px; flex-wrap:wrap; }
+                .tia-help-tab { padding:5px 12px; border-radius:4px; cursor:pointer; background:var(--color-back); color:var(--color-text); border:1px solid var(--color-border); font-size:12px; font-weight:bold; }
+                .tia-help-tab.active { background:var(--color-accent); color:#fff; border-color:var(--color-accent); }
+                #tia-info-help-body { max-height:60vh; overflow-y:auto; font-size:13px; line-height:1.65; padding-right:4px; }
+                .tia-help-panel { display:none; }
+                .tia-help-panel.active { display:block; }
+                #tia-info-help-body h3 { margin-top:14px; margin-bottom:6px; border-bottom:1px solid var(--color-border); padding-bottom:3px; }
+                #tia-info-help-body code { background:var(--color-back); padding:1px 4px; border-radius:3px; }
+            </style>
+            <div id="tia-info-help">
+                <div id="tia-info-help-tabs">
+                    <button class="tia-help-tab active" data-tab="overview">${t('info_help.tab.overview')}</button>
+                    <button class="tia-help-tab" data-tab="conditions">${t('info_help.tab.conditions')}</button>
+                    <button class="tia-help-tab" data-tab="features">${t('info_help.tab.features')}</button>
+                    <button class="tia-help-tab" data-tab="bezier">${t('info_help.tab.bezier')}</button>
+                </div>
+                <div id="tia-info-help-body">
+                    <div class="tia-help-panel active" data-panel="overview">${panels.overview}</div>
+                    <div class="tia-help-panel" data-panel="conditions">${panels.conditions}</div>
+                    <div class="tia-help-panel" data-panel="features">${panels.features}</div>
+                    <div class="tia-help-panel" data-panel="bezier">${panels.bezier}</div>
+                </div>
+            </div>
+        `;
 
         new Dialog({
-            id: 'tois_item_condition_help',
-            title: t('cond_help.dialog.title'),
-            width: 640,
-            lines: [helpContent],
-            buttons: [t('cond_help.close')]
+            id: 'tois_item_info_help',
+            title: t('info_help.dialog.title'),
+            width: 720,
+            lines: [html],
+            buttons: [t('info_help.close')]
         }).show();
+
+        setTimeout(() => {
+            const root = document.getElementById('tia-info-help');
+            if (!root) return;
+            const tabs = root.querySelectorAll('.tia-help-tab');
+            const panelEls = root.querySelectorAll('.tia-help-panel');
+            tabs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    tabs.forEach(b => b.classList.toggle('active', b === btn));
+                    panelEls.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+                });
+            });
+        }, 30);
     }
 
     function showExportResultsDialog() {
@@ -6888,9 +7078,9 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
     Plugin.register(PLUGIN_ID, {
         title: "Toi's Item Animator",
         author: 'Toi',
-        description: 'Export gun models with frame-based animations for Minecraft 1.21.11+',
+        description: 'Export custom item models with frame-based animations for Minecraft 26.2 / 26.3',
         icon: 'sports_esports',
-        version: '1.8.0',
+        version: '2.0.0',
         variant: 'desktop',
         min_version: '5.0.0',
         await_loading: true,
@@ -6929,7 +7119,7 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
                                 Blockbench.showMessageBox({
                                     title: t('save.empty_kf.title'),
                                     icon: 'warning',
-                                    message: t('save.empty_kf.msg', { anims: emptyAnims.join('\n・') })
+                                    message: t('save.empty_kf.msg', { anims: emptyAnims.join('\n• ') })
                                 });
                             }
                         }
@@ -6979,7 +7169,7 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
             format = new ModelFormat(FORMAT_ID, {
                 id: FORMAT_ID,
                 name: "Toi's Item Animator",
-                description: 'Item model format with frame-based animation export',
+                description: 'Custom item model format with frame-based animation export (Minecraft 26.2 / 26.3)',
                 icon: 'sports_esports',
                 category: 'minecraft',
                 target: 'Minecraft: Java Edition',
@@ -7054,12 +7244,12 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
             });
 
             // 設定アクション
-            
             bakeBezierAction = new Action('bake_bezier_curve', {
-                name: 'Bake Bezier Curve',
+                name: t('action.bezier_bake.name'),
                 icon: 'timeline',
-                description: 'Bakes the selected curve into keyframes',
+                description: t('action.bezier_bake.desc'),
                 category: 'animation',
+                condition: () => Format && Format.id === FORMAT_ID,
                 click: function() {
                     bakeBezierCurve();
                 }
@@ -7067,25 +7257,17 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
             MenuBar.addAction(bakeBezierAction, 'animation');
 
             clearBezierAction = new Action('clear_bezier_curve', {
-                name: 'Clear Bezier Curve',
+                name: t('action.bezier_clear.name'),
                 icon: 'clear_all',
-                description: 'Clears keyframes for the selected curve',
+                description: t('action.bezier_clear.desc'),
                 category: 'animation',
+                condition: () => Format && Format.id === FORMAT_ID,
                 click: function() {
                     clearBezierCurve();
                 }
             });
             MenuBar.addAction(clearBezierAction, 'animation');
 
-
-            helpBezierAction = new Action('help_bezier_curve', {
-                name: 'Bezier Curve Help',
-                icon: 'help_outline',
-                description: 'Show help for bezier curve IK',
-                click: function() {
-                    showBezierHelpDialog();
-                }
-            });
             settingsAction = new Action('tois_item_settings', {
                 name: t('action.settings.name'),
                 description: t('action.settings.desc'),
@@ -7112,12 +7294,12 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
                 click: showExportResultsDialog
             });
 
-            // 条件式ヘルプアクション
-            conditionHelpAction = new Action('tois_item_condition_help', {
-                name: t('action.condition_help.name'),
-                description: t('action.condition_help.desc'),
-                icon: 'help_outline',
-                click: showConditionHelpDialog
+            // 統合「情報・ヘルプ」アクション
+            infoHelpAction = new Action('tois_item_info_help', {
+                name: t('action.info_help.name'),
+                description: t('action.info_help.desc'),
+                icon: 'info',
+                click: showInfoHelpDialog
             });
 
             // エクスポートアクション
@@ -7129,11 +7311,7 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
             });
 
             // カスタムトップメニューを作成
-            // BarMenuコンストラクタは自動的に:
-            // 1. MenuBar.menus[id] に登録
-            // 2. this.label (DOM要素) を作成
-            // 3. クリックイベントを設定
-            menu = new BarMenu('tois_item', [settingsAction, createArmRigAction, bakeBezierAction, clearBezierAction, helpBezierAction, conditionHelpAction, exportResultsAction, exportAction], {
+            menu = new BarMenu('tois_item', [settingsAction, createArmRigAction, bakeBezierAction, clearBezierAction, exportResultsAction, infoHelpAction, exportAction], {
                 condition: () => Format && Format.id === FORMAT_ID,
                 name: "Toi's Item Animator"
             });
@@ -7174,9 +7352,8 @@ Block negation: part[![floats.2=1, flags.0]]</pre>
             if (createArmRigAction) createArmRigAction.delete();
             if (bakeBezierAction) bakeBezierAction.delete();
             if (clearBezierAction) clearBezierAction.delete();
-            if (helpBezierAction) helpBezierAction.delete();
-            if (conditionHelpAction) conditionHelpAction.delete();
             if (exportResultsAction) exportResultsAction.delete();
+            if (infoHelpAction) infoHelpAction.delete();
             if (exportAction) exportAction.delete();
         }
     });
