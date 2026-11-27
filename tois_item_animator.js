@@ -45,14 +45,15 @@
             'settings.hand_mode.none'          : 'なし（アイテムのみ・デフォルト）',
             'settings.hand_mode.cube'          : '通常のキューブモデル',
             'settings.hand_mode.shader'        : 'バニラシェーダー腕 (26.3限定)',
-            'settings.generate_arm_rig.label'  : '腕ダミーキューブの生成',
-            'settings.generate_arm_rig.btn'    : '＋ 腕ダミーをroot配下に生成',
-            'settings.generate_arm_rig.desc'   : 'root/配下に hand/right_hand, hand/left_hand と標準サイズ（4×12×4）のダミーキューブを自動配置します。',
+            'settings.overwrite_shaders.label' : '既存シェーダーを上書き',
+            'settings.overwrite_shaders.desc'  : 'バニラシェーダー腕を出力する際、リソースパック内に既存の shaders/core/entity.fsh・entity.vsh がある場合に上書きします。\nOFF（デフォルト）の場合、既に存在するファイルは上書きせず保持し、存在しないファイルのみ出力します。',
             'settings.section.display'         : '**表示設定**',
             'settings.gui_light.label'         : 'GUIライト',
             'settings.gui_light.side'          : 'Side（横から照らす・デフォルト）',
             'settings.gui_light.front'         : 'Front（正面から均一に照らす）',
             'settings.gui_light.desc'          : 'インベントリなどのGUI上での光源の位置。',
+            'settings.support_lefthand.label'  : '左利き（左手）に対応',
+            'settings.support_lefthand.desc'   : 'ONにすると firstperson_lefthand / thirdperson_lefthand を別ケースとして出力し、左手のDisplay設定を継承します（左手未設定時は右手設定を左右反転して継承）。\nOFFの場合は右利き専用として出力ファイルを軽量化します。',
             'settings.section.blend'           : '**アニメーションブレンディング**',
             'settings.blend_editor.label'      : 'アニメーションブレンディング',
             'settings.blend_editor.btn'        : '設定を編集',
@@ -133,6 +134,28 @@
             'export.error.hand_multi_cubes'    : 'バニラシェーダー腕では、各腕グループ（{side}）内のキューブは厳密に1個（4×12×4）である必要があります（現在 {count} 個）。',
             'export.error.hand_shader_version' : 'バニラシェーダー腕は Minecraft 26.3 専用です。Minecraft Version で 26.3 を選択してください。',
             'export.warning.hand_scaled'       : '腕ダミーキューブ（{side}）にスケール変換が含まれています。シェーダーの幾何判定が崩れる可能性があるため、スケール変更は行わないでください。',
+            // ── 追加機能（保存ガード・結果確認・条件式・軽量化） ──
+            'action.export_results.name'       : '出力結果を確認',
+            'action.export_results.desc'       : '最後にエクスポートした際のフレーム数を確認',
+            'action.condition_help.name'       : '条件式ヘルプ',
+            'action.condition_help.desc'       : 'グループ名に書く表示条件の書き方を確認',
+            'export.prep.rigid_merge'          : '剛体モデルの統合解析中...',
+            'export.error.condition_syntax'    : '条件式の構文エラーがあります:\n\n',
+            'save.empty_kf.title'              : 'キーフレーム消失の警告',
+            'save.empty_kf.msg'                : '以下の定義済みアニメーションにキーフレームが1つも存在しません:\n\n・{anims}\n\n意図しないキーフレーム全削除や保存バグの可能性があります。確認してください。',
+            'results.dialog.title'             : 'エクスポート出力結果',
+            'results.empty.title'              : '出力結果を確認',
+            'results.empty.msg'                : 'エクスポート履歴が見つかりませんでした。一度モデルのエクスポートを行ってください。',
+            'results.last_time'                : '最終エクスポート日時: {time}',
+            'results.unknown_time'             : '不明',
+            'results.close'                    : '閉じる',
+            'results.frame_unit'               : 'フレーム',
+            'results.tp3_tag'                  : ' [3人称: {count}フレーム]',
+            'results.blend_tag'                : ' [ブレンド: {names}]',
+            'cond_help.dialog.title'           : '条件式ヘルプ - グループ名の表示条件',
+            'cond_help.close'                  : '閉じる',
+            'export.summary.tp3_part'          : ' [3人称: {frames}フレーム]',
+            'export.summary.blend_part'        : ' [ブレンド: {count}件]',
         },
         en: {
             // ── Settings dialog ──
@@ -166,14 +189,15 @@
             'settings.hand_mode.none'          : 'None (Item only, default)',
             'settings.hand_mode.cube'          : 'Standard Cube Model',
             'settings.hand_mode.shader'        : 'Vanilla Hand Shader (26.3 only)',
-            'settings.generate_arm_rig.label'  : 'Generate Arm Rig',
-            'settings.generate_arm_rig.btn'    : '＋ Generate Arm Rig under root',
-            'settings.generate_arm_rig.desc'   : 'Generates hand/right_hand and hand/left_hand with standard dummy cubes (4x12x4) under root/.',
+            'settings.overwrite_shaders.label' : 'Overwrite Existing Shaders',
+            'settings.overwrite_shaders.desc'  : 'When exporting with Vanilla Hand Shader, overwrites existing shaders/core/entity.fsh and entity.vsh files in the resource pack.\nWhen OFF (default), existing files are preserved and only missing files are written.',
             'settings.section.display'         : '**Display Settings**',
             'settings.gui_light.label'         : 'GUI Light',
             'settings.gui_light.side'          : 'Side (default)',
             'settings.gui_light.front'         : 'Front (uniform illumination)',
             'settings.gui_light.desc'          : 'Lighting direction on GUI screens such as the inventory.',
+            'settings.support_lefthand.label'  : 'Support Left-Hand (Offhand)',
+            'settings.support_lefthand.desc'   : 'When ON, exports firstperson_lefthand and thirdperson_lefthand as separate cases inheriting left-hand Display settings (falling back to mirrored right-hand settings if unset).\nWhen OFF, shares right-hand transforms to keep exported files smaller.',
             'settings.section.blend'           : '**Animation Blending**',
             'settings.blend_editor.label'      : 'Animation Blending',
             'settings.blend_editor.btn'        : 'Edit Settings',
@@ -257,6 +281,28 @@
             'export.error.hand_multi_cubes'    : 'In Vanilla Hand Shader mode, each arm group ({side}) must contain exactly 1 cube (4x12x4), but found {count}.',
             'export.error.hand_shader_version' : 'Vanilla Hand Shader requires Minecraft 26.3. Please select 26.3 under Minecraft Version.',
             'export.warning.hand_scaled'       : 'Arm dummy cube ({side}) has scaling transformations applied. Scale modifications may break shader geometric detection; please keep scale uniform.',
+            // ── Added features (Save Guard, Results, Conditions, Optimization) ──
+            'action.export_results.name'       : 'View Export Results',
+            'action.export_results.desc'       : 'View frame counts from the last export',
+            'action.condition_help.name'       : 'Condition Syntax Help',
+            'action.condition_help.desc'       : 'View how to write visibility conditions in group names',
+            'export.prep.rigid_merge'          : 'Analyzing rigid-body model merging...',
+            'export.error.condition_syntax'    : 'Condition syntax errors found:\n\n',
+            'save.empty_kf.title'              : 'Missing Keyframes Warning',
+            'save.empty_kf.msg'                : 'The following animations have a duration but contain 0 keyframes:\n\n• {anims}\n\nThis may indicate accidental keyframe deletion or a save issue. Please check.',
+            'results.dialog.title'             : 'Export Results',
+            'results.empty.title'              : 'View Export Results',
+            'results.empty.msg'                : 'No export history found. Please export the model at least once.',
+            'results.last_time'                : 'Last Export: {time}',
+            'results.unknown_time'             : 'Unknown',
+            'results.close'                    : 'Close',
+            'results.frame_unit'               : 'frames',
+            'results.tp3_tag'                  : ' [3P: {count} frames]',
+            'results.blend_tag'                : ' [Blend: {names}]',
+            'cond_help.dialog.title'           : 'Condition Syntax Help - Group Visibility Conditions',
+            'cond_help.close'                  : 'Close',
+            'export.summary.tp3_part'          : ' [3P: {frames} frames]',
+            'export.summary.blend_part'        : ' [Blend: {count}]',
         }
     };
 
@@ -283,6 +329,8 @@
     let clearBezierAction;
     let helpBezierAction;
     let createArmRigAction;
+    let exportResultsAction;
+    let conditionHelpAction;
     let menu;
     let groupBehaviorOverride;
 
@@ -305,10 +353,14 @@
             export_speed_mode: 'unlimited',
             export_files_per_second: 1000,
             hand_animation_on_swap: false,
+            support_lefthand: false,
             thirdperson_animations: [],
             export_version: '26.3',
             hand_mode: 'none',
-            blend_animations: []
+            overwrite_vanilla_shaders: false,
+            blend_animations: [],
+            last_export_results: null,
+            last_export_time: null
         };
     }
 
@@ -446,7 +498,10 @@ void main() {
     bool isHand = false;
     bool isLeftSideGlobal = false;
     bool isArmUVRange = false;
-    if (vIsWorld == 1) {
+    // Arm UV remapping assumes a 64x64 player skin. In particular, the 32x32
+    // trident entity texture must keep its original UVs on the solid render pass.
+    bool isSkinTexture = all(equal(textureSize(Sampler0, 0), ivec2(64, 64)));
+    if (vIsWorld == 1 && isSkinTexture) {
         isArmUVRange = (texCoord0.y < 0.26) || (texCoord0.x >= 0.5 && texCoord0.y >= 0.15);
         vec3 dPosdx = dFdx(vLocalPos);
         vec3 dPosdy = dFdy(vLocalPos);
@@ -1215,8 +1270,277 @@ void main() {
 
 
     // ============================================
-    // バリデーション
+    // グループ名 条件式パーサー & バリデーション
     // ============================================
+
+    function isBezierGroupName(name) {
+        return /^\[bezier\.(start|end|handle|curve)[.=]/i.test((name || '').trim());
+    }
+
+    function findFirstTopBracket(str) {
+        for (let i = 0; i < str.length; i++) {
+            if (str[i] === '[') return i;
+        }
+        return -1;
+    }
+
+    function findMatchingBracket(str, openPos) {
+        let depth = 0;
+        for (let i = openPos; i < str.length; i++) {
+            if (str[i] === '[') depth++;
+            else if (str[i] === ']') {
+                depth--;
+                if (depth === 0) return i;
+            }
+        }
+        return -1;
+    }
+
+    function splitTopLevelComma(str) {
+        const parts = [];
+        let depth = 0;
+        let start = 0;
+        for (let i = 0; i < str.length; i++) {
+            if (str[i] === '[') depth++;
+            else if (str[i] === ']') depth--;
+            else if (str[i] === ',' && depth === 0) {
+                parts.push(str.substring(start, i));
+                start = i + 1;
+            }
+        }
+        parts.push(str.substring(start));
+        return parts.map(p => p.trim()).filter(p => p.length > 0);
+    }
+
+    function parseConditionAtom(token, negate) {
+        if (token.startsWith('floats.')) {
+            const rest = token.substring('floats.'.length);
+            const eqIdx = rest.indexOf('=');
+            if (eqIdx === -1) {
+                return { node: null, error: `不正なfloats条件: "${token}" (floats.インデックス=値 の形式が必要です)` };
+            }
+            const indexStr = rest.substring(0, eqIdx).trim();
+            const rangeStr = rest.substring(eqIdx + 1).trim();
+            const index = parseInt(indexStr, 10);
+            if (isNaN(index) || index < 0 || String(index) !== indexStr) {
+                return { node: null, error: `不正なfloatsインデックス: "${indexStr}" (0以上の整数が必要です)` };
+            }
+            let min = null, max = null;
+            const doubleDotIdx = rangeStr.indexOf('..');
+            if (doubleDotIdx !== -1) {
+                const minStr = rangeStr.substring(0, doubleDotIdx);
+                const maxStr = rangeStr.substring(doubleDotIdx + 2);
+                if (minStr.length > 0) {
+                    min = parseFloat(minStr);
+                    if (isNaN(min)) return { node: null, error: `不正なfloats範囲の最小値: "${minStr}"` };
+                }
+                if (maxStr.length > 0) {
+                    max = parseFloat(maxStr);
+                    if (isNaN(max)) return { node: null, error: `不正なfloats範囲の最大値: "${maxStr}"` };
+                }
+                if (min === null && max === null) {
+                    return { node: null, error: `不正なfloats範囲: ".." (最小値または最大値が必要です)` };
+                }
+            } else {
+                const val = parseFloat(rangeStr);
+                if (isNaN(val)) return { node: null, error: `不正なfloats値: "${rangeStr}"` };
+                min = val;
+                max = val;
+            }
+            return { node: { type: 'floats', index, min, max, negate }, error: null };
+        }
+        if (token.startsWith('strings.')) {
+            const rest = token.substring('strings.'.length);
+            const eqIdx = rest.indexOf('=');
+            if (eqIdx === -1) {
+                return { node: null, error: `不正なstrings条件: "${token}" (strings.インデックス=値 の形式が必要です)` };
+            }
+            const indexStr = rest.substring(0, eqIdx).trim();
+            const valStr = rest.substring(eqIdx + 1).trim();
+            const index = parseInt(indexStr, 10);
+            if (isNaN(index) || index < 0 || String(index) !== indexStr) {
+                return { node: null, error: `不正なstringsインデックス: "${indexStr}" (0以上の整数が必要です)` };
+            }
+            if (!valStr) {
+                return { node: null, error: `不正なstrings値: "${token}" (空の値は指定できません)` };
+            }
+            return { node: { type: 'strings', index, value: valStr, negate }, error: null };
+        }
+        if (token.startsWith('flags.')) {
+            const indexStr = token.substring('flags.'.length).trim();
+            const index = parseInt(indexStr, 10);
+            if (isNaN(index) || index < 0 || String(index) !== indexStr) {
+                return { node: null, error: `不正なflagsインデックス: "${indexStr}" (0以上の整数が必要です)` };
+            }
+            return { node: { type: 'flags', index, negate }, error: null };
+        }
+        return { node: null, error: `不正な条件: "${token}" ("floats.", "strings.", または "flags." で始まる必要があります)` };
+    }
+
+    function parseConditionItem(item) {
+        item = item.trim();
+        if (item.length === 0) return { node: null, error: null };
+
+        let negate = false;
+        let rest = item;
+        if (item.startsWith('!')) {
+            negate = true;
+            rest = item.substring(1).trim();
+        }
+
+        if (rest.startsWith('[')) {
+            const groups = [];
+            let pos = 0;
+            const errors = [];
+
+            while (pos < rest.length) {
+                while (pos < rest.length && rest[pos] === ' ') pos++;
+                if (pos >= rest.length) break;
+
+                let blockNegate = false;
+                if (rest[pos] === '!') {
+                    blockNegate = true;
+                    pos++;
+                }
+
+                if (rest[pos] !== '[') {
+                    errors.push(`予期しない文字 "${rest[pos]}" (位置 ${pos}): "[" が必要です`);
+                    break;
+                }
+
+                const closePos = findMatchingBracket(rest, pos);
+                if (closePos === -1) {
+                    errors.push('閉じ括弧 "]" が見つかりません');
+                    break;
+                }
+
+                const innerContent = rest.substring(pos + 1, closePos);
+                const parsed = parseConditionList(innerContent);
+                if (parsed.errors && parsed.errors.length > 0) {
+                    errors.push(...parsed.errors);
+                }
+                if (parsed.node) {
+                    if (blockNegate) {
+                        if (parsed.node.type === 'and') {
+                            parsed.node.negate = !parsed.node.negate;
+                        } else {
+                            groups.push({ type: 'and', conditions: [parsed.node], negate: true });
+                            pos = closePos + 1;
+                            continue;
+                        }
+                    }
+                    groups.push(parsed.node);
+                }
+                pos = closePos + 1;
+            }
+
+            if (errors.length > 0) return { node: null, error: null, errors };
+            if (groups.length === 0) return { node: null, error: null };
+
+            let resultNode = (groups.length === 1) ? groups[0] : { type: 'or', groups };
+            if (negate) {
+                if (resultNode.type === 'and' || resultNode.type !== 'or') {
+                    resultNode.negate = !resultNode.negate;
+                } else {
+                    resultNode = { type: 'and', conditions: [resultNode], negate: true };
+                }
+            }
+            return { node: resultNode, error: null };
+        }
+
+        return parseConditionAtom(rest, negate);
+    }
+
+    function parseConditionList(content) {
+        const errors = [];
+        const conditions = [];
+        const parts = splitTopLevelComma(content);
+
+        for (const part of parts) {
+            const result = parseConditionItem(part);
+            if (result.error) errors.push(result.error);
+            else if (result.errors && result.errors.length > 0) errors.push(...result.errors);
+            if (result.node) conditions.push(result.node);
+        }
+
+        if (errors.length > 0) return { node: null, errors };
+        if (conditions.length === 0) return { node: null, errors: [] };
+        if (conditions.length === 1) return { node: conditions[0], errors: [] };
+        return { node: { type: 'and', conditions, negate: false }, errors: [] };
+    }
+
+    function parseGroupConditions(groupName) {
+        const name = groupName || '';
+        if (isBezierGroupName(name)) {
+            return { baseName: name, condition: null, errors: [] };
+        }
+        const openPos = findFirstTopBracket(name);
+        if (openPos === -1) {
+            return { baseName: name.trim(), condition: null, errors: [] };
+        }
+        const baseName = name.substring(0, openPos).trim();
+        const closePos = findMatchingBracket(name, openPos);
+        if (closePos === -1) {
+            return {
+                baseName,
+                condition: null,
+                errors: [`閉じ括弧 "]" が見つかりません: "${name.substring(openPos)}"`]
+            };
+        }
+        const trailing = name.substring(closePos + 1).trim();
+        if (trailing.startsWith('[')) {
+            return {
+                baseName,
+                condition: null,
+                errors: [`条件は1つの [...] ブロックにまとめてください（OR条件は [[...][...]] 形式）: "${name}"`]
+            };
+        }
+        const innerContent = name.substring(openPos + 1, closePos);
+        const parsed = parseConditionList(innerContent);
+        return {
+            baseName: baseName || name,
+            condition: parsed.node,
+            errors: parsed.errors || []
+        };
+    }
+
+    function validateAllConditionSyntax() {
+        const errorMessages = [];
+        function checkGroup(group) {
+            if (!group) return;
+            if (!isBezierGroupName(group.name)) {
+                const parsed = parseGroupConditions(group.name);
+                if (parsed.errors && parsed.errors.length > 0) {
+                    for (const err of parsed.errors) {
+                        errorMessages.push(`グループ "${group.name}": ${err}`);
+                    }
+                }
+            }
+            if (group.children) {
+                for (const child of group.children) {
+                    if (child instanceof Group) checkGroup(child);
+                }
+            }
+        }
+        const rootGroup = findGroupByName('root');
+        if (rootGroup) checkGroup(rootGroup);
+        return { valid: errorMessages.length === 0, errorMessages };
+    }
+
+    function collectCubeConditions(cube, stopAtGroup) {
+        const allConditions = [];
+        let current = cube.parent;
+        while (current && current instanceof Group && current !== stopAtGroup) {
+            const parsed = parseGroupConditions(current.name);
+            if (parsed.condition) {
+                allConditions.push(parsed.condition);
+            }
+            current = current.parent;
+        }
+        if (allConditions.length === 0) return null;
+        if (allConditions.length === 1) return allConditions[0];
+        return { type: 'and', conditions: allConditions, negate: false };
+    }
 
     function validateModelStructure() {
         const errors = [];
@@ -1232,6 +1556,12 @@ void main() {
         const hasIdle = Animator.animations.some(anim => anim.name === 'idle');
         if (!hasIdle) {
             errors.push('「idle」アニメーションが見つかりません。');
+        }
+
+        // 条件式構文チェック
+        const condValidation = validateAllConditionSyntax();
+        if (!condValidation.valid) {
+            errors.push(...condValidation.errorMessages);
         }
 
         // バニラシェーダー腕のバリデーション
@@ -2448,8 +2778,8 @@ void main() {
             if (armGroups.includes(child)) continue;
 
             if (child instanceof Group && child.visibility) {
-                frameData.items.push(...bakeCubesWithMeshAPI(getAllCubesInGroup(child)));
-            } else if (child instanceof Cube && child.visibility && child.export !== false) {
+                frameData.items.push(...bakeCubesWithMeshAPI(getAllCubesInGroup(child), rootGroup));
+            } else if (child instanceof Cube && child.visibility && child.export !== false && !isBezierHelper(child)) {
                 const result = bakeCubeWithMeshAPI(child);
                 if (result) {
                     result.cube = child;
@@ -2487,13 +2817,13 @@ void main() {
             if (rightGroup) {
                 const cubes = getAllCubesInGroup(rightGroup);
                 if (cubes.length > 0) {
-                    frameData.hand.right = bakeCubesWithMeshAPI(cubes);
+                    frameData.hand.right = bakeCubesWithMeshAPI(cubes, null);
                 }
             }
             if (leftGroup) {
                 const cubes = getAllCubesInGroup(leftGroup);
                 if (cubes.length > 0) {
-                    frameData.hand.left = bakeCubesWithMeshAPI(cubes);
+                    frameData.hand.left = bakeCubesWithMeshAPI(cubes, null);
                 }
             }
         }
@@ -2503,8 +2833,8 @@ void main() {
             if (armGroups.includes(child)) continue;
             
             if (child instanceof Group && child.visibility) {
-                frameData.items.push(...bakeCubesWithMeshAPI(getAllCubesInGroup(child)));
-            } else if (child instanceof Cube && child.visibility && child.export !== false) {
+                frameData.items.push(...bakeCubesWithMeshAPI(getAllCubesInGroup(child), rootGroup));
+            } else if (child instanceof Cube && child.visibility && child.export !== false && !isBezierHelper(child)) {
                 const result = bakeCubeWithMeshAPI(child);
                 if (result) {
                     result.cube = child;
@@ -2519,18 +2849,25 @@ void main() {
     /**
      * キューブ配列をmesh APIを使用してベイク
      * @param {Array<Cube>} cubes - キューブの配列
+     * @param {Group|null} [stopAtGroup=null] - 条件収集の停止グループ
      * @returns {Array} FreeRotation形式のデータ配列（cube参照含む）
      */
-    function bakeCubesWithMeshAPI(cubes) {
+    function bakeCubesWithMeshAPI(cubes, stopAtGroup = null) {
         const results = [];
 
         for (const cube of cubes) {
-            if (cube.export === false) continue;
+            if (cube.export === false || isBezierHelper(cube)) continue;
 
             const result = bakeCubeWithMeshAPI(cube);
             if (result) {
                 // 独立アニメーション対象判定用にcube参照を追加
                 result.cube = cube;
+                if (stopAtGroup) {
+                    const conditions = collectCubeConditions(cube, stopAtGroup);
+                    if (conditions !== null) {
+                        result.conditions = conditions;
+                    }
+                }
                 results.push(result);
             }
         }
@@ -3429,15 +3766,27 @@ void main() {
 
         let finalQuat = new THREE.Quaternion();
 
-        if (Project.display_settings && Project.display_settings[displaySlot]) {
-            const ds = Project.display_settings[displaySlot];
+        const isLeftHand = displaySlot === 'firstperson_lefthand' || displaySlot === 'thirdperson_lefthand';
+        const fallbackSlot = displaySlot === 'firstperson_lefthand'
+            ? 'firstperson_righthand'
+            : (displaySlot === 'thirdperson_lefthand' ? 'thirdperson_righthand' : null);
+        const ds = (Project.display_settings && Project.display_settings[displaySlot])
+            || (fallbackSlot && Project.display_settings ? Project.display_settings[fallbackSlot] : null);
+
+        if (ds) {
+            // Blockbench/MinecraftのlefthandはX移動・Y/Z回転が左右反転されるため、identity display出力では事前反転して一致させる
+            const leftSign = isLeftHand ? -1 : 1;
             const dscale = new THREE.Vector3().fromArray(ds.scale || [1, 1, 1]);
-            const dtranslation = new THREE.Vector3().fromArray(ds.translation || [0, 0, 0]);
+            const dtranslation = new THREE.Vector3(
+                (ds.translation?.[0] || 0) * leftSign,
+                (ds.translation?.[1] || 0),
+                (ds.translation?.[2] || 0)
+            );
             const drotation = new THREE.Quaternion().setFromEuler(
                 new THREE.Euler(
                     (ds.rotation?.[0] || 0) * Math.PI / 180,
-                    (ds.rotation?.[1] || 0) * Math.PI / 180,
-                    (ds.rotation?.[2] || 0) * Math.PI / 180,
+                    (ds.rotation?.[1] || 0) * leftSign * Math.PI / 180,
+                    (ds.rotation?.[2] || 0) * leftSign * Math.PI / 180,
                     'XYZ'
                 )
             );
@@ -3662,6 +4011,775 @@ void main() {
     }
 
     // ============================================
+    // Tier 1〜3 軽量化最適化ヘルパー群 & ブレンド・剛体解析
+    // ============================================
+
+    const optRound5 = v => {
+        const n = Math.round(v * 100000) / 100000;
+        return (n === 0 || Object.is(n, -0)) ? 0 : n;
+    };
+    const optRound6 = v => {
+        const n = Math.round(v * 1000000) / 1000000;
+        return (n === 0 || Object.is(n, -0)) ? 0 : n;
+    };
+
+    function quatToMat3RowMajor(q) {
+        const x = q[0] || 0, y = q[1] || 0, z = q[2] || 0, w = (q[3] !== undefined ? q[3] : 1);
+        const xx = x * x, yy = y * y, zz = z * z;
+        const xy = x * y, xz = x * z, yz = y * z;
+        const wx = w * x, wy = w * y, wz = w * z;
+        return [
+            1 - 2 * (yy + zz), 2 * (xy - wz),     2 * (xz + wy),
+            2 * (xy + wz),     1 - 2 * (xx + zz), 2 * (yz - wx),
+            2 * (xz - wy),     2 * (yz + wx),     1 - 2 * (xx + yy)
+        ];
+    }
+
+    function transformObjToMatrix16Raw(t) {
+        if (!t) return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+        if (Array.isArray(t) && t.length === 16) return t.slice();
+        const tr = t.translation || [0, 0, 0];
+        const lq = t.left_rotation || [0, 0, 0, 1];
+        const sc = t.scale || [1, 1, 1];
+        const rq = t.right_rotation || [0, 0, 0, 1];
+
+        const RL = quatToMat3RowMajor(lq);
+        const sx = sc[0] ?? 1, sy = sc[1] ?? 1, sz = sc[2] ?? 1;
+        const L00 = RL[0] * sx, L01 = RL[1] * sy, L02 = RL[2] * sz;
+        const L10 = RL[3] * sx, L11 = RL[4] * sy, L12 = RL[5] * sz;
+        const L20 = RL[6] * sx, L21 = RL[7] * sy, L22 = RL[8] * sz;
+
+        const hasRight = rq && (Math.abs(rq[0]) > 1e-7 || Math.abs(rq[1]) > 1e-7 || Math.abs(rq[2]) > 1e-7 || Math.abs((rq[3] ?? 1) - 1) > 1e-7);
+        if (!hasRight) {
+            return [
+                L00, L01, L02, tr[0] || 0,
+                L10, L11, L12, tr[1] || 0,
+                L20, L21, L22, tr[2] || 0,
+                0,   0,   0,   1
+            ];
+        }
+        const RR = quatToMat3RowMajor(rq);
+        return [
+            L00 * RR[0] + L01 * RR[3] + L02 * RR[6], L00 * RR[1] + L01 * RR[4] + L02 * RR[7], L00 * RR[2] + L01 * RR[5] + L02 * RR[8], tr[0] || 0,
+            L10 * RR[0] + L11 * RR[3] + L12 * RR[6], L10 * RR[1] + L11 * RR[4] + L12 * RR[7], L10 * RR[2] + L11 * RR[5] + L12 * RR[8], tr[1] || 0,
+            L20 * RR[0] + L21 * RR[3] + L22 * RR[6], L20 * RR[1] + L21 * RR[4] + L22 * RR[7], L20 * RR[2] + L21 * RR[5] + L22 * RR[8], tr[2] || 0,
+            0, 0, 0, 1
+        ];
+    }
+
+    function transformObjToMatrix16(t) {
+        return transformObjToMatrix16Raw(t).map(optRound6);
+    }
+
+    function isIdentityMatrix16(m, eps = 1e-5) {
+        if (!Array.isArray(m) || m.length !== 16) return false;
+        const id = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+        for (let i = 0; i < 16; i++) {
+            if (Math.abs(m[i] - id[i]) > eps) return false;
+        }
+        return true;
+    }
+
+    function mulMatrix16(a, b) {
+        const out = new Array(16);
+        for (let r = 0; r < 4; r++) {
+            const r4 = r * 4;
+            const a0 = a[r4], a1 = a[r4 + 1], a2 = a[r4 + 2], a3 = a[r4 + 3];
+            out[r4]     = a0 * b[0] + a1 * b[4] + a2 * b[8]  + a3 * b[12];
+            out[r4 + 1] = a0 * b[1] + a1 * b[5] + a2 * b[9]  + a3 * b[13];
+            out[r4 + 2] = a0 * b[2] + a1 * b[6] + a2 * b[10] + a3 * b[14];
+            out[r4 + 3] = a0 * b[3] + a1 * b[7] + a2 * b[11] + a3 * b[15];
+        }
+        return out;
+    }
+
+    function det3OfMatrix16(m) {
+        return m[0] * (m[5] * m[10] - m[6] * m[9])
+             - m[1] * (m[4] * m[10] - m[6] * m[8])
+             + m[2] * (m[4] * m[9]  - m[5] * m[8]);
+    }
+
+    function invertAffineMatrix16(m) {
+        const a00 = m[0], a01 = m[1], a02 = m[2],  tx = m[3];
+        const a10 = m[4], a11 = m[5], a12 = m[6],  ty = m[7];
+        const a20 = m[8], a21 = m[9], a22 = m[10], tz = m[11];
+
+        const c00 = a11 * a22 - a12 * a21;
+        const c01 = -(a10 * a22 - a12 * a20);
+        const c02 = a10 * a21 - a11 * a20;
+        const det = a00 * c00 + a01 * c01 + a02 * c02;
+        if (Math.abs(det) < 1e-12) return null;
+        const invDet = 1.0 / det;
+
+        const b00 = c00 * invDet;
+        const b01 = -(a01 * a22 - a02 * a21) * invDet;
+        const b02 = (a01 * a12 - a02 * a11) * invDet;
+        const b10 = c01 * invDet;
+        const b11 = (a00 * a22 - a02 * a20) * invDet;
+        const b12 = -(a00 * a12 - a02 * a10) * invDet;
+        const b20 = c02 * invDet;
+        const b21 = -(a00 * a21 - a01 * a20) * invDet;
+        const b22 = (a00 * a11 - a01 * a10) * invDet;
+
+        const itx = -(b00 * tx + b01 * ty + b02 * tz);
+        const ity = -(b10 * tx + b11 * ty + b12 * tz);
+        const itz = -(b20 * tx + b21 * ty + b22 * tz);
+        return [
+            b00, b01, b02, itx,
+            b10, b11, b12, ity,
+            b20, b21, b22, itz,
+            0,   0,   0,   1
+        ];
+    }
+
+    function mat3ToEulerZYXDeg(R) {
+        const sy = Math.max(-1, Math.min(1, -R[6]));
+        const y = Math.asin(sy);
+        let x, z;
+        if (Math.abs(sy) < 0.999999) {
+            x = Math.atan2(R[7], R[8]);
+            z = Math.atan2(R[3], R[0]);
+        } else {
+            x = Math.atan2(-R[5], R[4]);
+            z = 0;
+        }
+        const rad2deg = 180 / Math.PI;
+        return [x * rad2deg, y * rad2deg, z * rad2deg];
+    }
+
+    function isPureRigidMatrix16(m, eps = 1e-3) {
+        if (!m) return false;
+        const det = det3OfMatrix16(m);
+        if (Math.abs(det - 1.0) > eps) return false;
+        const r00 = m[0], r01 = m[1], r02 = m[2];
+        const r10 = m[4], r11 = m[5], r12 = m[6];
+        const r20 = m[8], r21 = m[9], r22 = m[10];
+        const d00 = r00 * r00 + r10 * r10 + r20 * r20;
+        const d11 = r01 * r01 + r11 * r11 + r21 * r21;
+        const d22 = r02 * r02 + r12 * r12 + r22 * r22;
+        const d01 = r00 * r01 + r10 * r11 + r20 * r21;
+        const d02 = r00 * r02 + r10 * r12 + r20 * r22;
+        const d12 = r01 * r02 + r11 * r12 + r21 * r22;
+        return Math.abs(d00 - 1) <= eps && Math.abs(d11 - 1) <= eps && Math.abs(d22 - 1) <= eps
+            && Math.abs(d01) <= eps && Math.abs(d02) <= eps && Math.abs(d12) <= eps;
+    }
+
+    function computeCubeLocalBoundsWithRelMat(cubeData, relMat16) {
+        const cube = cubeData?.cube;
+        const element = cubeData?.element;
+        const displayData = cubeData?.displayData || {};
+        let w, h, d;
+        if (cube) {
+            const inf = cube.inflate || 0;
+            w = (cube.to[0] - cube.from[0]) + inf * 2;
+            h = (cube.to[1] - cube.from[1]) + inf * 2;
+            d = (cube.to[2] - cube.from[2]) + inf * 2;
+        } else if (element) {
+            const ws = displayData.worldScale || [1, 1, 1];
+            const safeWs = ws.map(v => Math.abs(v) < 0.00001 ? 1 : v);
+            w = (element.to[0] - element.from[0]) / safeWs[0];
+            h = (element.to[1] - element.from[1]) / safeWs[1];
+            d = (element.to[2] - element.from[2]) / safeWs[2];
+        } else {
+            return null;
+        }
+        const ox = 16 * (relMat16[0] * 0.5 + relMat16[1] * 0.5 + relMat16[2]  * 0.5 + relMat16[3]);
+        const oy = 16 * (relMat16[4] * 0.5 + relMat16[5] * 0.5 + relMat16[6]  * 0.5 + relMat16[7]);
+        const oz = 16 * (relMat16[8] * 0.5 + relMat16[9] * 0.5 + relMat16[10] * 0.5 + relMat16[11]);
+        const fx = optRound6(ox - w * 0.5), fy = optRound6(oy - h * 0.5), fz = optRound6(oz - d * 0.5);
+        const tx = optRound6(ox + w * 0.5), ty = optRound6(oy + h * 0.5), tz = optRound6(oz + d * 0.5);
+        return {
+            origin: [optRound6(ox), optRound6(oy), optRound6(oz)],
+            from: [fx, fy, fz],
+            to: [tx, ty, tz]
+        };
+    }
+
+    function checkBoundsInMinecraftRange(cubeData, relMat16) {
+        const b = computeCubeLocalBoundsWithRelMat(cubeData, relMat16);
+        if (!b) return false;
+        for (const v of b.from) {
+            if (v < -15.95 || v > 31.95) return false;
+        }
+        for (const v of b.to) {
+            if (v < -15.95 || v > 31.95) return false;
+        }
+        return true;
+    }
+
+    function generateMergedRigidBaseModelJson(repCubeData, memberEntries) {
+        const repModel = generateBaseModelJson(repCubeData.element, repCubeData.displayData, repCubeData.cube);
+        const mergedElements = [];
+        for (const entry of memberEntries) {
+            const mData = entry.cubeData;
+            const relMat16 = entry.relMat16;
+            const singleModel = (mData === repCubeData && isIdentityMatrix16(relMat16, 1e-6))
+                ? repModel
+                : generateBaseModelJson(mData.element, mData.displayData, mData.cube);
+            const origElem = singleModel.elements && singleModel.elements[0];
+            if (!origElem) continue;
+            const b = computeCubeLocalBoundsWithRelMat(mData, relMat16);
+            if (!b) continue;
+            const newElem = {
+                from: b.from,
+                to: b.to
+            };
+            if (origElem.shade === false) newElem.shade = false;
+
+            const R = [
+                relMat16[0], relMat16[1], relMat16[2],
+                relMat16[4], relMat16[5], relMat16[6],
+                relMat16[8], relMat16[9], relMat16[10]
+            ];
+            const [dx, dy, dz] = mat3ToEulerZYXDeg(R);
+            const rx = optRound5(dx), ry = optRound5(dy), rz = optRound5(dz);
+            if (Math.abs(rx) > 1e-4 || Math.abs(ry) > 1e-4 || Math.abs(rz) > 1e-4) {
+                const rot = { origin: b.origin };
+                if (Math.abs(rx) > 1e-4) rot.x = rx;
+                if (Math.abs(ry) > 1e-4) rot.y = ry;
+                if (Math.abs(rz) > 1e-4) rot.z = rz;
+                newElem.rotation = rot;
+            }
+            newElem.faces = origElem.faces;
+            mergedElements.push(newElem);
+        }
+        repModel.elements = mergedElements;
+        return repModel;
+    }
+
+    function optimizeItemDefinitionTree(itemDef, options = {}) {
+        const useMatrix16 = options.useMatrix16 !== false;
+        const stripNs = options.stripMinecraftNamespace !== false;
+        const stripMc = s => (stripNs && typeof s === 'string' && s.startsWith('minecraft:')) ? s.slice(10) : s;
+        const EMPTY_NODE = { type: stripNs ? 'empty' : 'minecraft:empty' };
+        const EMPTY_SIG = JSON.stringify(EMPTY_NODE);
+
+        function cloneShallowNode(n) {
+            if (!n || typeof n !== 'object') return n;
+            if (Array.isArray(n)) return n.map(cloneShallowNode);
+            const out = { ...n };
+            if (out.type) out.type = stripMc(out.type);
+            if (out.property) out.property = stripMc(out.property);
+            if (out.model && typeof out.model === 'object' && out.model.type && out.type === stripMc('minecraft:special')) {
+                out.model = { ...out.model, type: stripMc(out.model.type) };
+            }
+            if (Array.isArray(out.tints)) {
+                out.tints = out.tints.map(t => (t && typeof t === 'object' && t.type) ? { ...t, type: stripMc(t.type) } : t);
+            }
+            if (useMatrix16 && out.transformation && !Array.isArray(out.transformation)) {
+                const mat16 = transformObjToMatrix16(out.transformation);
+                if (isIdentityMatrix16(mat16)) delete out.transformation;
+                else out.transformation = mat16;
+            } else if (Array.isArray(out.transformation) && isIdentityMatrix16(out.transformation)) {
+                delete out.transformation;
+            }
+            if (out.type === stripMc('minecraft:range_dispatch') && out.scale === 1) {
+                delete out.scale;
+            }
+            return out;
+        }
+
+        function getBranchHeaderInfo(child) {
+            if (!child || child.transformation) return null;
+            const t = child.type;
+            if (t === stripMc('minecraft:select')) {
+                const whenKeys = (child.cases || []).map(c => Array.isArray(c.when) ? JSON.stringify(c.when) : String(c.when));
+                return {
+                    kind: 'select',
+                    key: `S|${child.property}|${child.index ?? ''}|${child.fallback ? 1 : 0}|${whenKeys.join('\x01')}`
+                };
+            }
+            if (t === stripMc('minecraft:range_dispatch')) {
+                const threshKeys = (child.entries || []).map(e => String(e.threshold));
+                return {
+                    kind: 'range',
+                    key: `R|${child.property}|${child.index ?? ''}|${child.scale ?? 1}|${child.fallback ? 1 : 0}|${threshKeys.join(',')}`
+                };
+            }
+            if (t === stripMc('minecraft:condition')) {
+                return {
+                    kind: 'condition',
+                    key: `C|${child.property}|${child.index ?? ''}`
+                };
+            }
+            return null;
+        }
+
+        const sigCache = new WeakMap();
+        function getSig(node) {
+            if (!node || typeof node !== 'object') return JSON.stringify(node);
+            let s = sigCache.get(node);
+            if (s === undefined) {
+                s = JSON.stringify(node);
+                sigCache.set(node, s);
+            }
+            return s;
+        }
+
+        function simplifyNode(rawNode, enableHoist) {
+            if (!rawNode || typeof rawNode !== 'object') return rawNode;
+            const node = cloneShallowNode(rawNode);
+            const typeEmpty = stripMc('minecraft:empty');
+            const typeComposite = stripMc('minecraft:composite');
+            const typeRange = stripMc('minecraft:range_dispatch');
+            const typeSelect = stripMc('minecraft:select');
+            const typeCondition = stripMc('minecraft:condition');
+
+            if (node.type === typeComposite) {
+                const flatModels = [];
+                for (const child of (node.models || [])) {
+                    const optChild = simplifyNode(child, enableHoist);
+                    if (!optChild || optChild.type === typeEmpty) continue;
+                    if (optChild.type === typeComposite && !optChild.transformation && Array.isArray(optChild.models)) {
+                        for (const gc of optChild.models) {
+                            if (gc && gc.type !== typeEmpty) flatModels.push(gc);
+                        }
+                    } else {
+                        flatModels.push(optChild);
+                    }
+                }
+
+                let finalModels = flatModels;
+                if (enableHoist && !node.transformation && flatModels.length >= 2) {
+                    const hoisted = [];
+                    let i = 0;
+                    while (i < flatModels.length) {
+                        const h = getBranchHeaderInfo(flatModels[i]);
+                        if (!h) {
+                            hoisted.push(flatModels[i]);
+                            i++;
+                            continue;
+                        }
+                        let j = i + 1;
+                        while (j < flatModels.length) {
+                            const hj = getBranchHeaderInfo(flatModels[j]);
+                            if (!hj || hj.key !== h.key) break;
+                            j++;
+                        }
+                        if (j - i < 2) {
+                            hoisted.push(flatModels[i]);
+                            i++;
+                            continue;
+                        }
+                        const run = flatModels.slice(i, j);
+                        if (h.kind === 'select') {
+                            const first = run[0];
+                            const newCases = first.cases.map((c, ci) => ({
+                                when: c.when,
+                                model: simplifyNode({
+                                    type: typeComposite,
+                                    models: run.map(r => r.cases[ci].model)
+                                }, enableHoist)
+                            }));
+                            const mergedSel = {
+                                type: typeSelect,
+                                property: first.property,
+                                ...(first.index !== undefined ? { index: first.index } : {}),
+                                cases: newCases
+                            };
+                            if (first.fallback) {
+                                mergedSel.fallback = simplifyNode({
+                                    type: typeComposite,
+                                    models: run.map(r => r.fallback)
+                                }, enableHoist);
+                            }
+                            hoisted.push(simplifyNode(mergedSel, enableHoist));
+                        } else if (h.kind === 'condition') {
+                            const first = run[0];
+                            const mergedCond = {
+                                type: typeCondition,
+                                property: first.property,
+                                ...(first.index !== undefined ? { index: first.index } : {}),
+                                on_true: simplifyNode({
+                                    type: typeComposite,
+                                    models: run.map(r => r.on_true)
+                                }, enableHoist),
+                                on_false: simplifyNode({
+                                    type: typeComposite,
+                                    models: run.map(r => r.on_false)
+                                }, enableHoist)
+                            };
+                            hoisted.push(simplifyNode(mergedCond, enableHoist));
+                        } else {
+                            const first = run[0];
+                            const newEntries = first.entries.map((e, ei) => ({
+                                threshold: e.threshold,
+                                model: simplifyNode({
+                                    type: typeComposite,
+                                    models: run.map(r => r.entries[ei].model)
+                                }, enableHoist)
+                            }));
+                            const mergedRange = {
+                                type: typeRange,
+                                property: first.property,
+                                ...(first.index !== undefined ? { index: first.index } : {}),
+                                ...(first.scale !== undefined && first.scale !== 1 ? { scale: first.scale } : {}),
+                                entries: newEntries
+                            };
+                            if (first.fallback) {
+                                mergedRange.fallback = simplifyNode({
+                                    type: typeComposite,
+                                    models: run.map(r => r.fallback)
+                                }, enableHoist);
+                            }
+                            hoisted.push(simplifyNode(mergedRange, enableHoist));
+                        }
+                        i = j;
+                    }
+                    finalModels = hoisted;
+                }
+
+                if (finalModels.length === 0) return EMPTY_NODE;
+                if (finalModels.length === 1 && !node.transformation) return finalModels[0];
+                node.models = finalModels;
+                return node;
+            }
+
+            if (node.type === typeRange) {
+                const rawEntries = Array.isArray(node.entries) ? node.entries : [];
+                const optFallback = node.fallback ? simplifyNode(node.fallback, enableHoist) : null;
+                const mapped = rawEntries.map(e => ({
+                    threshold: e.threshold,
+                    model: simplifyNode(e.model, enableHoist)
+                })).sort((a, b) => a.threshold - b.threshold);
+
+                const deduped = [];
+                if (optFallback) {
+                    let prevSig = getSig(optFallback);
+                    for (const e of mapped) {
+                        const s = getSig(e.model);
+                        if (s !== prevSig) {
+                            deduped.push(e);
+                            prevSig = s;
+                        }
+                    }
+                    if (deduped.length === 0 && !node.transformation) {
+                        return optFallback;
+                    }
+                } else {
+                    let prevSig = null;
+                    for (let i = 0; i < mapped.length; i++) {
+                        const s = getSig(mapped[i].model);
+                        if (i === 0 || s !== prevSig) {
+                            deduped.push(mapped[i]);
+                            prevSig = s;
+                        }
+                    }
+                }
+                node.entries = deduped;
+                if (optFallback) node.fallback = optFallback;
+                else delete node.fallback;
+                return node;
+            }
+
+            if (node.type === typeSelect) {
+                const optFallback = node.fallback ? simplifyNode(node.fallback, enableHoist) : null;
+                const fbSig = optFallback ? getSig(optFallback) : null;
+                const optCases = [];
+                let allEmpty = true;
+                for (const c of (node.cases || [])) {
+                    const optModel = simplifyNode(c.model, enableHoist);
+                    const s = getSig(optModel);
+                    if (fbSig !== null && s === fbSig) continue;
+                    if (s !== EMPTY_SIG) allEmpty = false;
+                    optCases.push({ when: c.when, model: optModel });
+                }
+                if (optFallback) {
+                    if (optCases.length === 0 && !node.transformation) {
+                        return optFallback;
+                    }
+                    node.cases = optCases;
+                    node.fallback = optFallback;
+                    return node;
+                }
+                if (allEmpty && !node.transformation && optCases.length <= 1 && (optCases.length === 0 || optCases[0].when === 'default')) {
+                    return EMPTY_NODE;
+                }
+                node.cases = optCases;
+                return node;
+            }
+
+            if (node.type === typeCondition) {
+                const optTrue = node.on_true ? simplifyNode(node.on_true, enableHoist) : EMPTY_NODE;
+                const optFalse = node.on_false ? simplifyNode(node.on_false, enableHoist) : EMPTY_NODE;
+                if (!node.transformation && getSig(optTrue) === getSig(optFalse)) {
+                    return optTrue;
+                }
+                node.on_true = optTrue;
+                node.on_false = optFalse;
+                return node;
+            }
+
+            return node;
+        }
+
+        if (!itemDef || typeof itemDef !== 'object' || !itemDef.model) return itemDef;
+        const out = { ...itemDef };
+        let optModel = simplifyNode(out.model, false);
+        optModel = simplifyNode(optModel, true);
+        optModel = simplifyNode(optModel, true);
+        out.model = optModel;
+        return out;
+    }
+
+    function blendTransAdditive(mainT, blendT, neutralT) {
+        if (!mainT) return null;
+        if (!blendT || !neutralT) return mainT;
+        const r = v => Math.round(v * 10000000) / 10000000;
+
+        const translation = [
+            r(mainT.translation[0] + blendT.translation[0] - neutralT.translation[0]),
+            r(mainT.translation[1] + blendT.translation[1] - neutralT.translation[1]),
+            r(mainT.translation[2] + blendT.translation[2] - neutralT.translation[2])
+        ];
+
+        const mainQ    = new THREE.Quaternion(mainT.left_rotation[0],    mainT.left_rotation[1],    mainT.left_rotation[2],    mainT.left_rotation[3]);
+        const blendQ   = new THREE.Quaternion(blendT.left_rotation[0],   blendT.left_rotation[1],   blendT.left_rotation[2],   blendT.left_rotation[3]);
+        const neutralQ = new THREE.Quaternion(neutralT.left_rotation[0], neutralT.left_rotation[1], neutralT.left_rotation[2], neutralT.left_rotation[3]);
+        const deltaQ   = blendQ.clone().multiply(neutralQ.clone().invert());
+        const resultQ  = deltaQ.clone().multiply(mainQ);
+
+        const scale = [
+            r(neutralT.scale[0] !== 0 ? mainT.scale[0] * blendT.scale[0] / neutralT.scale[0] : mainT.scale[0]),
+            r(neutralT.scale[1] !== 0 ? mainT.scale[1] * blendT.scale[1] / neutralT.scale[1] : mainT.scale[1]),
+            r(neutralT.scale[2] !== 0 ? mainT.scale[2] * blendT.scale[2] / neutralT.scale[2] : mainT.scale[2])
+        ];
+
+        return {
+            translation,
+            left_rotation:  [r(resultQ.x), r(resultQ.y), r(resultQ.z), r(resultQ.w)],
+            right_rotation: [0, 0, 0, 1],
+            scale
+        };
+    }
+
+    function computeRigidGroupSetForCubes(cubesData, keyPrefix, transSampleMaps) {
+        const repMap = new Map();
+        const mergedKeys = new Set();
+        if (!Array.isArray(cubesData) || cubesData.length <= 1) {
+            return { repMap, mergedKeys };
+        }
+
+        const cubeMatrices = cubesData.map((_, ci) => {
+            const tk = `${keyPrefix}/${ci}`;
+            const bySample = new Map();
+            let firstValidSampleId = null;
+            for (let mIdx = 0; mIdx < transSampleMaps.length; mIdx++) {
+                const trans = transSampleMaps[mIdx]?.[tk];
+                if (!trans) continue;
+                const mat = transformObjToMatrix16Raw(trans);
+                const det = det3OfMatrix16(mat);
+                const sid = String(mIdx);
+                bySample.set(sid, { mat, det });
+                if (firstValidSampleId === null && Math.abs(det) > 1e-8) {
+                    firstValidSampleId = sid;
+                }
+            }
+            return { bySample, firstValidSampleId };
+        });
+
+        const buckets = new Map();
+        for (let ci = 0; ci < cubesData.length; ci++) {
+            if (!cubeMatrices[ci].firstValidSampleId) continue;
+            const condKey = JSON.stringify(cubesData[ci]?.conditions || null);
+            if (!buckets.has(condKey)) buckets.set(condKey, []);
+            buckets.get(condKey).push(ci);
+        }
+
+        for (const indices of buckets.values()) {
+            const remaining = [...indices];
+            while (remaining.length > 0) {
+                const repIdx = remaining.shift();
+                const repInfo = cubeMatrices[repIdx];
+                const repRefSampleId = repInfo.firstValidSampleId;
+                const repRef = repInfo.bySample.get(repRefSampleId);
+                const repRefInv = repRef ? invertAffineMatrix16(repRef.mat) : null;
+                if (!repRefInv) continue;
+
+                const members = [{ cubeIdx: repIdx, cubeData: cubesData[repIdx], relMat16: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] }];
+                const stillRemaining = [];
+
+                for (const candIdx of remaining) {
+                    const candInfo = cubeMatrices[candIdx];
+                    const candRef = candInfo.bySample.get(repRefSampleId);
+                    if (!candRef || Math.abs(candRef.det) <= 1e-8) {
+                        stillRemaining.push(candIdx);
+                        continue;
+                    }
+                    const relMat0 = mulMatrix16(repRefInv, candRef.mat);
+                    if (!isPureRigidMatrix16(relMat0, 1e-3) || !checkBoundsInMinecraftRange(cubesData[candIdx], relMat0)) {
+                        stillRemaining.push(candIdx);
+                        continue;
+                    }
+
+                    let rigidAcrossAll = true;
+                    for (const [sid, rSample] of repInfo.bySample.entries()) {
+                        const cSample = candInfo.bySample.get(sid);
+                        if (!cSample) { rigidAcrossAll = false; break; }
+                        if (Math.abs(rSample.det) <= 1e-8 || Math.abs(cSample.det) <= 1e-8) {
+                            if ((Math.abs(rSample.det) <= 1e-8) !== (Math.abs(cSample.det) <= 1e-8)) {
+                                rigidAcrossAll = false;
+                                break;
+                            }
+                            continue;
+                        }
+                        const rInv = invertAffineMatrix16(rSample.mat);
+                        if (!rInv) { rigidAcrossAll = false; break; }
+                        const rel = mulMatrix16(rInv, cSample.mat);
+                        for (let k = 0; k < 12; k++) {
+                            if (Math.abs(rel[k] - relMat0[k]) > 5e-4) {
+                                rigidAcrossAll = false;
+                                break;
+                            }
+                        }
+                        if (!rigidAcrossAll) break;
+                    }
+                    if (rigidAcrossAll) {
+                        for (const sid of candInfo.bySample.keys()) {
+                            if (!repInfo.bySample.has(sid)) {
+                                rigidAcrossAll = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (rigidAcrossAll) {
+                        members.push({ cubeIdx: candIdx, cubeData: cubesData[candIdx], relMat16: relMat0 });
+                    } else {
+                        stillRemaining.push(candIdx);
+                    }
+                }
+
+                if (members.length > 1) {
+                    const mergedModelJson = generateMergedRigidBaseModelJson(cubesData[repIdx], members);
+                    repMap.set(repIdx, {
+                        repIdx,
+                        memberIndices: members.map(m => m.cubeIdx),
+                        mergedModelJson
+                    });
+                    for (let mi = 1; mi < members.length; mi++) {
+                        mergedKeys.add(`${keyPrefix}/${members[mi].cubeIdx}`);
+                    }
+                }
+                remaining.length = 0;
+                remaining.push(...stillRemaining);
+            }
+        }
+
+        return { repMap, mergedKeys };
+    }
+
+    function buildRigidMergePlanForItem(animationData, idleFrame0, supportLefthand, handMode, itemId) {
+        if (!Array.isArray(animationData) || animationData.length === 0) return null;
+        const refFrame0 = idleFrame0 || animationData[0]?.frames?.[0];
+        if (!refFrame0) return null;
+
+        const transSampleMaps = [];
+        for (const d of animationData) {
+            for (const fiStr of Object.keys(d.frameTransformationsMap || {})) {
+                if (d.frameTransformationsMap[fiStr]) transSampleMaps.push(d.frameTransformationsMap[fiStr]);
+            }
+            if (supportLefthand && d.frameTransformationsMap_LH) {
+                for (const fiStr of Object.keys(d.frameTransformationsMap_LH)) {
+                    if (d.frameTransformationsMap_LH[fiStr]) transSampleMaps.push(d.frameTransformationsMap_LH[fiStr]);
+                }
+            }
+            if (d.frameTransformationsMap_3P) {
+                for (const fiStr of Object.keys(d.frameTransformationsMap_3P)) {
+                    if (d.frameTransformationsMap_3P[fiStr]) transSampleMaps.push(d.frameTransformationsMap_3P[fiStr]);
+                }
+            }
+            if (supportLefthand && d.frameTransformationsMap_3P_LH) {
+                for (const fiStr of Object.keys(d.frameTransformationsMap_3P_LH)) {
+                    if (d.frameTransformationsMap_3P_LH[fiStr]) transSampleMaps.push(d.frameTransformationsMap_3P_LH[fiStr]);
+                }
+            }
+
+            const blendLayers = Array.isArray(d.blendLayers) ? d.blendLayers : [];
+            if (blendLayers.length > 0 && Array.isArray(d.frames)) {
+                const addBlendSample = (baseMap, useLH, activeByLayer) => {
+                    if (!baseMap) return;
+                    const merged = {};
+                    for (const tk of Object.keys(baseMap)) {
+                        let t = baseMap[tk];
+                        for (let li = 0; li < blendLayers.length; li++) {
+                            const bf = activeByLayer[li];
+                            if (!bf) continue;
+                            const layer = blendLayers[li];
+                            const bMap = (useLH && layer.frameTransMap_LH) ? layer.frameTransMap_LH : layer.frameTransMap;
+                            const nMap = (useLH && layer.neutralTransMap_LH) ? layer.neutralTransMap_LH : layer.neutralTransMap;
+                            t = blendTransAdditive(t, bMap?.[bf]?.[tk] || null, nMap?.[tk] || null);
+                        }
+                        if (t) merged[tk] = t;
+                    }
+                    transSampleMaps.push(merged);
+                };
+
+                for (let fi = 0; fi < d.frames.length; fi++) {
+                    const rhBase = d.frameTransformationsMap?.[fi];
+                    const lhBase = (supportLefthand && d.frameTransformationsMap_LH) ? d.frameTransformationsMap_LH[fi] : null;
+                    for (let li = 0; li < blendLayers.length; li++) {
+                        const fc = blendLayers[li].frameCount || 0;
+                        for (let bf = 1; bf < fc; bf++) {
+                            const arr = new Array(blendLayers.length).fill(0);
+                            arr[li] = bf;
+                            addBlendSample(rhBase, false, arr);
+                            if (lhBase) addBlendSample(lhBase, true, arr);
+                        }
+                    }
+                    if (blendLayers.length > 1) {
+                        const ones = blendLayers.map(l => (l.frameCount > 1 ? 1 : 0));
+                        const lasts = blendLayers.map(l => (l.frameCount > 1 ? l.frameCount - 1 : 0));
+                        addBlendSample(rhBase, false, ones);
+                        addBlendSample(rhBase, false, lasts);
+                        if (lhBase) {
+                            addBlendSample(lhBase, true, ones);
+                            addBlendSample(lhBase, true, lasts);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (idleFrame0) {
+            const fallbackSlots = ['firstperson_righthand', 'thirdperson_righthand', 'gui', 'fixed', 'ground', 'head'];
+            if (supportLefthand) fallbackSlots.push('firstperson_lefthand', 'thirdperson_lefthand');
+            for (const slotName of fallbackSlots) {
+                transSampleMaps.push(computeFrameTransformations(idleFrame0, slotName, false));
+            }
+        }
+
+        const itemRes = computeRigidGroupSetForCubes(refFrame0.items || [], 'items', transSampleMaps);
+        const mergedHandMemberSet = new Set();
+        const handRepMaps = { right: new Map(), left: new Map() };
+        let totalOriginalHand = 0;
+        let totalMergedHand = 0;
+
+        if (handMode === 'cube' && refFrame0.hand) {
+            for (const side of ['right', 'left']) {
+                const hCubes = refFrame0.hand[side];
+                if (Array.isArray(hCubes) && hCubes.length > 0) {
+                    totalOriginalHand += hCubes.length;
+                    const hRes = computeRigidGroupSetForCubes(hCubes, `hand/${side}`, transSampleMaps);
+                    handRepMaps[side] = hRes.repMap;
+                    for (const k of hRes.mergedKeys) mergedHandMemberSet.add(k);
+                    totalMergedHand += hRes.mergedKeys.size;
+                }
+            }
+        }
+
+        const origItems = Array.isArray(refFrame0.items) ? refFrame0.items.length : 0;
+        const mergedItems = itemRes.mergedKeys.size;
+        console.log(`[RigidMerge][${itemId}] items: ${origItems} -> ${origItems - mergedItems} (merged=${mergedItems}), cubeHands: ${totalOriginalHand} -> ${totalOriginalHand - totalMergedHand}`);
+
+        return {
+            mergedItemMemberSet: itemRes.mergedKeys,
+            itemRepMap: itemRes.repMap,
+            mergedHandMemberSet,
+            handRepMaps
+        };
+    }
+
+    // ============================================
     // エクスポート処理
     // ============================================
 
@@ -3754,6 +4872,49 @@ void main() {
     }
 
     /**
+     * 1フレーム分の hand / items transformation マップを生成する共有ヘルパー
+     * @param {Object} frame
+     * @param {string} displaySlot
+     * @param {boolean} includeHand
+     * @returns {Object}
+     */
+    function computeFrameTransformations(frame, displaySlot = 'firstperson_righthand', includeHand = true) {
+        const frameTransformations = {};
+        if (!frame) return frameTransformations;
+
+        if (includeHand && frame.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
+            for (const side of ['right', 'left']) {
+                const handCubes = frame.hand[side];
+                if (handCubes && handCubes.length > 0) {
+                    let cubeIndex = 0;
+                    for (const cubeData of handCubes) {
+                        const transKey = `hand/${side}/${cubeIndex}`;
+                        const transformation = computeTransformationForFrame(cubeData.displayData, displaySlot);
+                        if (transformation) {
+                            frameTransformations[transKey] = transformation;
+                        }
+                        cubeIndex++;
+                    }
+                }
+            }
+        }
+
+        if (frame.items) {
+            let cubeIndex = 0;
+            for (const cubeData of frame.items) {
+                const transKey = `items/${cubeIndex}`;
+                const transformation = computeTransformationForFrame(cubeData.displayData, displaySlot);
+                if (transformation) {
+                    frameTransformations[transKey] = transformation;
+                }
+                cubeIndex++;
+            }
+        }
+
+        return frameTransformations;
+    }
+
+    /**
      * アイテム定義JSONを生成（新仕様：display_contextで1人称/3人称切り替え）
      * @param {string} namespace - 名前空間 (e.g., 'mymod')
      * @param {string} modelPathPrefix - モデルパスプレフィックス (e.g., 'item/guns')
@@ -3762,12 +4923,15 @@ void main() {
      * @param {Array} frames - ベイクされたフレームデータ
      * @param {Array} slots - アタッチメントスロット（順序がindexに対応）
      * @param {object} idleFrame0 - idleアニメーションのフレーム0（fallback用）
-     * @param {Array} blendLayers - ブレンドレイヤー情報の配列 [{config, frameCount, frameTransMap, neutralTransMap}]
+     * @param {Array} blendLayers - ブレンドレイヤー情報の配列 [{config, frameCount, frameTransMap, neutralTransMap, frameTransMap_LH, neutralTransMap_LH}]
+     * @param {Object} leftHandOptions - 左利き対応オプション { supportLefthand, frameTransformationsMap_LH, frameTransformationsMap_3P_LH }
      */
-    async function generateItemDefinitionJson(namespace, modelPathPrefix, itemId, animationId, frames, slots, idleFrame0, frameTransformationsMap, pathMapping, frames3P = null, frameTransformationsMap_3P = null, blendLayers = []) {
+    async function generateItemDefinitionJson(namespace, modelPathPrefix, itemId, animationId, frames, slots, idleFrame0, frameTransformationsMap, pathMapping, frames3P = null, frameTransformationsMap_3P = null, blendLayers = [], leftHandOptions = {}, rigidMergePlan = null) {
         // モデルパスのベース（base/なし、短縮パス使用）
         const baseModelPath = `${namespace}:${modelPathPrefix}/${itemId}`;
         const idleBasePath = baseModelPath;
+        const mergedItemSet = rigidMergePlan?.mergedItemMemberSet || null;
+        const mergedHandSet = rigidMergePlan?.mergedHandMemberSet || null;
 
         // ========================================
         // ヘルパー: transformationを含むモデルエントリを生成 (specialBase / initialTransform 対応)
@@ -3799,6 +4963,126 @@ void main() {
             const entry = { type: 'minecraft:model', model: modelPath };
             if (transformation) entry.transformation = transformation;
             return entry;
+        }
+
+        // ========================================
+        // ヘルパー: グループ名の汎用条件式 (floats / strings / flags) ラッピング
+        // ========================================
+        function wrapModelWithConditions(innerModel, conditionNode) {
+            if (!conditionNode) return innerModel;
+            return applyConditionNode(innerModel, conditionNode);
+        }
+
+        function applyConditionNode(innerModel, node) {
+            switch (node.type) {
+                case 'floats':
+                    return applyFloatsCondition(innerModel, node);
+                case 'strings':
+                    return applyStringsCondition(innerModel, node);
+                case 'flags':
+                    return applyFlagsCondition(innerModel, node);
+                case 'and':
+                    return applyAndCondition(innerModel, node);
+                case 'or':
+                    return applyOrCondition(innerModel, node);
+                default:
+                    return innerModel;
+            }
+        }
+
+        function applyFloatsCondition(innerModel, node) {
+            const entries = [];
+            if (node.negate) {
+                if (node.min !== null && node.max !== null) {
+                    entries.push({ threshold: node.min, model: { type: 'minecraft:empty' } });
+                    entries.push({ threshold: node.max + 1, model: innerModel });
+                    return { type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: node.index, entries, fallback: innerModel, scale: 1.0 };
+                } else if (node.min !== null) {
+                    entries.push({ threshold: node.min, model: { type: 'minecraft:empty' } });
+                    return { type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: node.index, entries, fallback: innerModel, scale: 1.0 };
+                } else {
+                    entries.push({ threshold: node.max + 1, model: innerModel });
+                    return { type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: node.index, entries, fallback: { type: 'minecraft:empty' }, scale: 1.0 };
+                }
+            } else {
+                if (node.min !== null && node.max !== null) {
+                    entries.push({ threshold: node.min, model: innerModel });
+                    entries.push({ threshold: node.max + 1, model: { type: 'minecraft:empty' } });
+                    return { type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: node.index, entries, fallback: { type: 'minecraft:empty' }, scale: 1.0 };
+                } else if (node.min !== null) {
+                    entries.push({ threshold: node.min, model: innerModel });
+                    return { type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: node.index, entries, fallback: { type: 'minecraft:empty' }, scale: 1.0 };
+                } else {
+                    entries.push({ threshold: node.max + 1, model: { type: 'minecraft:empty' } });
+                    return { type: 'minecraft:range_dispatch', property: 'minecraft:custom_model_data', index: node.index, entries, fallback: innerModel, scale: 1.0 };
+                }
+            }
+        }
+
+        function applyStringsCondition(innerModel, node) {
+            if (node.negate) {
+                return {
+                    type: 'minecraft:select',
+                    property: 'minecraft:custom_model_data',
+                    index: node.index,
+                    cases: [{ when: node.value, model: { type: 'minecraft:empty' } }],
+                    fallback: innerModel
+                };
+            }
+            return {
+                type: 'minecraft:select',
+                property: 'minecraft:custom_model_data',
+                index: node.index,
+                cases: [{ when: node.value, model: innerModel }],
+                fallback: { type: 'minecraft:empty' }
+            };
+        }
+
+        function applyFlagsCondition(innerModel, node) {
+            return {
+                type: 'minecraft:condition',
+                property: 'minecraft:custom_model_data',
+                index: node.index,
+                on_true: node.negate ? { type: 'minecraft:empty' } : innerModel,
+                on_false: node.negate ? innerModel : { type: 'minecraft:empty' }
+            };
+        }
+
+        function negateConditionNode(node) {
+            switch (node.type) {
+                case 'floats':
+                case 'strings':
+                case 'flags':
+                case 'and':
+                    return { ...node, negate: !node.negate };
+                case 'or':
+                    return { type: 'and', conditions: [node], negate: true };
+                default:
+                    return node;
+            }
+        }
+
+        function applyAndCondition(innerModel, node) {
+            if (node.negate) {
+                const negatedGroups = node.conditions.map(cond => negateConditionNode(cond));
+                return applyOrCondition(innerModel, { type: 'or', groups: negatedGroups });
+            }
+            let model = innerModel;
+            for (const cond of node.conditions) {
+                model = applyConditionNode(model, cond);
+            }
+            return model;
+        }
+
+        function applyOrCondition(innerModel, node) {
+            if (node.negate) {
+                const negatedConditions = node.groups.map(group => negateConditionNode(group));
+                return applyAndCondition(innerModel, { type: 'and', conditions: negatedConditions, negate: false });
+            }
+            const orModels = node.groups.map(group => applyConditionNode(innerModel, group));
+            if (orModels.length === 0) return innerModel;
+            if (orModels.length === 1) return orModels[0];
+            return { type: 'minecraft:composite', models: orModels };
         }
 
         // ========================================
@@ -3848,60 +5132,33 @@ void main() {
             };
         }
 
-        // ========================================
-        // ブレンドヘルパー: 加算的ブレンド (main + deltaから計算)
-        // delta = blend - neutral， result = main + delta
-        // ========================================
-        function blendTransAdditive(mainT, blendT, neutralT) {
-            if (!mainT) return null;
-            if (!blendT || !neutralT) return mainT;
-            const r = v => Math.round(v * 10000000) / 10000000;
-
-            // Translation: main + (blend - neutral)
-            const translation = [
-                r(mainT.translation[0] + blendT.translation[0] - neutralT.translation[0]),
-                r(mainT.translation[1] + blendT.translation[1] - neutralT.translation[1]),
-                r(mainT.translation[2] + blendT.translation[2] - neutralT.translation[2])
-            ];
-
-            // Rotation: 加算的クォータニオン delta = blend * inverse(neutral)、result = delta * main
-            const mainQ    = new THREE.Quaternion(mainT.left_rotation[0],    mainT.left_rotation[1],    mainT.left_rotation[2],    mainT.left_rotation[3]);
-            const blendQ   = new THREE.Quaternion(blendT.left_rotation[0],   blendT.left_rotation[1],   blendT.left_rotation[2],   blendT.left_rotation[3]);
-            const neutralQ = new THREE.Quaternion(neutralT.left_rotation[0], neutralT.left_rotation[1], neutralT.left_rotation[2], neutralT.left_rotation[3]);
-            const deltaQ   = blendQ.clone().multiply(neutralQ.clone().invert());
-            const resultQ  = deltaQ.clone().multiply(mainQ);
-
-            // Scale: main * (blend / neutral)
-            const scale = [
-                r(neutralT.scale[0] !== 0 ? mainT.scale[0] * blendT.scale[0] / neutralT.scale[0] : mainT.scale[0]),
-                r(neutralT.scale[1] !== 0 ? mainT.scale[1] * blendT.scale[1] / neutralT.scale[1] : mainT.scale[1]),
-                r(neutralT.scale[2] !== 0 ? mainT.scale[2] * blendT.scale[2] / neutralT.scale[2] : mainT.scale[2])
-            ];
-
-            return {
-                translation,
-                left_rotation:  [r(resultQ.x), r(resultQ.y), r(resultQ.z), r(resultQ.w)],
-                right_rotation: [0, 0, 0, 1],
-                scale
-            };
-        }
+        const supportLefthand = leftHandOptions?.supportLefthand !== undefined
+            ? !!leftHandOptions.supportLefthand
+            : !!projectSettings.support_lefthand;
+        const frameTransformationsMap_LH = leftHandOptions?.frameTransformationsMap_LH || null;
+        const frameTransformationsMap_3P_LH = leftHandOptions?.frameTransformationsMap_3P_LH || null;
 
         // ブレンドレイヤーを重ねた実効transformationを取得
-        function getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer) {
-            let trans = frameTransformationsMap[mainFrameIdx]?.[transKey] || null;
+        function getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer, useLeftHand = false) {
+            const activeMap = useLeftHand && frameTransformationsMap_LH
+                ? frameTransformationsMap_LH
+                : frameTransformationsMap;
+            let trans = activeMap[mainFrameIdx]?.[transKey] || null;
             for (let li = 0; li < blendFramesByLayer.length; li++) {
                 const bf = blendFramesByLayer[li];
                 if (bf === 0) continue;
                 const layer   = blendLayers[li];
-                const blendT   = layer.frameTransMap[bf]?.[transKey] || null;
-                const neutralT = layer.neutralTransMap?.[transKey]   || null;
+                const blendMap = useLeftHand && layer.frameTransMap_LH ? layer.frameTransMap_LH : layer.frameTransMap;
+                const neutralMap = useLeftHand && layer.neutralTransMap_LH ? layer.neutralTransMap_LH : layer.neutralTransMap;
+                const blendT   = blendMap?.[bf]?.[transKey] || null;
+                const neutralT = neutralMap?.[transKey]   || null;
                 trans = blendTransAdditive(trans, blendT, neutralT);
             }
             return trans;
         }
 
         // 一つのフレームのコンポジットモデルを構築（ブレンド状態考慮）
-        function buildCompositeForFrame(mainFrameIdx, blendFramesByLayer) {
+        function buildCompositeForFrame(mainFrameIdx, blendFramesByLayer, useLeftHand = false) {
             const frame = frames[mainFrameIdx];
             const compositeModels = [];
 
@@ -3916,9 +5173,10 @@ void main() {
                     const shortSide = side === 'right' ? 'r' : 'l';
 
                     for (let ci = 0; ci < cubes.length; ci++) {
-                        const modelPath = `${baseModelPath}/h/${shortSide}/${ci}`;
                         const transKey  = `hand/${side}/${ci}`;
-                        const transformation = getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer);
+                        if (!isShaderHand && mergedHandSet && mergedHandSet.has(transKey)) continue;
+                        const modelPath = `${baseModelPath}/h/${shortSide}/${ci}`;
+                        const transformation = getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer, useLeftHand);
 
                         let initialTransform = null;
                         if (isShaderHand) {
@@ -3941,10 +5199,14 @@ void main() {
             if (frame.items && frame.items.length > 0) {
                 const itemModels = [];
                 for (let ci = 0; ci < frame.items.length; ci++) {
+                    const transKey = `items/${ci}`;
+                    if (mergedItemSet && mergedItemSet.has(transKey)) continue;
                     const modelPath = `${baseModelPath}/${ci}`;
-                    const transKey  = `items/${ci}`;
-                    const transformation = getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer);
-                    itemModels.push(makeModelEntry(modelPath, transformation));
+                    const transformation = getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer, useLeftHand);
+                    let entry = makeModelEntry(modelPath, transformation);
+                    const cond = frame.items[ci]?.conditions ?? frames[0]?.items?.[ci]?.conditions;
+                    if (cond) entry = wrapModelWithConditions(entry, cond);
+                    itemModels.push(entry);
                 }
                 compositeModels.push({ type: 'minecraft:composite', models: itemModels });
             }
@@ -3953,16 +5215,16 @@ void main() {
         }
 
         // ブレンドレイヤーをネストしたフレームモデルを再帰的に構築
-        function buildFrameModel(mainFrameIdx, layerIdx, blendFramesByLayer) {
+        function buildFrameModel(mainFrameIdx, layerIdx, blendFramesByLayer, useLeftHand = false) {
             if (layerIdx >= blendLayers.length) {
-                return buildCompositeForFrame(mainFrameIdx, blendFramesByLayer);
+                return buildCompositeForFrame(mainFrameIdx, blendFramesByLayer, useLeftHand);
             }
             const layer = blendLayers[layerIdx];
             const entries = [];
             for (let bf = 1; bf < layer.frameCount; bf++) {
                 const nextFrames = [...blendFramesByLayer];
                 nextFrames[layerIdx] = bf;
-                entries.push({ threshold: bf, model: buildFrameModel(mainFrameIdx, layerIdx + 1, nextFrames) });
+                entries.push({ threshold: bf, model: buildFrameModel(mainFrameIdx, layerIdx + 1, nextFrames, useLeftHand) });
             }
             const fallbackFrames = [...blendFramesByLayer];
             fallbackFrames[layerIdx] = 0;
@@ -3971,23 +5233,27 @@ void main() {
                 property: 'minecraft:custom_model_data',
                 index: layer.config.floats_index,
                 entries,
-                fallback: buildFrameModel(mainFrameIdx, layerIdx + 1, fallbackFrames)
+                fallback: buildFrameModel(mainFrameIdx, layerIdx + 1, fallbackFrames, useLeftHand)
             };
         }
 
         // ========================================
         // 1人称視点用のentries生成
         // ========================================
-        const firstPersonEntries = [];
         const initialBlendFrames = new Array(blendLayers.length).fill(0);
-
-        for (let frameIdx = 0; frameIdx < frames.length; frameIdx++) {
-            if (frameIdx % 20 === 0) await delay(0);
-            firstPersonEntries.push({
-                threshold: frameIdx,
-                model: buildFrameModel(frameIdx, 0, initialBlendFrames)
-            });
+        async function buildFirstPersonEntries(useLeftHand = false) {
+            const entries = [];
+            for (let frameIdx = 0; frameIdx < frames.length; frameIdx++) {
+                if (frameIdx % 20 === 0) await delay(0);
+                entries.push({
+                    threshold: frameIdx,
+                    model: buildFrameModel(frameIdx, 0, initialBlendFrames, useLeftHand)
+                });
+            }
+            return entries;
         }
+        const firstPersonEntries = await buildFirstPersonEntries(false);
+        const firstPersonEntries_LH = supportLefthand ? await buildFirstPersonEntries(true) : null;
 
         // ========================================
         // 各display context用のfallbackモデル生成ヘルパー
@@ -3999,9 +5265,13 @@ void main() {
             if (idleFrame0 && idleFrame0.items && idleFrame0.items.length > 0) {
                 const itemModels = [];
                 for (let cubeIdx = 0; cubeIdx < idleFrame0.items.length; cubeIdx++) {
+                    if (mergedItemSet && mergedItemSet.has(`items/${cubeIdx}`)) continue;
                     const modelPath = `${idleBasePath}/${cubeIdx}`;
                     const transformation = computeTransformationForFrame(idleFrame0.items[cubeIdx].displayData, displaySlot);
-                    itemModels.push(makeModelEntry(modelPath, transformation));
+                    let entry = makeModelEntry(modelPath, transformation);
+                    const cond = idleFrame0.items[cubeIdx]?.conditions;
+                    if (cond) entry = wrapModelWithConditions(entry, cond);
+                    itemModels.push(entry);
                 }
                 contextModels.push({
                     type: 'minecraft:composite',
@@ -4033,86 +5303,128 @@ void main() {
         // ========================================
         // 3人称用エントリ生成
         // ========================================
-        let thirdPersonModel;
-        if (frames3P && frameTransformationsMap_3P) {
-            // frames3Pがある → フレームアニメーション
-            const thirdPersonEntries = [];
-            for (let frameIdx = 0; frameIdx < frames3P.length; frameIdx++) {
-                // UIスレッドをブロックしないよう定期的に yield
-                if (frameIdx % 20 === 0) await delay(0);
-                const frame = frames3P[frameIdx];
-                const compositeModels = [];
+        async function buildThirdPersonModel(transMap3P, fallbackSlot) {
+            if (frames3P && transMap3P) {
+                const entries3P = [];
+                for (let frameIdx = 0; frameIdx < frames3P.length; frameIdx++) {
+                    if (frameIdx % 20 === 0) await delay(0);
+                    const frame = frames3P[frameIdx];
+                    const compositeModels = [];
 
-                if (frame && frame.items && frame.items.length > 0) {
-                    const itemModels = [];
-                    for (let cubeIdx = 0; cubeIdx < frame.items.length; cubeIdx++) {
-                        const modelPath = `${baseModelPath}/${cubeIdx}`;
-                        const transKey = `items/${cubeIdx}`;
-                        const transformation = frameTransformationsMap_3P[frameIdx]?.[transKey] || null;
-                        itemModels.push(makeModelEntry(modelPath, transformation));
+                    if (frame && frame.items && frame.items.length > 0) {
+                        const itemModels = [];
+                        for (let cubeIdx = 0; cubeIdx < frame.items.length; cubeIdx++) {
+                            const transKey = `items/${cubeIdx}`;
+                            if (mergedItemSet && mergedItemSet.has(transKey)) continue;
+                            const modelPath = `${baseModelPath}/${cubeIdx}`;
+                            const transformation = transMap3P[frameIdx]?.[transKey] || null;
+                            let entry = makeModelEntry(modelPath, transformation);
+                            const cond = frame.items[cubeIdx]?.conditions ?? idleFrame0?.items?.[cubeIdx]?.conditions;
+                            if (cond) entry = wrapModelWithConditions(entry, cond);
+                            itemModels.push(entry);
+                        }
+                        compositeModels.push({
+                            type: 'minecraft:composite',
+                            models: itemModels
+                        });
                     }
-                    compositeModels.push({
-                        type: 'minecraft:composite',
-                        models: itemModels
+
+                    entries3P.push({
+                        threshold: frameIdx,
+                        model: {
+                            type: 'minecraft:composite',
+                            models: compositeModels
+                        }
                     });
                 }
-
-                thirdPersonEntries.push({
-                    threshold: frameIdx,
-                    model: {
-                        type: 'minecraft:composite',
-                        models: compositeModels
-                    }
-                });
+                return {
+                    type: 'minecraft:range_dispatch',
+                    property: 'minecraft:custom_model_data',
+                    index: 0,
+                    entries: entries3P
+                };
             }
-            thirdPersonModel = {
-                type: 'minecraft:range_dispatch',
-                property: 'minecraft:custom_model_data',
-                index: 0,
-                entries: thirdPersonEntries
-            };
-        } else {
-            // frames3Pがない → idle frame0の静止画（従来動作）
-            thirdPersonModel = buildFallbackForSlot('thirdperson_righthand');
+            return buildFallbackForSlot(fallbackSlot);
         }
+
+        const thirdPersonModel = await buildThirdPersonModel(frameTransformationsMap_3P, 'thirdperson_righthand');
+        const thirdPersonModel_LH = supportLefthand
+            ? await buildThirdPersonModel(frameTransformationsMap_3P_LH, 'thirdperson_lefthand')
+            : null;
 
         // 最終的なアイテム定義JSON
         // display_context別にtransformationを分ける
+        const cases = [];
+        if (supportLefthand) {
+            cases.push(
+                {
+                    when: 'firstperson_righthand',
+                    model: {
+                        type: 'minecraft:range_dispatch',
+                        property: 'minecraft:custom_model_data',
+                        index: 0,
+                        entries: firstPersonEntries
+                    }
+                },
+                {
+                    when: 'firstperson_lefthand',
+                    model: {
+                        type: 'minecraft:range_dispatch',
+                        property: 'minecraft:custom_model_data',
+                        index: 0,
+                        entries: firstPersonEntries_LH
+                    }
+                },
+                {
+                    when: 'thirdperson_righthand',
+                    model: thirdPersonModel
+                },
+                {
+                    when: 'thirdperson_lefthand',
+                    model: thirdPersonModel_LH
+                }
+            );
+        } else {
+            cases.push(
+                {
+                    when: ['firstperson_righthand', 'firstperson_lefthand'],
+                    model: {
+                        type: 'minecraft:range_dispatch',
+                        property: 'minecraft:custom_model_data',
+                        index: 0,
+                        entries: firstPersonEntries
+                    }
+                },
+                {
+                    when: ['thirdperson_righthand', 'thirdperson_lefthand'],
+                    model: thirdPersonModel
+                }
+            );
+        }
+        cases.push(
+            {
+                when: 'gui',
+                model: buildFallbackForSlot('gui')
+            },
+            {
+                when: 'fixed',
+                model: buildFallbackForSlot('fixed')
+            },
+            {
+                when: 'ground',
+                model: buildFallbackForSlot('ground')
+            },
+            {
+                when: 'head',
+                model: buildFallbackForSlot('head')
+            }
+        );
+
         const itemDefinition = {
             model: {
                 type: 'minecraft:select',
                 property: 'minecraft:display_context',
-                cases: [
-                    {
-                        when: ['firstperson_righthand', 'firstperson_lefthand'],
-                        model: {
-                            type: 'minecraft:range_dispatch',
-                            property: 'minecraft:custom_model_data',
-                            index: 0,
-                            entries: firstPersonEntries
-                        }
-                    },
-                    {
-                        when: ['thirdperson_righthand', 'thirdperson_lefthand'],
-                        model: thirdPersonModel
-                    },
-                    {
-                        when: 'gui',
-                        model: buildFallbackForSlot('gui')
-                    },
-                    {
-                        when: 'fixed',
-                        model: buildFallbackForSlot('fixed')
-                    },
-                    {
-                        when: 'ground',
-                        model: buildFallbackForSlot('ground')
-                    },
-                    {
-                        when: 'head',
-                        model: buildFallbackForSlot('head')
-                    }
-                ]
+                cases
             }
         };
 
@@ -4122,7 +5434,10 @@ void main() {
             itemDefinition.swap_animation_scale = 0;
         }
 
-        return itemDefinition;
+        return optimizeItemDefinitionTree(itemDefinition, {
+            useMatrix16: true,
+            stripMinecraftNamespace: true
+        });
     }
 
     /**
@@ -4313,7 +5628,6 @@ void main() {
 
             const totalAnims = animationsToExport.length;
             let animProcessed = 0;
-            const baseModelGenerated = new Set(); // ベースモデルの重複生成防止用（全アニメーションで共有）
 
             for (const animName of animationsToExport) {
             const animProgress = (animProcessed / totalAnims) * 100;
@@ -4333,9 +5647,6 @@ void main() {
 
             console.log(`Exporting animation: ${animName}`);
 
-            // filesToWriteをアニメーションごとに初期化
-            const filesToWrite = [];
-
             // アニメーションをベイク
             updatePrepProgress(
                 t('export.prep.anim_baking', { name: animName }),
@@ -4347,132 +5658,11 @@ void main() {
             console.log(`Baked ${frames.length} frames for animation "${animName}"`);
 
             // ========================================
-            // Phase 0: ベースモデルファイルをフレーム0から生成（初回のみ）
-            // ========================================
-            const frame0 = frames[0];
-
-            if (frame0.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
-                if (projectSettings.hand_mode === 'shader') {
-                    // バニラシェーダーハンド対応: display用空モデルを出力
-                    const handDir = path.join(baseModelDir, 'h');
-
-                    const rightHandModel = {
-                        format_version: "1.21.11",
-                        credit: "Made with Toi's Item Animator",
-                        textures: { particle: "block/soul_sand" },
-                        display: {
-                            thirdperson_righthand: { scale: [0, 0, 0] },
-                            thirdperson_lefthand: { scale: [0, 0, 0] },
-                            firstperson_righthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
-                            firstperson_lefthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
-                            ground: { scale: [0, 0, 0] },
-                            gui: { scale: [0, 0, 0] },
-                            fixed: { scale: [0, 0, 0] }
-                        }
-                    };
-
-                    const leftHandModel = {
-                        format_version: "1.21.11",
-                        credit: "Made with Toi's Item Animator",
-                        textures: { particle: "block/soul_sand" },
-                        display: {
-                            thirdperson_righthand: { scale: [0, 0, 0] },
-                            thirdperson_lefthand: { scale: [0, 0, 0] },
-                            firstperson_righthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
-                            firstperson_lefthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
-                            ground: { scale: [0, 0, 0] },
-                            gui: { scale: [0, 0, 0] },
-                            fixed: { scale: [0, 0, 0] }
-                        }
-                    };
-
-                    if (!baseModelGenerated.has('vanilla_hand_right')) {
-                        filesToWrite.push({
-                            path: path.join(handDir, 'right_hand.json'),
-                            content: rightHandModel,
-                            name: 'h/right_hand'
-                        });
-                        baseModelGenerated.add('vanilla_hand_right');
-                    }
-                    if (!baseModelGenerated.has('vanilla_hand_left')) {
-                        filesToWrite.push({
-                            path: path.join(handDir, 'left_hand.json'),
-                            content: leftHandModel,
-                            name: 'h/left_hand'
-                        });
-                        baseModelGenerated.add('vanilla_hand_left');
-                    }
-
-                    // 26.3 シェーダーファイルの出力
-                    const resourcePackDir = path.dirname(projectSettings.pack_mcmeta_path);
-                    const shadersDir = path.join(resourcePackDir, 'assets', 'minecraft', 'shaders', 'core');
-                    if (!baseModelGenerated.has('vanilla_shader_files')) {
-                        filesToWrite.push({
-                            path: path.join(shadersDir, 'entity.fsh'),
-                            content: SHADER_26_3_FSH,
-                            name: 'shaders/core/entity.fsh',
-                            isRawText: true
-                        });
-                        filesToWrite.push({
-                            path: path.join(shadersDir, 'entity.vsh'),
-                            content: SHADER_26_3_VSH,
-                            name: 'shaders/core/entity.vsh',
-                            isRawText: true
-                        });
-                        baseModelGenerated.add('vanilla_shader_files');
-                    }
-                } else if (projectSettings.hand_mode === 'cube') {
-                    // 通常キューブ腕モデルの出力
-                    const handTypes = [
-                        { key: 'right', short: 'r' },
-                        { key: 'left',  short: 'l' }
-                    ];
-
-                    for (const handType of handTypes) {
-                        const handCubes = frame0.hand[handType.key];
-                        if (handCubes && handCubes.length > 0) {
-                            const handDir = path.join(baseModelDir, 'h', handType.short);
-                            let cubeIndex = 0;
-                            for (const cubeData of handCubes) {
-                                const modelKey = `hand/${handType.key}/${cubeIndex}`;
-                                if (!baseModelGenerated.has(modelKey)) {
-                                    const baseModel = generateBaseModelJson(cubeData.element, cubeData.displayData, cubeData.cube);
-                                    filesToWrite.push({
-                                        path: path.join(handDir, `${cubeIndex}.json`),
-                                        content: baseModel,
-                                        name: `h/${handType.short}/${cubeIndex}`
-                                    });
-                                    baseModelGenerated.add(modelKey);
-                                }
-                                cubeIndex++;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (frame0.items) {
-                let cubeIndex = 0;
-                for (const cubeData of frame0.items) {
-                    const modelKey = `items/${cubeIndex}`;
-                    if (!baseModelGenerated.has(modelKey)) {
-                        const baseModel = generateBaseModelJson(cubeData.element, cubeData.displayData, cubeData.cube);
-                        filesToWrite.push({
-                            path: path.join(baseModelDir, `${cubeIndex}.json`),
-                            content: baseModel,
-                            name: `${cubeIndex}`
-                        });
-                        baseModelGenerated.add(modelKey);
-                    }
-                    cubeIndex++;
-                }
-            }
-
-            // ========================================
             // Phase 1: 全フレームのtransformationデータを計算
             // ========================================
+            const supportLefthand = !!projectSettings.support_lefthand;
             const frameTransformationsMap = {};  // frameIdx -> { transKey -> transformationObject }
-
+            const frameTransformationsMap_LH = supportLefthand ? {} : null;
 
             for (let frameIndex = 0; frameIndex < frames.length; frameIndex++) {
                 // UI更新（10フレームごと）
@@ -4486,46 +5676,11 @@ void main() {
                     await delay(1);
                 }
                 const frame = frames[frameIndex];
-                const frameTransformations = {};
-
-                // hand モデルのtransformation計算
-                if (frame.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
-                    const handKeys = ['right', 'left'];
-
-                    for (const side of handKeys) {
-                        const handCubes = frame.hand[side];
-                        if (handCubes && handCubes.length > 0) {
-                            let cubeIndex = 0;
-                            for (const cubeData of handCubes) {
-                                const transKey = `hand/${side}/${cubeIndex}`;
-                                const transformation = computeTransformationForFrame(cubeData.displayData);
-                                if (transformation) {
-                                    frameTransformations[transKey] = transformation;
-                                }
-                                cubeIndex++;
-                            }
-                        }
-                    }
+                frameTransformationsMap[frameIndex] = computeFrameTransformations(frame, 'firstperson_righthand', true);
+                if (supportLefthand) {
+                    frameTransformationsMap_LH[frameIndex] = computeFrameTransformations(frame, 'firstperson_lefthand', true);
                 }
-
-                // アイテムモデルのtransformation計算
-                if (frame.items) {
-                    let cubeIndex = 0;
-                    for (const cubeData of frame.items) {
-                        const transKey = `items/${cubeIndex}`;
-                        const transformation = computeTransformationForFrame(cubeData.displayData);
-                        if (transformation) {
-                            frameTransformations[transKey] = transformation;
-                        }
-                        cubeIndex++;
-                    }
-                }
-
-                frameTransformationsMap[frameIndex] = frameTransformations;
             }
-
-            totalFilesToWrite += filesToWrite.length;
-            allFilesToWrite.push(...filesToWrite);
 
             // ========================================
             // Phase 1.5: アニメーションブレンディングのベイクとtransformation計算
@@ -4552,44 +5707,22 @@ void main() {
 
                 // 各ブレンドフレームのtransformationを計算
                 const blendFrameTransMap = {};
+                const blendFrameTransMap_LH = supportLefthand ? {} : null;
                 for (let fi = 0; fi < blendFrames.length; fi++) {
                     const bf = blendFrames[fi];
-                    const bft = {};
-
-                    if (bf.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
-                        const handKeys = ['right', 'left'];
-                        for (const side of handKeys) {
-                            const hcubes = bf.hand[side];
-                            if (hcubes && hcubes.length > 0) {
-                                let ci = 0;
-                                for (const cd of hcubes) {
-                                    const tk = `hand/${side}/${ci}`;
-                                    const t = computeTransformationForFrame(cd.displayData);
-                                    if (t) bft[tk] = t;
-                                    ci++;
-                                }
-                            }
-                        }
+                    blendFrameTransMap[fi] = computeFrameTransformations(bf, 'firstperson_righthand', true);
+                    if (supportLefthand) {
+                        blendFrameTransMap_LH[fi] = computeFrameTransformations(bf, 'firstperson_lefthand', true);
                     }
-
-                    if (bf.items) {
-                        let ci = 0;
-                        for (const cd of bf.items) {
-                            const tk = `items/${ci}`;
-                            const t = computeTransformationForFrame(cd.displayData);
-                            if (t) bft[tk] = t;
-                            ci++;
-                        }
-                    }
-
-                    blendFrameTransMap[fi] = bft;
                 }
 
                 blendLayers.push({
                     config: bc,
                     frameCount: blendFrames.length,
                     frameTransMap: blendFrameTransMap,
-                    neutralTransMap: blendFrameTransMap[0] || {}
+                    neutralTransMap: blendFrameTransMap[0] || {},
+                    frameTransMap_LH: blendFrameTransMap_LH,
+                    neutralTransMap_LH: blendFrameTransMap_LH ? (blendFrameTransMap_LH[0] || {}) : null
                 });
             }
 
@@ -4598,6 +5731,7 @@ void main() {
             // ========================================
             let frames3P = null;
             let frameTransformationsMap_3P = null;
+            let frameTransformationsMap_3P_LH = null;
 
             const thirdpersonAnims = Array.isArray(projectSettings.thirdperson_animations)
                 ? projectSettings.thirdperson_animations : [];
@@ -4614,24 +5748,13 @@ void main() {
                 console.log(`Baked ${frames3P.length} frames (3P) for animation "${animName}"`);
 
                 frameTransformationsMap_3P = {};
+                frameTransformationsMap_3P_LH = supportLefthand ? {} : null;
                 for (let frameIndex = 0; frameIndex < frames3P.length; frameIndex++) {
                     const frame3P = frames3P[frameIndex];
-                    const frameTransformations3P = {};
-
-                    if (frame3P && frame3P.items) {
-                        let cubeIndex = 0;
-                        for (const cubeData of frame3P.items) {
-                            const transKey = `items/${cubeIndex}`;
-                            const transformation = computeTransformationForFrame(
-                                cubeData.displayData, 'thirdperson_righthand'
-                            );
-                            if (transformation) {
-                                frameTransformations3P[transKey] = transformation;
-                            }
-                            cubeIndex++;
-                        }
+                    frameTransformationsMap_3P[frameIndex] = computeFrameTransformations(frame3P, 'thirdperson_righthand', false);
+                    if (supportLefthand) {
+                        frameTransformationsMap_3P_LH[frameIndex] = computeFrameTransformations(frame3P, 'thirdperson_lefthand', false);
                     }
-                    frameTransformationsMap_3P[frameIndex] = frameTransformations3P;
                 }
             }
 
@@ -4641,15 +5764,151 @@ void main() {
                 frames,
                 slots,
                 frameTransformationsMap,
+                frameTransformationsMap_LH,
                 frames3P,
                 frameTransformationsMap_3P,
+                frameTransformationsMap_3P_LH,
                 blendLayers
             });
 
-            console.log(`Prepared ${filesToWrite.length} base model files + ${Object.keys(frameTransformationsMap).length} frame transformations for animation "${animName}"`);
+            console.log(`Prepared ${Object.keys(frameTransformationsMap).length} frame transformations for animation "${animName}"`);
             animIndex++;
             animProcessed++;
         }
+
+        // idleアニメーションのフレーム0を1回だけ取得（剛体統合解析 + fallback用）
+        let cachedIdleFrame0 = null;
+        const bakedIdleData = animationData.find(d => d.animName === 'idle');
+        if (bakedIdleData && Array.isArray(bakedIdleData.frames) && bakedIdleData.frames.length > 0) {
+            cachedIdleFrame0 = bakedIdleData.frames[0];
+        } else {
+            const idleAnimation = Animator.animations.find(a => a.name === 'idle');
+            if (idleAnimation) {
+                const idleFrames = await bakeAnimation(idleAnimation, projectSettings.fps_constant);
+                if (idleFrames.length > 0) {
+                    cachedIdleFrame0 = idleFrames[0];
+                }
+            }
+        }
+
+        // Tier 3: 全アニメーション・全視点・ブレンドを通じた剛体統合プラン構築
+        updatePrepProgress(t('export.prep.rigid_merge'), projectSettings.item_id, 98);
+        await delay(5);
+        const rigidMergePlan = buildRigidMergePlanForItem(
+            animationData,
+            cachedIdleFrame0,
+            !!projectSettings.support_lefthand,
+            projectSettings.hand_mode || 'none',
+            projectSettings.item_id
+        );
+
+        // ========================================
+        // Phase 0 (統合後): ベースモデル & 腕・シェーダーファイル生成
+        // ========================================
+        const baseModelGenerated = new Set();
+        const modelSourceFrames = [
+            ...(cachedIdleFrame0 ? [cachedIdleFrame0] : []),
+            ...animationData.map(d => d.frames?.[0]).filter(Boolean)
+        ];
+
+        for (const frame0 of modelSourceFrames) {
+            if (frame0.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
+                if (projectSettings.hand_mode === 'shader') {
+                    const handDir = path.join(baseModelDir, 'h');
+                    const makeEmptyHandDisplayModel = () => ({
+                        format_version: "1.21.11",
+                        credit: "Made with Toi's Item Animator",
+                        textures: { particle: "block/soul_sand" },
+                        display: {
+                            thirdperson_righthand: { scale: [0, 0, 0] },
+                            thirdperson_lefthand: { scale: [0, 0, 0] },
+                            firstperson_righthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
+                            firstperson_lefthand: { rotation: [0, 0, 0], translation: [0, 0, 0], scale: [1, 1, 1] },
+                            ground: { scale: [0, 0, 0] },
+                            gui: { scale: [0, 0, 0] },
+                            fixed: { scale: [0, 0, 0] }
+                        }
+                    });
+
+                    if (!baseModelGenerated.has('vanilla_hand_right')) {
+                        allFilesToWrite.push({ path: path.join(handDir, 'right_hand.json'), content: makeEmptyHandDisplayModel(), name: 'h/right_hand' });
+                        baseModelGenerated.add('vanilla_hand_right');
+                    }
+                    if (!baseModelGenerated.has('vanilla_hand_left')) {
+                        allFilesToWrite.push({ path: path.join(handDir, 'left_hand.json'), content: makeEmptyHandDisplayModel(), name: 'h/left_hand' });
+                        baseModelGenerated.add('vanilla_hand_left');
+                    }
+
+                    const resourcePackDir = path.dirname(projectSettings.pack_mcmeta_path);
+                    const shadersDir = path.join(resourcePackDir, 'assets', 'minecraft', 'shaders', 'core');
+                    if (!baseModelGenerated.has('vanilla_shader_files')) {
+                        const overwriteShaders = !!projectSettings.overwrite_vanilla_shaders;
+                        const shaderFiles = [
+                            { fileName: 'entity.fsh', content: SHADER_26_3_FSH, name: 'shaders/core/entity.fsh' },
+                            { fileName: 'entity.vsh', content: SHADER_26_3_VSH, name: 'shaders/core/entity.vsh' }
+                        ];
+                        for (const sf of shaderFiles) {
+                            const shaderPath = path.join(shadersDir, sf.fileName);
+                            if (overwriteShaders || !fs.existsSync(shaderPath)) {
+                                allFilesToWrite.push({ path: shaderPath, content: sf.content, name: sf.name, isRawText: true });
+                            } else {
+                                console.log(`Skipping existing shader file (overwrite disabled): ${shaderPath}`);
+                            }
+                        }
+                        baseModelGenerated.add('vanilla_shader_files');
+                    }
+                } else if (projectSettings.hand_mode === 'cube') {
+                    const handTypes = [
+                        { key: 'right', short: 'r' },
+                        { key: 'left',  short: 'l' }
+                    ];
+                    for (const handType of handTypes) {
+                        const handCubes = frame0.hand[handType.key];
+                        if (handCubes && handCubes.length > 0) {
+                            const handDir = path.join(baseModelDir, 'h', handType.short);
+                            const handRepMap = rigidMergePlan?.handRepMaps?.[handType.key] || null;
+                            for (let cubeIndex = 0; cubeIndex < handCubes.length; cubeIndex++) {
+                                const modelKey = `hand/${handType.key}/${cubeIndex}`;
+                                if (baseModelGenerated.has(modelKey)) continue;
+                                baseModelGenerated.add(modelKey);
+                                if (rigidMergePlan?.mergedHandMemberSet?.has(modelKey)) continue;
+                                const cubeData = handCubes[cubeIndex];
+                                const mergeGroup = handRepMap ? handRepMap.get(cubeIndex) : null;
+                                const baseModel = mergeGroup
+                                    ? mergeGroup.mergedModelJson
+                                    : generateBaseModelJson(cubeData.element, cubeData.displayData, cubeData.cube);
+                                allFilesToWrite.push({
+                                    path: path.join(handDir, `${cubeIndex}.json`),
+                                    content: baseModel,
+                                    name: `h/${handType.short}/${cubeIndex}`
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (frame0.items) {
+                const itemRepMap = rigidMergePlan?.itemRepMap || null;
+                for (let cubeIndex = 0; cubeIndex < frame0.items.length; cubeIndex++) {
+                    const modelKey = `items/${cubeIndex}`;
+                    if (baseModelGenerated.has(modelKey)) continue;
+                    baseModelGenerated.add(modelKey);
+                    if (rigidMergePlan?.mergedItemMemberSet?.has(modelKey)) continue;
+                    const cubeData = frame0.items[cubeIndex];
+                    const mergeGroup = itemRepMap ? itemRepMap.get(cubeIndex) : null;
+                    const baseModel = mergeGroup
+                        ? mergeGroup.mergedModelJson
+                        : generateBaseModelJson(cubeData.element, cubeData.displayData, cubeData.cube);
+                    allFilesToWrite.push({
+                        path: path.join(baseModelDir, `${cubeIndex}.json`),
+                        content: baseModel,
+                        name: `${cubeIndex}`
+                    });
+                }
+            }
+        }
+        totalFilesToWrite = allFilesToWrite.length;
 
 
         // 事前処理ダイアログを閉じる
@@ -4710,28 +5969,16 @@ void main() {
         vue.message = t('export.progress.generating_defs');
         await delay(10);
 
-        // idleアニメーションのフレーム0を取得（fallback用）- ループ外で1回だけベイク
-        let idleFrame0 = null;
-        {
-            console.log('[Phase3] Baking idle frame0...');
-            const idleAnimation = Animator.animations.find(a => a.name === 'idle');
-            if (idleAnimation) {
-                const idleFrames = await bakeAnimation(idleAnimation, projectSettings.fps_constant);
-                if (idleFrames.length > 0) {
-                    idleFrame0 = idleFrames[0];
-                }
-                console.log(`[Phase3] idle baked: ${idleFrames.length} frames`);
-            } else {
-                console.log('[Phase3] No idle animation found');
-            }
-        }
-        await delay(10);
-
         const totalPhase3 = animationData.length;
         let phase3Idx = 0;
 
         for (const data of animationData) {
-            const { animName, frames, slots, frameTransformationsMap, frames3P, frameTransformationsMap_3P, blendLayers } = data;
+            const {
+                animName, frames, slots,
+                frameTransformationsMap, frameTransformationsMap_LH,
+                frames3P, frameTransformationsMap_3P, frameTransformationsMap_3P_LH,
+                blendLayers
+            } = data;
 
             vue.message = t('export.progress.generating_progress', { name: animName, current: phase3Idx + 1, total: totalPhase3 });
             await delay(5);
@@ -4754,12 +6001,18 @@ void main() {
                 animName,
                 frames,
                 slots,
-                idleFrame0,
+                cachedIdleFrame0,
                 frameTransformationsMap,
                 pathMapping,
                 frames3P,
                 frameTransformationsMap_3P,
-                blendLayers || []
+                blendLayers || [],
+                {
+                    supportLefthand: !!projectSettings.support_lefthand,
+                    frameTransformationsMap_LH,
+                    frameTransformationsMap_3P_LH
+                },
+                rigidMergePlan
             );
             console.log(`[Phase3][${animName}] generateItemDefinitionJson done. Writing file...`);
 
@@ -4775,6 +6028,16 @@ void main() {
 
         progressDialog.close();
 
+        // 今回のエクスポート成功結果を保存
+        projectSettings.last_export_results = animationData.map(data => ({
+            animName: data.animName,
+            frameCount: data.frames.length,
+            tp3FrameCount: Array.isArray(data.frames3P) ? data.frames3P.length : 0,
+            blendAnimations: (data.blendLayers || []).map(l => l.config?.animation_id).filter(Boolean)
+        }));
+        projectSettings.last_export_time = new Date().toLocaleString(getCurrentLang() === 'ja' ? 'ja-JP' : 'en-US');
+        saveCurrentProjectSettings();
+
         // 完了メッセージをダイアログで表示
         const uniqueWarnings = [...new Set(exportWarnings)];
 
@@ -4785,7 +6048,13 @@ void main() {
 
         // フレーム数サマリーを生成
         const frameSummaryLines = animationData.map(data => {
-            const line = t('export.summary.frame_line', { name: data.animName, frames: data.frames.length });
+            let line = t('export.summary.frame_line', { name: data.animName, frames: data.frames.length });
+            if (Array.isArray(data.frames3P) && data.frames3P.length > 0) {
+                line += t('export.summary.tp3_part', { frames: data.frames3P.length });
+            }
+            if (Array.isArray(data.blendLayers) && data.blendLayers.length > 0) {
+                line += t('export.summary.blend_part', { count: data.blendLayers.length });
+            }
             return line;
         });
         const frameSummaryText = frameSummaryLines.join('\n');
@@ -5059,14 +6328,11 @@ void main() {
                     },
                     description: t('settings.hand_mode.desc')
                 },
-                generate_arm_rig: {
-                    label: t('settings.generate_arm_rig.label'),
-                    type: 'buttons',
-                    buttons: [t('settings.generate_arm_rig.btn')],
-                    description: t('settings.generate_arm_rig.desc'),
-                    click(index) {
-                        createHandRig();
-                    }
+                overwrite_vanilla_shaders: {
+                    label: t('settings.overwrite_shaders.label'),
+                    type: 'checkbox',
+                    value: !!projectSettings.overwrite_vanilla_shaders,
+                    description: t('settings.overwrite_shaders.desc')
                 },
 
                 // ─── アニメーション設定 ──────────────────
@@ -5099,6 +6365,12 @@ void main() {
                         front: t('settings.gui_light.front')
                     },
                     description: t('settings.gui_light.desc')
+                },
+                support_lefthand: {
+                    label: t('settings.support_lefthand.label'),
+                    type: 'checkbox',
+                    value: !!projectSettings.support_lefthand,
+                    description: t('settings.support_lefthand.desc')
                 },
 
                 // ─── アニメーションブレンディング ───────────────
@@ -5142,10 +6414,12 @@ void main() {
                 projectSettings.model_path_prefix       = formResult.model_path_prefix;
                 projectSettings.item_path_prefix        = formResult.item_path_prefix;
                 projectSettings.pack_mcmeta_path        = formResult.pack_mcmeta_path;
-                projectSettings.export_version          = formResult.export_version;
-                projectSettings.hand_mode               = formResult.hand_mode;
-                projectSettings.fps_constant            = formResult.fps_constant;
+                projectSettings.export_version            = formResult.export_version;
+                projectSettings.hand_mode                 = formResult.hand_mode;
+                projectSettings.overwrite_vanilla_shaders = !!formResult.overwrite_vanilla_shaders;
+                projectSettings.fps_constant              = formResult.fps_constant;
                 projectSettings.hand_animation_on_swap  = formResult.hand_animation_on_swap;
+                projectSettings.support_lefthand        = !!formResult.support_lefthand;
                 projectSettings.export_speed_mode       = formResult.export_speed_mode;
                 projectSettings.export_files_per_second = formResult.export_files_per_second;
 
@@ -5486,6 +6760,113 @@ void main() {
     }
 
     // ============================================
+    // 条件式ヘルプダイアログ & 出力結果確認ダイアログ
+    // ============================================
+
+    function showConditionHelpDialog() {
+        const isJa = getCurrentLang() === 'ja';
+        const helpContent = isJa ? `
+<div style="padding: 10px; max-height: 70vh; overflow-y: auto; font-size: 13px; line-height: 1.6;">
+<h2 style="margin-top: 0;">グループ名 条件式の書き方</h2>
+<p>グループ名の後ろに <code>[条件式]</code> を付けることで、特定の条件を満たす場合のみ配下のキューブを表示できます。</p>
+<h3>基本構文</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">ベースグループ名[条件式]</pre>
+<hr style="border-color: #444;">
+<h3>1. floats条件（custom_model_data.floats）</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">floats.インデックス=値        → 完全一致
+floats.インデックス=最小..最大  → 範囲指定
+floats.インデックス=最小..     → 最小以上
+floats.インデックス=..最大     → 最大以下
+例: blade[floats.2=1..5]</pre>
+<hr style="border-color: #444;">
+<h3>2. strings条件（custom_model_data.strings）</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">strings.インデックス=文字列
+例: aura[strings.1=fire]</pre>
+<hr style="border-color: #444;">
+<h3>3. flags条件（custom_model_data.flags）</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">flags.インデックス
+例: glow[flags.0]</pre>
+<hr style="border-color: #444;">
+<h3>4. 否定・AND・OR・ネスト</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">否定: !floats.2=0 / !strings.1=none / !flags.0
+AND (カンマ区切り): part[floats.2=1..3, flags.0]
+OR  (ネスト角括弧): part[[strings.1=fire][strings.1=ice]]
+ブロック否定: part[![floats.2=1, flags.0]]</pre>
+<p style="font-size:11px;color:#999;">※ [bezier.start.*] / [bezier.end.*] / [bezier.handle.*] / [bezier.curve=*] はベジェ曲線IK用グループとして自動判別されます。</p>
+</div>` : `
+<div style="padding: 10px; max-height: 70vh; overflow-y: auto; font-size: 13px; line-height: 1.6;">
+<h2 style="margin-top: 0;">Group Visibility Conditions</h2>
+<p>Append <code>[condition]</code> to a group name to show its cubes only when the condition matches.</p>
+<h3>Syntax</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">BaseGroupName[condition]</pre>
+<hr style="border-color: #444;">
+<h3>1. floats / strings / flags (custom_model_data)</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">floats.index=val | min..max | min.. | ..max   (e.g. blade[floats.2=1..5])
+strings.index=value                           (e.g. aura[strings.1=fire])
+flags.index                                   (e.g. glow[flags.0])</pre>
+<hr style="border-color: #444;">
+<h3>2. Negation / AND / OR / Nesting</h3>
+<pre style="background: #222; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">Negation: !floats.2=0 / !strings.1=none / !flags.0
+AND (comma): part[floats.2=1..3, flags.0]
+OR (brackets): part[[strings.1=fire][strings.1=ice]]
+Block negation: part[![floats.2=1, flags.0]]</pre>
+<p style="font-size:11px;color:#999;">Note: [bezier.start.*], [bezier.end.*], [bezier.handle.*], and [bezier.curve=*] are reserved for Bezier IK.</p>
+</div>`;
+
+        new Dialog({
+            id: 'tois_item_condition_help',
+            title: t('cond_help.dialog.title'),
+            width: 640,
+            lines: [helpContent],
+            buttons: [t('cond_help.close')]
+        }).show();
+    }
+
+    function showExportResultsDialog() {
+        const results = projectSettings.last_export_results;
+        const time = projectSettings.last_export_time;
+
+        if (!Array.isArray(results) || results.length === 0) {
+            Blockbench.showMessageBox({
+                title: t('results.empty.title'),
+                message: t('results.empty.msg'),
+                icon: 'warning'
+            });
+            return;
+        }
+
+        const lines = results.map(data => {
+            let line = `• <strong>${data.animName}</strong>: ${data.frameCount}${t('results.frame_unit')}`;
+            if (data.tp3FrameCount > 0) {
+                line += t('results.tp3_tag', { count: data.tp3FrameCount });
+            }
+            if (Array.isArray(data.blendAnimations) && data.blendAnimations.length > 0) {
+                line += t('results.blend_tag', { names: data.blendAnimations.join(', ') });
+            }
+            return `<div style="margin-bottom:6px; font-size:13px; font-family:monospace;">${line}</div>`;
+        }).join('');
+
+        const html = `
+            <div style="padding:10px;">
+                <div style="margin-bottom:12px; font-size:12px; color:var(--color-subtle_text);">
+                    ${t('results.last_time', { time: time || t('results.unknown_time') })}
+                </div>
+                <div style="background:var(--color-back); padding:12px; border-radius:5px; max-height:300px; overflow-y:auto; border:1px solid var(--color-border);">
+                    ${lines}
+                </div>
+            </div>
+        `;
+
+        new Dialog({
+            id: 'tois_item_export_results_dialog',
+            title: t('results.dialog.title'),
+            width: 500,
+            lines: [html],
+            buttons: [t('results.close')]
+        }).show();
+    }
+
+    // ============================================
     // メニュー表示制御
     // ============================================
 
@@ -5521,6 +6902,40 @@ void main() {
                     e.model.tois_item_settings = JSON.parse(JSON.stringify(projectSettings));
                     // Mapにも同期保存
                     saveCurrentProjectSettings();
+
+                    // キーフレーム消失検知ガード
+                    try {
+                        if (typeof Animation !== 'undefined' && Animation.all && Animation.all.length > 0) {
+                            const emptyAnims = [];
+                            Animation.all.forEach(anim => {
+                                let kfCount = 0;
+                                if (anim.animators) {
+                                    for (const uuid in anim.animators) {
+                                        const ba = anim.animators[uuid];
+                                        if (ba && ba.keyframes) kfCount += ba.keyframes.length;
+                                        if (ba && ba.channels) {
+                                            for (const ch in ba.channels) {
+                                                if (Array.isArray(ba[ch])) kfCount += ba[ch].length;
+                                            }
+                                        }
+                                    }
+                                }
+                                if (kfCount === 0 && anim.length > 0) {
+                                    emptyAnims.push(anim.name);
+                                }
+                            });
+                            if (emptyAnims.length > 0) {
+                                console.warn('[Tois Item Animator] Warning: Animations with 0 keyframes detected on save:', emptyAnims);
+                                Blockbench.showMessageBox({
+                                    title: t('save.empty_kf.title'),
+                                    icon: 'warning',
+                                    message: t('save.empty_kf.msg', { anims: emptyAnims.join('\n・') })
+                                });
+                            }
+                        }
+                    } catch (err) {
+                        console.error('Error in keyframe safety check on save:', err);
+                    }
                 }
             });
 
@@ -5689,6 +7104,22 @@ void main() {
                 }
             });
 
+            // 出力結果確認アクション
+            exportResultsAction = new Action('tois_item_export_results', {
+                name: t('action.export_results.name'),
+                description: t('action.export_results.desc'),
+                icon: 'assessment',
+                click: showExportResultsDialog
+            });
+
+            // 条件式ヘルプアクション
+            conditionHelpAction = new Action('tois_item_condition_help', {
+                name: t('action.condition_help.name'),
+                description: t('action.condition_help.desc'),
+                icon: 'help_outline',
+                click: showConditionHelpDialog
+            });
+
             // エクスポートアクション
             exportAction = new Action('tois_item_export', {
                 name: t('action.export.name'),
@@ -5702,7 +7133,7 @@ void main() {
             // 1. MenuBar.menus[id] に登録
             // 2. this.label (DOM要素) を作成
             // 3. クリックイベントを設定
-            menu = new BarMenu('tois_item', [settingsAction, createArmRigAction, bakeBezierAction, clearBezierAction, helpBezierAction, exportAction], {
+            menu = new BarMenu('tois_item', [settingsAction, createArmRigAction, bakeBezierAction, clearBezierAction, helpBezierAction, conditionHelpAction, exportResultsAction, exportAction], {
                 condition: () => Format && Format.id === FORMAT_ID,
                 name: "Toi's Item Animator"
             });
@@ -5744,6 +7175,8 @@ void main() {
             if (bakeBezierAction) bakeBezierAction.delete();
             if (clearBezierAction) clearBezierAction.delete();
             if (helpBezierAction) helpBezierAction.delete();
+            if (conditionHelpAction) conditionHelpAction.delete();
+            if (exportResultsAction) exportResultsAction.delete();
             if (exportAction) exportAction.delete();
         }
     });
