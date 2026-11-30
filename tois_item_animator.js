@@ -1,3 +1,8 @@
+// Toi's Item Animator - Blockbench Plugin
+// Copyright (C) 2026 toitoi110
+// SPDX-License-Identifier: GPL-3.0-only
+// Licensed under the GNU General Public License v3.0 (see LICENSE)
+
 (function () {
     'use strict';
 
@@ -155,10 +160,10 @@
             'export.prep.preparing'            : '準備中...',
             'export.prep.anim_processing'      : 'アニメーション "{name}" を準備中...',
             'export.prep.anim_baking'          : '"{name}" をベイク中...',
-            'export.prep.trans_calc'           : '"{name}" の変換行列を計算中...',
+            'export.prep.trans_calc'           : '"{name}" の座標を計算中...',
             'export.prep.blend_baking'         : '"{name}" 用ブレンド "{blend_id}" をベイク中...',
             'export.prep.tp3_baking'           : '"{name}" の3人称をベイク中...',
-            'export.prep.rigid_merge'          : '剛体モデルの統合解析中...',
+            'export.prep.rigid_merge'          : 'モデルを最適化中...',
             'export.prep.anim_count'           : '{current} / {total} アニメーション',
             'export.prep.frame_count'          : 'フレーム {current} / {total}',
             'export.progress.title'            : 'エクスポート中: {item_id}',
@@ -181,7 +186,7 @@
             'export.summary.blend_part'        : ' [ブレンド: {count}件]',
             // ── フォーマット・クランプ ──
             'format.title'                     : 'フォーマット情報',
-            'format.desc'                      : '* Minecraft 26.2 / 26.3 対応のフレームアニメーション出力\n* 自動軽量化（剛体モデル統合・4×4行列最適化）搭載\n* 3人称・左利き・ブレンド合成・グループ条件式・Bezier IKに対応',
+            'format.desc'                      : '* Minecraft 26.2 / 26.3 向けのアニメーション付きアイテム出力に対応\n* モデル統合や JSON の軽量化を自動で実行\n* 3人称・左利き・ブレンド・表示条件・Bezier IK に対応',
             'clamp.warning.downscale'          : 'ダウンスケール補正が限界({max}倍)を超えています: 必要={need}倍',
             'clamp.warning.offset'             : '{axis}軸オフセットが限界(±80)を超えています: {val}',
             // ── 設定インフォ ──
@@ -191,7 +196,7 @@
             'settings.anim_info.empty'         : 'なし',
             // ── 保存ガード・出力結果・統合ヘルプ ──
             'save.empty_kf.title'              : 'キーフレーム消失の警告',
-            'save.empty_kf.msg'                : '以下の定義済みアニメーションにキーフレームが1つも存在しません:\n\n• {anims}\n\n意図しないキーフレーム全削除や保存不具合の可能性があります。確認してください。',
+            'save.empty_kf.msg'                : '以下の定義済みアニメーションにキーフレームが1つも存在しません:\n\n• {anims}\n\n意図しないキーフレーム全削除や保存ミスの可能性があります。確認してください。',
             'results.dialog.title'             : 'エクスポート出力結果',
             'results.empty.title'              : '出力結果を確認',
             'results.empty.msg'                : 'エクスポート履歴が見つかりませんでした。一度モデルをエクスポートしてください。',
@@ -351,10 +356,10 @@
             'export.prep.preparing'            : 'Preparing...',
             'export.prep.anim_processing'      : 'Preprocessing animation "{name}"...',
             'export.prep.anim_baking'          : 'Baking "{name}"...',
-            'export.prep.trans_calc'           : 'Calculating transformations for "{name}"...',
+            'export.prep.trans_calc'           : 'Calculating transforms for "{name}"...',
             'export.prep.blend_baking'         : 'Baking blend "{blend_id}" for "{name}"...',
             'export.prep.tp3_baking'           : 'Baking 3rd person for "{name}"...',
-            'export.prep.rigid_merge'          : 'Analyzing rigid-body merging...',
+            'export.prep.rigid_merge'          : 'Optimizing models...',
             'export.prep.anim_count'           : '{current} / {total} animation(s)',
             'export.prep.frame_count'          : 'Frame {current} / {total}',
             'export.progress.title'            : 'Exporting: {item_id}',
@@ -377,7 +382,7 @@
             'export.summary.blend_part'        : ' [Blend: {count}]',
             // ── Format Page & Clamp Warnings ──
             'format.title'                     : 'Format Information',
-            'format.desc'                      : '* Frame-based animation export for Minecraft 26.2 / 26.3\n* Automatic optimization (rigid-body merging & 4x4 matrix transforms)\n* Supports 3rd person, offhand, blending, visibility conditions & Bezier IK',
+            'format.desc'                      : '* Export animated item models for Minecraft 26.2 / 26.3\n* Automatic model merging and JSON size optimization\n* Supports 3rd-person, left-hand, blending, visibility conditions, and Bezier IK',
             'clamp.warning.downscale'          : 'Downscale correction exceeds limit ({max}x): Required = {need}x',
             'clamp.warning.offset'             : '{axis}-axis offset exceeds limit (±80): {val}',
             // ── Settings Info ──
@@ -2625,7 +2630,285 @@ void main() {
         return false;
     }
 
-    async function bakeAnimation(animation, fps) {
+    function collectExportCubes(rootGroup, handMode) {
+        const exportCubes = {
+            hand: { right: null, left: null },
+            items: []
+        };
+        if (!rootGroup) return exportCubes;
+
+        const { rightGroup, leftGroup, armGroups } = findArmGroups(rootGroup);
+        if (handMode && handMode !== 'none') {
+            if (rightGroup) {
+                const cubes = getAllCubesInGroup(rightGroup).filter(c => c.mesh && c.export !== false && !isBezierHelper(c));
+                if (cubes.length > 0) exportCubes.hand.right = cubes;
+            }
+            if (leftGroup) {
+                const cubes = getAllCubesInGroup(leftGroup).filter(c => c.mesh && c.export !== false && !isBezierHelper(c));
+                if (cubes.length > 0) exportCubes.hand.left = cubes;
+            }
+        }
+
+        for (const child of rootGroup.children) {
+            if (armGroups.includes(child)) continue;
+
+            if (child instanceof Group && child.visibility) {
+                const cubes = getAllCubesInGroup(child).filter(c => c.mesh && c.export !== false && !isBezierHelper(c));
+                exportCubes.items.push(...cubes);
+            } else if (child instanceof Cube && child.visibility && child.mesh && child.export !== false && !isBezierHelper(child)) {
+                exportCubes.items.push(child);
+            }
+        }
+
+        return exportCubes;
+    }
+
+    function computeCubeDisplayDataFromMesh(cube) {
+        if (!cube || !cube.mesh) return null;
+
+        const localCenter = new THREE.Vector3(
+            (cube.from[0] + cube.to[0]) / 2,
+            (cube.from[1] + cube.to[1]) / 2,
+            (cube.from[2] + cube.to[2]) / 2
+        );
+        const origin = cube.origin
+            ? new THREE.Vector3(cube.origin[0], cube.origin[1], cube.origin[2])
+            : new THREE.Vector3(0, 0, 0);
+        const localCenterRelative = localCenter.clone().sub(origin);
+
+        const worldPos = new THREE.Vector3();
+        const worldQuat = new THREE.Quaternion();
+        const worldScale = new THREE.Vector3();
+        cube.mesh.getWorldPosition(worldPos);
+        cube.mesh.getWorldQuaternion(worldQuat);
+        cube.mesh.getWorldScale(worldScale);
+
+        const worldCenter = localCenterRelative.clone()
+            .multiply(worldScale)
+            .applyQuaternion(worldQuat)
+            .add(worldPos);
+
+        const euler = new THREE.Euler().setFromQuaternion(worldQuat, 'XYZ');
+        const r7 = v => Math.round(v * 10000000) / 10000000;
+
+        return {
+            rotation: [
+                euler.x * 180 / Math.PI,
+                euler.y * 180 / Math.PI,
+                euler.z * 180 / Math.PI
+            ].map(r7),
+            translation: [
+                worldCenter.x,
+                worldCenter.y - 8,
+                worldCenter.z
+            ].map(r7),
+            scale: [1, 1, 1],
+            worldScale: [worldScale.x, worldScale.y, worldScale.z].map(r7)
+        };
+    }
+
+    function computeCurrentSceneTransformations(exportCubes, displaySlot = 'firstperson_righthand', includeHand = true) {
+        const frameTransformations = {};
+        if (!exportCubes) return frameTransformations;
+
+        if (includeHand && exportCubes.hand && projectSettings.hand_mode && projectSettings.hand_mode !== 'none') {
+            for (const side of ['right', 'left']) {
+                const handCubes = exportCubes.hand[side];
+                if (handCubes && handCubes.length > 0) {
+                    for (let ci = 0; ci < handCubes.length; ci++) {
+                        const displayData = computeCubeDisplayDataFromMesh(handCubes[ci]);
+                        if (!displayData) continue;
+                        const transformation = computeTransformationForFrame(displayData, displaySlot);
+                        if (transformation) {
+                            frameTransformations[`hand/${side}/${ci}`] = transformation;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (exportCubes.items && exportCubes.items.length > 0) {
+            for (let ci = 0; ci < exportCubes.items.length; ci++) {
+                const displayData = computeCubeDisplayDataFromMesh(exportCubes.items[ci]);
+                if (!displayData) continue;
+                const transformation = computeTransformationForFrame(displayData, displaySlot);
+                if (transformation) {
+                    frameTransformations[`items/${ci}`] = transformation;
+                }
+            }
+        }
+
+        return frameTransformations;
+    }
+
+    async function sampleBlendBoneDeltas(blendAnim, fps) {
+        const duration = blendAnim.length;
+        const maxFrameIndex = Math.ceil(duration * fps);
+        const frameDeltas = new Array(maxFrameIndex + 1);
+        const affectedGroupSet = new Set();
+
+        blendAnim.select();
+        if (typeof Animator.showDefaultPose === 'function') {
+            Animator.showDefaultPose(true);
+        }
+        Group.all.forEach(group => {
+            if (group.mesh) {
+                group.mesh.scale.set(1, 1, 1);
+                group.mesh.position.set(0, 0, 0);
+            }
+        });
+
+        const groupsWithMesh = Group.all.filter(g => g && g.mesh);
+        const baseStates = new Map();
+
+        for (let fi = 0; fi <= maxFrameIndex; fi++) {
+            if (typeof Animator.showDefaultPose === 'function') {
+                Animator.showDefaultPose(true);
+            }
+            Timeline.time = Math.min(fi / fps, duration);
+            Animator.preview();
+
+            if (fi === 0) {
+                for (const g of groupsWithMesh) {
+                    baseStates.set(g, {
+                        pos: [g.mesh.position.x, g.mesh.position.y, g.mesh.position.z],
+                        rot: [g.mesh.rotation.x, g.mesh.rotation.y, g.mesh.rotation.z],
+                        scale: [g.mesh.scale.x, g.mesh.scale.y, g.mesh.scale.z]
+                    });
+                }
+                frameDeltas[0] = [];
+            } else {
+                const deltas = [];
+                for (const g of groupsWithMesh) {
+                    const base = baseStates.get(g);
+                    if (!base) continue;
+                    const dPos = [
+                        g.mesh.position.x - base.pos[0],
+                        g.mesh.position.y - base.pos[1],
+                        g.mesh.position.z - base.pos[2]
+                    ];
+                    const dRot = [
+                        g.mesh.rotation.x - base.rot[0],
+                        g.mesh.rotation.y - base.rot[1],
+                        g.mesh.rotation.z - base.rot[2]
+                    ];
+                    const dScale = [
+                        Math.abs(base.scale[0]) > 1e-8 ? g.mesh.scale.x / base.scale[0] : 1,
+                        Math.abs(base.scale[1]) > 1e-8 ? g.mesh.scale.y / base.scale[1] : 1,
+                        Math.abs(base.scale[2]) > 1e-8 ? g.mesh.scale.z / base.scale[2] : 1
+                    ];
+
+                    const hasPos = Math.abs(dPos[0]) > 1e-6 || Math.abs(dPos[1]) > 1e-6 || Math.abs(dPos[2]) > 1e-6;
+                    const hasRot = Math.abs(dRot[0]) > 1e-6 || Math.abs(dRot[1]) > 1e-6 || Math.abs(dRot[2]) > 1e-6;
+                    const hasScale = Math.abs(dScale[0] - 1) > 1e-6 || Math.abs(dScale[1] - 1) > 1e-6 || Math.abs(dScale[2] - 1) > 1e-6;
+
+                    if (hasPos || hasRot || hasScale) {
+                        deltas.push({ group: g, dPos, dRot, dScale });
+                        affectedGroupSet.add(g);
+                    }
+                }
+                frameDeltas[fi] = deltas;
+            }
+
+            if (fi % 5 === 0) await delay(0);
+        }
+
+        return {
+            frameCount: maxFrameIndex + 1,
+            frameDeltas,
+            affectedGroups: [...affectedGroupSet]
+        };
+    }
+
+    async function bakeBlendedTransformationsForFrame(rootGroup, exportCubes, blendLayerSamples, supportLefthand) {
+        const rhByCombo = {};
+        const lhByCombo = supportLefthand ? {} : null;
+        if (!rootGroup || !rootGroup.mesh || !Array.isArray(blendLayerSamples) || blendLayerSamples.length === 0) {
+            return { rhByCombo, lhByCombo };
+        }
+
+        const unionGroupSet = new Set();
+        for (const layer of blendLayerSamples) {
+            for (const g of (layer.affectedGroups || [])) {
+                if (g && g.mesh) unionGroupSet.add(g);
+            }
+        }
+        const savedStates = [...unionGroupSet].map(g => ({
+            group: g,
+            pos: g.mesh.position.clone(),
+            rot: g.mesh.rotation.clone(),
+            scale: g.mesh.scale.clone()
+        }));
+
+        const restoreSaved = () => {
+            for (const st of savedStates) {
+                st.group.mesh.position.copy(st.pos);
+                st.group.mesh.rotation.copy(st.rot);
+                st.group.mesh.scale.copy(st.scale);
+            }
+        };
+
+        // 全ブレンドフレーム組み合わせを生成（全て0のメイン単体ケースは除外）
+        const combos = [];
+        const currentCombo = new Array(blendLayerSamples.length).fill(0);
+        const buildCombos = (layerIdx) => {
+            if (layerIdx >= blendLayerSamples.length) {
+                if (currentCombo.some(v => v > 0)) {
+                    combos.push(currentCombo.slice());
+                }
+                return;
+            }
+            const fc = blendLayerSamples[layerIdx].frameCount || 0;
+            for (let bf = 0; bf < fc; bf++) {
+                currentCombo[layerIdx] = bf;
+                buildCombos(layerIdx + 1);
+            }
+        };
+        buildCombos(0);
+
+        try {
+            for (let ci = 0; ci < combos.length; ci++) {
+                const combo = combos[ci];
+                restoreSaved();
+
+                for (let li = 0; li < combo.length; li++) {
+                    const bf = combo[li];
+                    if (bf === 0) continue;
+                    const deltas = blendLayerSamples[li].frameDeltas?.[bf];
+                    if (!deltas) continue;
+                    for (const delta of deltas) {
+                        const mesh = delta.group?.mesh;
+                        if (!mesh) continue;
+                        mesh.position.x += delta.dPos[0];
+                        mesh.position.y += delta.dPos[1];
+                        mesh.position.z += delta.dPos[2];
+                        mesh.rotation.x += delta.dRot[0];
+                        mesh.rotation.y += delta.dRot[1];
+                        mesh.rotation.z += delta.dRot[2];
+                        mesh.scale.x *= delta.dScale[0];
+                        mesh.scale.y *= delta.dScale[1];
+                        mesh.scale.z *= delta.dScale[2];
+                    }
+                }
+
+                rootGroup.mesh.updateMatrixWorld(true);
+                const comboKey = combo.join(',');
+                rhByCombo[comboKey] = computeCurrentSceneTransformations(exportCubes, 'firstperson_righthand', true);
+                if (supportLefthand) {
+                    lhByCombo[comboKey] = computeCurrentSceneTransformations(exportCubes, 'firstperson_lefthand', true);
+                }
+
+                if (ci % 40 === 39) await delay(0);
+            }
+        } finally {
+            restoreSaved();
+            rootGroup.mesh.updateMatrixWorld(true);
+        }
+
+        return { rhByCombo, lhByCombo };
+    }
+
+    async function bakeAnimation(animation, fps, onFrameBaked = null) {
         const frames = [];
         const duration = animation.length;
         const frameCount = Math.ceil(duration * fps);
@@ -2656,6 +2939,9 @@ void main() {
         for (let i = 0; i <= frameCount; i++) {
             const time = Math.min(i / fps, duration);
             frames.push(bakeFrameWithMeshAPI(animation, time));
+            if (onFrameBaked) {
+                await onFrameBaked(i, time);
+            }
             if (i % 5 === 0) await new Promise(r => setTimeout(r, 1));
         }
 
@@ -4581,37 +4867,6 @@ void main() {
         return out;
     }
 
-    function blendTransAdditive(mainT, blendT, neutralT) {
-        if (!mainT) return null;
-        if (!blendT || !neutralT) return mainT;
-        const r = v => Math.round(v * 10000000) / 10000000;
-
-        const translation = [
-            r(mainT.translation[0] + blendT.translation[0] - neutralT.translation[0]),
-            r(mainT.translation[1] + blendT.translation[1] - neutralT.translation[1]),
-            r(mainT.translation[2] + blendT.translation[2] - neutralT.translation[2])
-        ];
-
-        const mainQ    = new THREE.Quaternion(mainT.left_rotation[0],    mainT.left_rotation[1],    mainT.left_rotation[2],    mainT.left_rotation[3]);
-        const blendQ   = new THREE.Quaternion(blendT.left_rotation[0],   blendT.left_rotation[1],   blendT.left_rotation[2],   blendT.left_rotation[3]);
-        const neutralQ = new THREE.Quaternion(neutralT.left_rotation[0], neutralT.left_rotation[1], neutralT.left_rotation[2], neutralT.left_rotation[3]);
-        const deltaQ   = blendQ.clone().multiply(neutralQ.clone().invert());
-        const resultQ  = deltaQ.clone().multiply(mainQ);
-
-        const scale = [
-            r(neutralT.scale[0] !== 0 ? mainT.scale[0] * blendT.scale[0] / neutralT.scale[0] : mainT.scale[0]),
-            r(neutralT.scale[1] !== 0 ? mainT.scale[1] * blendT.scale[1] / neutralT.scale[1] : mainT.scale[1]),
-            r(neutralT.scale[2] !== 0 ? mainT.scale[2] * blendT.scale[2] / neutralT.scale[2] : mainT.scale[2])
-        ];
-
-        return {
-            translation,
-            left_rotation:  [r(resultQ.x), r(resultQ.y), r(resultQ.z), r(resultQ.w)],
-            right_rotation: [0, 0, 0, 1],
-            scale
-        };
-    }
-
     function computeRigidGroupSetForCubes(cubesData, keyPrefix, transSampleMaps) {
         const repMap = new Map();
         const mergedKeys = new Set();
@@ -4753,47 +5008,21 @@ void main() {
                 }
             }
 
-            const blendLayers = Array.isArray(d.blendLayers) ? d.blendLayers : [];
-            if (blendLayers.length > 0 && Array.isArray(d.frames)) {
-                const addBlendSample = (baseMap, useLH, activeByLayer) => {
-                    if (!baseMap) return;
-                    const merged = {};
-                    for (const tk of Object.keys(baseMap)) {
-                        let t = baseMap[tk];
-                        for (let li = 0; li < blendLayers.length; li++) {
-                            const bf = activeByLayer[li];
-                            if (!bf) continue;
-                            const layer = blendLayers[li];
-                            const bMap = (useLH && layer.frameTransMap_LH) ? layer.frameTransMap_LH : layer.frameTransMap;
-                            const nMap = (useLH && layer.neutralTransMap_LH) ? layer.neutralTransMap_LH : layer.neutralTransMap;
-                            t = blendTransAdditive(t, bMap?.[bf]?.[tk] || null, nMap?.[tk] || null);
-                        }
-                        if (t) merged[tk] = t;
+            if (d.blendedTransMap) {
+                for (const fiStr of Object.keys(d.blendedTransMap)) {
+                    const comboMap = d.blendedTransMap[fiStr];
+                    if (!comboMap) continue;
+                    for (const comboKey of Object.keys(comboMap)) {
+                        if (comboMap[comboKey]) transSampleMaps.push(comboMap[comboKey]);
                     }
-                    transSampleMaps.push(merged);
-                };
-
-                for (let fi = 0; fi < d.frames.length; fi++) {
-                    const rhBase = d.frameTransformationsMap?.[fi];
-                    const lhBase = (supportLefthand && d.frameTransformationsMap_LH) ? d.frameTransformationsMap_LH[fi] : null;
-                    for (let li = 0; li < blendLayers.length; li++) {
-                        const fc = blendLayers[li].frameCount || 0;
-                        for (let bf = 1; bf < fc; bf++) {
-                            const arr = new Array(blendLayers.length).fill(0);
-                            arr[li] = bf;
-                            addBlendSample(rhBase, false, arr);
-                            if (lhBase) addBlendSample(lhBase, true, arr);
-                        }
-                    }
-                    if (blendLayers.length > 1) {
-                        const ones = blendLayers.map(l => (l.frameCount > 1 ? 1 : 0));
-                        const lasts = blendLayers.map(l => (l.frameCount > 1 ? l.frameCount - 1 : 0));
-                        addBlendSample(rhBase, false, ones);
-                        addBlendSample(rhBase, false, lasts);
-                        if (lhBase) {
-                            addBlendSample(lhBase, true, ones);
-                            addBlendSample(lhBase, true, lasts);
-                        }
+                }
+            }
+            if (supportLefthand && d.blendedTransMap_LH) {
+                for (const fiStr of Object.keys(d.blendedTransMap_LH)) {
+                    const comboMap = d.blendedTransMap_LH[fiStr];
+                    if (!comboMap) continue;
+                    for (const comboKey of Object.keys(comboMap)) {
+                        if (comboMap[comboKey]) transSampleMaps.push(comboMap[comboKey]);
                     }
                 }
             }
@@ -4982,10 +5211,12 @@ void main() {
      * @param {Array} frames - ベイクされたフレームデータ
      * @param {Array} slots - アタッチメントスロット（順序がindexに対応）
      * @param {object} idleFrame0 - idleアニメーションのフレーム0（fallback用）
-     * @param {Array} blendLayers - ブレンドレイヤー情報の配列 [{config, frameCount, frameTransMap, neutralTransMap, frameTransMap_LH, neutralTransMap_LH}]
+     * @param {Array} blendLayers - ブレンドレイヤー情報の配列 [{config, frameCount}]
      * @param {Object} leftHandOptions - 左利き対応オプション { supportLefthand, frameTransformationsMap_LH, frameTransformationsMap_3P_LH }
+     * @param {Object|null} rigidMergePlan - 剛体統合プラン
+     * @param {Object|null} blendedTransMaps - ボーンオーバーレイ方式のブレンド済み変換マップ { rh, lh }
      */
-    async function generateItemDefinitionJson(namespace, modelPathPrefix, itemId, animationId, frames, slots, idleFrame0, frameTransformationsMap, pathMapping, frames3P = null, frameTransformationsMap_3P = null, blendLayers = [], leftHandOptions = {}, rigidMergePlan = null) {
+    async function generateItemDefinitionJson(namespace, modelPathPrefix, itemId, animationId, frames, slots, idleFrame0, frameTransformationsMap, pathMapping, frames3P = null, frameTransformationsMap_3P = null, blendLayers = [], leftHandOptions = {}, rigidMergePlan = null, blendedTransMaps = null) {
         // モデルパスのベース（base/なし、短縮パス使用）
         const baseModelPath = `${namespace}:${modelPathPrefix}/${itemId}`;
         const idleBasePath = baseModelPath;
@@ -5196,24 +5427,24 @@ void main() {
             : !!projectSettings.support_lefthand;
         const frameTransformationsMap_LH = leftHandOptions?.frameTransformationsMap_LH || null;
         const frameTransformationsMap_3P_LH = leftHandOptions?.frameTransformationsMap_3P_LH || null;
+        const blendedTransMap = blendedTransMaps?.rh || null;
+        const blendedTransMap_LH = blendedTransMaps?.lh || null;
 
         // ブレンドレイヤーを重ねた実効transformationを取得
         function getEffectiveTrans(transKey, mainFrameIdx, blendFramesByLayer, useLeftHand = false) {
             const activeMap = useLeftHand && frameTransformationsMap_LH
                 ? frameTransformationsMap_LH
                 : frameTransformationsMap;
-            let trans = activeMap[mainFrameIdx]?.[transKey] || null;
-            for (let li = 0; li < blendFramesByLayer.length; li++) {
-                const bf = blendFramesByLayer[li];
-                if (bf === 0) continue;
-                const layer   = blendLayers[li];
-                const blendMap = useLeftHand && layer.frameTransMap_LH ? layer.frameTransMap_LH : layer.frameTransMap;
-                const neutralMap = useLeftHand && layer.neutralTransMap_LH ? layer.neutralTransMap_LH : layer.neutralTransMap;
-                const blendT   = blendMap?.[bf]?.[transKey] || null;
-                const neutralT = neutralMap?.[transKey]   || null;
-                trans = blendTransAdditive(trans, blendT, neutralT);
+            const hasActiveBlend = Array.isArray(blendFramesByLayer) && blendFramesByLayer.some(bf => bf > 0);
+            if (hasActiveBlend) {
+                const comboKey = blendFramesByLayer.join(',');
+                const activeBlendMap = useLeftHand && blendedTransMap_LH
+                    ? blendedTransMap_LH
+                    : blendedTransMap;
+                const blended = activeBlendMap?.[mainFrameIdx]?.[comboKey]?.[transKey];
+                if (blended) return blended;
             }
-            return trans;
+            return activeMap[mainFrameIdx]?.[transKey] || null;
         }
 
         // 一つのフレームのコンポジットモデルを構築（ブレンド状態考慮）
@@ -5685,6 +5916,31 @@ void main() {
             // パスマッピングを作成（ディレクトリ名短縮用）
             const pathMapping = createPathMapping(slots);
 
+            // ブレンド用アニメーションのボーンローカル差分を事前サンプリング（ユニーク1回ずつ）
+            const blendDeltaCache = new Map();
+            const uniqueBlendIds = new Set();
+            for (const animName of animationsToExport) {
+                for (const bc of getBlendAnimationsForMain(animName)) {
+                    if (bc?.animation_id) uniqueBlendIds.add(bc.animation_id);
+                }
+            }
+            for (const blendId of uniqueBlendIds) {
+                const blendAnim = Animator.animations.find(a => a.name === blendId);
+                if (!blendAnim) {
+                    console.warn(`[Blend] Animation "${blendId}" not found, skipping.`);
+                    continue;
+                }
+                updatePrepProgress(
+                    t('export.prep.blend_baking', { name: projectSettings.item_id, blend_id: blendId }),
+                    projectSettings.item_id,
+                    0
+                );
+                await delay(5);
+                const sample = await sampleBlendBoneDeltas(blendAnim, projectSettings.fps_constant);
+                blendDeltaCache.set(blendId, sample);
+                console.log(`[Blend] Sampled bone deltas for "${blendId}": ${sample.frameCount} frames, ${sample.affectedGroups.length} bone(s)`);
+            }
+
             const totalAnims = animationsToExport.length;
             let animProcessed = 0;
 
@@ -5706,20 +5962,59 @@ void main() {
 
             console.log(`Exporting animation: ${animName}`);
 
-            // アニメーションをベイク
+            // このアニメーションに適用されるブレンドレイヤーを取得
+            const blendConfigs = getBlendAnimationsForMain(animName);
+            const blendLayerSamples = [];
+            for (const bc of blendConfigs) {
+                const sample = blendDeltaCache.get(bc.animation_id);
+                if (sample) {
+                    blendLayerSamples.push({
+                        config: bc,
+                        frameCount: sample.frameCount,
+                        frameDeltas: sample.frameDeltas,
+                        affectedGroups: sample.affectedGroups
+                    });
+                }
+            }
+            const blendLayers = blendLayerSamples.map(s => ({
+                config: s.config,
+                frameCount: s.frameCount
+            }));
+
+            const supportLefthand = !!projectSettings.support_lefthand;
+            const hasBlends = blendLayerSamples.length > 0;
+            const blendedTransMap = hasBlends ? {} : null;
+            const blendedTransMap_LH = (hasBlends && supportLefthand) ? {} : null;
+            const exportCubes = hasBlends ? collectExportCubes(rootGroup, projectSettings.hand_mode || 'none') : null;
+
+            // アニメーションをベイク（ブレンドがある場合は各フレームのボーン階層上でオーバーレイも同時ベイク）
             updatePrepProgress(
                 t('export.prep.anim_baking', { name: animName }),
                 t('export.prep.anim_count', { current: animProcessed + 1, total: totalAnims }),
                 animProgress
             );
             await delay(5);
-            const frames = await bakeAnimation(animation, projectSettings.fps_constant);
+            const frames = await bakeAnimation(
+                animation,
+                projectSettings.fps_constant,
+                hasBlends ? async (fi) => {
+                    const { rhByCombo, lhByCombo } = await bakeBlendedTransformationsForFrame(
+                        rootGroup,
+                        exportCubes,
+                        blendLayerSamples,
+                        supportLefthand
+                    );
+                    blendedTransMap[fi] = rhByCombo;
+                    if (supportLefthand) {
+                        blendedTransMap_LH[fi] = lhByCombo;
+                    }
+                } : null
+            );
             console.log(`Baked ${frames.length} frames for animation "${animName}"`);
 
             // ========================================
             // Phase 1: 全フレームのtransformationデータを計算
             // ========================================
-            const supportLefthand = !!projectSettings.support_lefthand;
             const frameTransformationsMap = {};  // frameIdx -> { transKey -> transformationObject }
             const frameTransformationsMap_LH = supportLefthand ? {} : null;
 
@@ -5739,50 +6034,6 @@ void main() {
                 if (supportLefthand) {
                     frameTransformationsMap_LH[frameIndex] = computeFrameTransformations(frame, 'firstperson_lefthand', true);
                 }
-            }
-
-            // ========================================
-            // Phase 1.5: アニメーションブレンディングのベイクとtransformation計算
-            // ========================================
-            const blendConfigs = getBlendAnimationsForMain(animName);
-            const blendLayers = [];
-
-            for (const bc of blendConfigs) {
-                updatePrepProgress(
-                    t('export.prep.blend_baking', { name: animName, blend_id: bc.animation_id }),
-                    t('export.prep.anim_count', { current: animProcessed + 1, total: totalAnims }),
-                    animProgress
-                );
-                await delay(5);
-
-                const blendAnim = Animator.animations.find(a => a.name === bc.animation_id);
-                if (!blendAnim) {
-                    console.warn(`[Blend] Animation "${bc.animation_id}" not found, skipping.`);
-                    continue;
-                }
-
-                const blendFrames = await bakeAnimation(blendAnim, projectSettings.fps_constant);
-                console.log(`[Blend] "${bc.animation_id}": ${blendFrames.length} frames`);
-
-                // 各ブレンドフレームのtransformationを計算
-                const blendFrameTransMap = {};
-                const blendFrameTransMap_LH = supportLefthand ? {} : null;
-                for (let fi = 0; fi < blendFrames.length; fi++) {
-                    const bf = blendFrames[fi];
-                    blendFrameTransMap[fi] = computeFrameTransformations(bf, 'firstperson_righthand', true);
-                    if (supportLefthand) {
-                        blendFrameTransMap_LH[fi] = computeFrameTransformations(bf, 'firstperson_lefthand', true);
-                    }
-                }
-
-                blendLayers.push({
-                    config: bc,
-                    frameCount: blendFrames.length,
-                    frameTransMap: blendFrameTransMap,
-                    neutralTransMap: blendFrameTransMap[0] || {},
-                    frameTransMap_LH: blendFrameTransMap_LH,
-                    neutralTransMap_LH: blendFrameTransMap_LH ? (blendFrameTransMap_LH[0] || {}) : null
-                });
             }
 
             // ========================================
@@ -5827,7 +6078,9 @@ void main() {
                 frames3P,
                 frameTransformationsMap_3P,
                 frameTransformationsMap_3P_LH,
-                blendLayers
+                blendLayers,
+                blendedTransMap,
+                blendedTransMap_LH
             });
 
             console.log(`Prepared ${Object.keys(frameTransformationsMap).length} frame transformations for animation "${animName}"`);
@@ -6036,7 +6289,7 @@ void main() {
                 animName, frames, slots,
                 frameTransformationsMap, frameTransformationsMap_LH,
                 frames3P, frameTransformationsMap_3P, frameTransformationsMap_3P_LH,
-                blendLayers
+                blendLayers, blendedTransMap, blendedTransMap_LH
             } = data;
 
             vue.message = t('export.progress.generating_progress', { name: animName, current: phase3Idx + 1, total: totalPhase3 });
@@ -6071,7 +6324,11 @@ void main() {
                     frameTransformationsMap_LH,
                     frameTransformationsMap_3P_LH
                 },
-                rigidMergePlan
+                rigidMergePlan,
+                {
+                    rh: blendedTransMap,
+                    lh: blendedTransMap_LH
+                }
             );
             console.log(`[Phase3][${animName}] generateItemDefinitionJson done. Writing file...`);
 
@@ -6827,24 +7084,24 @@ void main() {
         const panels = isJa ? {
             overview: `
                 <h2 style="margin-top:0;">Toi's Item Animator v2.0.0</h2>
-                <p>Minecraft 26.2 / 26.3 向けに、自由な角度・回転・ブレンド・条件分岐を持つアイテムアニメーションをリソースパックへエクスポートします。</p>
+                <p>Minecraft 26.2 / 26.3 向けに、角度制限なしのアニメーション、ブレンド、条件付き表示に対応したアイテムモデルをリソースパックへ出力します。</p>
                 <h3>必須のモデル構造</h3>
                 <ul>
                     <li>最上位グループ名: <code>root</code></li>
-                    <li>必須アニメーション: <code>idle</code>（3人称OFF時の静止状態およびフォールバック基準として使用）</li>
-                    <li>腕モデル（任意）: <code>root/hand/right_hand</code>, <code>left_hand</code>（メニュー「腕リグを生成」で自動作成可）</li>
+                    <li>必須アニメーション: <code>idle</code>（3人称OFF時の静止ポーズやフォールバック基準として使用）</li>
+                    <li>腕モデル（任意）: <code>root/hand/right_hand</code>、<code>left_hand</code>（メニュー「腕リグを生成」で自動作成できます）</li>
                 </ul>
                 <h3>Minecraft 内での再生方法</h3>
                 <ol>
-                    <li><strong>出力設定</strong> から Item ID / 名前空間 / <code>pack.mcmeta</code> を指定して <strong>出力</strong> を実行します。</li>
-                    <li>アイテムの <code>item_model</code> コンポーネントを <code>名前空間:アイテム定義パス/アイテムID/アニメーション名</code> に設定します（パス空欄時は <code>名前空間:アイテムID/アニメーション名</code>）。</li>
-                    <li><code>custom_model_data.floats[0]</code> にフレーム番号（0, 1, 2...）を連続して指定するとアニメーションが再生されます。</li>
+                    <li><strong>出力設定</strong> から Item ID / 名前空間 / <code>pack.mcmeta</code> を設定し、<strong>出力</strong> を実行します。</li>
+                    <li>アイテムの <code>item_model</code> コンポーネントを <code>名前空間:アイテム定義パス/アイテムID/アニメーション名</code> に設定します（アイテム定義パスが空欄のときは <code>名前空間:アイテムID/アニメーション名</code>）。</li>
+                    <li><code>custom_model_data.floats[0]</code> にフレーム番号（0, 1, 2...）を順番に指定するとアニメーションが再生されます。</li>
                 </ol>
                 <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">/give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={floats:[0]}]</pre>
             `,
             conditions: `
                 <h2 style="margin-top:0;">グループ名 表示条件式</h2>
-                <p>グループ名の末尾に <code>[条件式]</code> を付けると、Minecraft の <code>custom_model_data</code> に応じて配下パーツの表示／非表示を動的に切り替えられます。</p>
+                <p>グループ名の後ろに <code>[条件式]</code> を付けると、Minecraft の <code>custom_model_data</code> の値に応じてパーツの表示／非表示を切り替えられます。</p>
                 <h3>1. floats / strings / flags 条件</h3>
                 <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">floats.インデックス=値        → 完全一致（例: blade[floats.2=1]）
 floats.インデックス=最小..最大  → 範囲指定（例: blade[floats.2=1..5]）
@@ -6852,67 +7109,67 @@ floats.インデックス=最小..     → 最小以上（例: blade[floats.2=3.
 floats.インデックス=..最大     → 最大以下（例: blade[floats.2=..2]）
 strings.インデックス=文字列    → 文字列一致（例: aura[strings.1=fire]）
 flags.インデックス            → フラグON時表示（例: glow[flags.0]）</pre>
-                <h3>2. 否定・AND・OR・ネスト</h3>
+                <h3>2. 否定・AND・OR・組み合わせ</h3>
                 <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">否定 (!):          part[!floats.2=0] / part[!strings.1=none] / part[!flags.0]
 AND (, 区切り):    part[floats.2=1..3, flags.0]
 OR ([[ ][ ]]):     part[[strings.1=fire][strings.1=ice]]
-ブロック否定 (![]): part[![floats.2=1, flags.0]]</pre>
-                <p style="font-size:11px;color:var(--color-subtle_text);">※ <code>[bezier.start.*]</code> / <code>[bezier.end.*]</code> / <code>[bezier.handle.*]</code> / <code>[bezier.curve=*]</code> は Bezier IK 用予約名として条件式チェックから自動除外されます。</p>
+グループ否定 (![]): part[![floats.2=1, flags.0]]</pre>
+                <p style="font-size:11px;color:var(--color-subtle_text);">※ <code>[bezier.start.*]</code> / <code>[bezier.end.*]</code> / <code>[bezier.handle.*]</code> / <code>[bezier.curve=*]</code> は Bezier IK 用のタグなので条件式エラーにはなりません。</p>
             `,
             features: `
-                <h2 style="margin-top:0;">主な機能と自動軽量化</h2>
-                <h3>自動軽量化（MC 26.2 / 26.3 対応）</h3>
+                <h2 style="margin-top:0;">機能・軽量化</h2>
+                <h3>自動軽量化（MC 26.2 / 26.3）</h3>
                 <ul>
-                    <li><strong>静的剛体統合</strong>: 1人称（右手・左手）・3人称・ブレンド・GUI等すべてを通して同じ動きをするパーツ群を 1 つのモデルファイルへ自動統合します（通常キューブ腕にも対応）。</li>
-                    <li><strong>アイテム定義最適化</strong>: 4×4 行列 <code>transformation</code>・<code>minecraft:</code> 名前空間省略・重複フレーム枝刈り・分岐ホイスティングにより JSON サイズを大幅削減します。</li>
+                    <li><strong>モデルの自動まとめ</strong>: 一緒に動くパーツを自動で 1 つのモデルファイルにまとめ、出力ファイル数を減らします（通常キューブ腕にも対応）。</li>
+                    <li><strong>JSON の軽量化</strong>: 変化のないフレームや重複する記述を自動で整理・省略し、アイテム定義ファイルのサイズを抑えます。</li>
                 </ul>
-                <h3>表現・エクスポート機能</h3>
+                <h3>主な機能</h3>
                 <ul>
-                    <li><strong>腕モデル出力</strong>: 「なし」/「通常のキューブモデル」/「バニラシェーダー腕（26.3専用・プレイヤーのスキン腕を表示）」を選択できます。「既存シェーダーを上書き」OFF時は既存シェーダーを保護します。</li>
-                    <li><strong>3人称再生 &amp; 左利き対応</strong>: アニメーションごとに3人称アニメーション出力を切り替えられます。左利き対応をONにすると左手 Display 設定を継承した専用ケースを出力します。</li>
-                    <li><strong>アニメーションブレンディング</strong>: <code>custom_model_data.floats</code> の任意インデックスで別アニメーションを加算合成できます。</li>
-                    <li><strong>安全機能</strong>: プロジェクト保存時のキーフレーム消失検知アラート、メニュー「出力結果を確認」での最終エクスポート履歴参照を備えています。</li>
+                    <li><strong>腕モデルの出力</strong>: 「なし」「通常のキューブモデル」「バニラシェーダー腕（26.3専用・プレイヤーのスキンを表示）」から選べます。「既存シェーダーを上書き」を OFF にしておけば、既存のシェーダーファイルを消さずに残せます。</li>
+                    <li><strong>3人称再生・左利き対応</strong>: アニメーションごとに 3人称での再生を ON/OFF できます。左利き対応を ON にすると、左手用の Display 設定を使った出力に切り替わります。</li>
+                    <li><strong>アニメーションブレンディング</strong>: <code>custom_model_data.floats</code> の別インデックスを使って、別のアニメーションを重ねて再生できます。</li>
+                    <li><strong>保存時の警告・出力履歴</strong>: キーフレームが空のアニメーションがある状態で保存すると警告を出します。メニューの「出力結果を確認」から、直前のエクスポート結果（フレーム数）も見返せます。</li>
                 </ul>
             `,
             bezier: `
                 <h2 style="margin-top:0;">ベジェ曲線 IK（Bezier Curve IK）</h2>
-                <p>指定したベジェ曲線の軌道に沿って鎖・コード・マントなどの連続パーツを自動配置し、アニメーションのキーフレームとしてベイクします。</p>
+                <p>指定したベジェ曲線の軌道に沿って鎖・コード・マントなどの連続したパーツを並べ、キーフレームとしてベイクします。</p>
                 <h3>グループ構成と手順</h3>
                 <ol>
-                    <li><code>[bezier.start.ID]</code> グループを作成し、曲線の始点にキーフレームを打ちます（同じIDに1つ）。</li>
-                    <li><code>[bezier.end.ID]</code> グループを作成し、曲線の終点にキーフレームを打ちます（同じIDに1つ）。</li>
+                    <li><code>[bezier.start.ID]</code> グループを作成し、曲線の始点でキーフレームを打ちます（同じIDにつき1つ）。</li>
+                    <li><code>[bezier.end.ID]</code> グループを作成し、曲線の終点でキーフレームを打ちます（同じIDにつき1つ）。</li>
                     <li>必要に応じて <code>[bezier.handle.ID]</code> グループで制御点を作成します（複数可）。</li>
-                    <li><code>[bezier.curve=ID]</code> グループを作成し、曲線に沿わせたい関節グループ群を子として並べます。</li>
+                    <li><code>[bezier.curve=ID]</code> グループを作成し、曲線に沿わせたい関節グループを順番に中に入れます。</li>
                     <li>アニメーションを選択した状態でメニューの <strong>Bake Bezier Curve</strong> を実行します（やり直す場合は <strong>Clear Bezier Curve</strong>）。</li>
                 </ol>
                 <h3>綺麗に繋げるコツと仕様</h3>
                 <ul>
-                    <li><strong>一直線配置</strong>: Edit画面の初期状態ではパーツを一列（軸方向）に並べ、各関節グループのピボットを次のパーツとの接続点に置いてください。</li>
-                    <li><strong>自動たるみ／間隔調整</strong>: 始点〜終点が全長より短いときはハンドル側へ自然にたるみ、長いときは引き伸ばさず等間隔で配置されます。</li>
-                    <li><strong>エクスポート自動除外</strong>: <code>start / end / handle</code> 配下の目印キューブはモデル出力時に自動的に除外されます。</li>
+                    <li><strong>パーツを一直線に並べる</strong>: Edit画面の初期状態ではパーツを一列に並べ、各関節グループのピボットを次のパーツとの繋ぎ目に置いてください。</li>
+                    <li><strong>たるみ・隙間の調整</strong>: 始点〜終点がパーツの合計長より短いときはハンドル側へ自然に曲がり、届かないほど離れているときは引き伸ばさず等間隔で並びます。</li>
+                    <li><strong>補助キューブの除外</strong>: <code>start / end / handle</code> 内の補助用キューブは、エクスポート時には自動で除外されます。</li>
                 </ul>
             `
         } : {
             overview: `
-                <h2 style="margin-top:0;">Toi's Item Animator v2.0.0</h2>
-                <p>Exports custom item models with free-angle frame animations, blending, and visibility conditions to Minecraft 26.2 / 26.3 resource packs.</p>
+                <h2 style="margin-top:0;">Overview — Toi's Item Animator v2.0.0</h2>
+                <p>Exports custom item models with free-angle animations, blending, and conditional visibility to Minecraft 26.2 / 26.3 resource packs.</p>
                 <h3>Required Model Structure</h3>
                 <ul>
                     <li>Top-level group: <code>root</code></li>
-                    <li>Required animation: <code>idle</code> (also used for fallback and non-animated 3rd-person pose)</li>
-                    <li>Arm rig (optional): <code>root/hand/right_hand</code>, <code>left_hand</code> (can be created via "Generate Arm Rig")</li>
+                    <li>Required animation: <code>idle</code> (used as fallback and static pose when 3rd-person playback is OFF)</li>
+                    <li>Arm rig (optional): <code>root/hand/right_hand</code>, <code>left_hand</code> (can be generated via "Generate Arm Rig")</li>
                 </ul>
                 <h3>Playing Animations In-Game</h3>
                 <ol>
-                    <li>Configure Item ID, Namespace, and <code>pack.mcmeta</code> in <strong>Export Settings</strong>, then run <strong>Export</strong>.</li>
-                    <li>Set the item's <code>item_model</code> component to <code>namespace:item_path/item_id/anim_name</code> (or <code>namespace:item_id/anim_name</code> if Item Definition Path is blank).</li>
-                    <li>Continuously update <code>custom_model_data.floats[0]</code> with frame indices (0, 1, 2...) to animate.</li>
+                    <li>Set Item ID, Namespace, and <code>pack.mcmeta</code> in <strong>Export Settings</strong>, then run <strong>Export</strong>.</li>
+                    <li>Set the item's <code>item_model</code> component to <code>namespace:item_path/item_id/anim_name</code> (or <code>namespace:item_id/anim_name</code> if Item Definition Path is empty).</li>
+                    <li>Update <code>custom_model_data.floats[0]</code> with frame numbers (0, 1, 2...) in sequence to play the animation.</li>
                 </ol>
                 <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">/give @s stick[item_model="myproject:weapon/my_sword/swing",custom_model_data={floats:[0]}]</pre>
             `,
             conditions: `
                 <h2 style="margin-top:0;">Group Visibility Conditions</h2>
-                <p>Append <code>[condition]</code> to any group name under <code>root</code> to dynamically toggle its cubes based on <code>custom_model_data</code>.</p>
+                <p>Append <code>[condition]</code> to any group name under <code>root</code> to toggle its visibility based on <code>custom_model_data</code> values.</p>
                 <h3>1. floats / strings / flags</h3>
                 <pre style="background:var(--color-back);padding:10px;border-radius:4px;overflow-x:auto;border:1px solid var(--color-border);">floats.index=value       → Exact match (e.g. blade[floats.2=1])
 floats.index=min..max    → Inclusive range (e.g. blade[floats.2=1..5])
@@ -6925,39 +7182,39 @@ flags.index              → Boolean flag true (e.g. glow[flags.0])</pre>
 AND (comma):        part[floats.2=1..3, flags.0]
 OR ([[ ][ ]]):      part[[strings.1=fire][strings.1=ice]]
 Block negation (![]): part[![floats.2=1, flags.0]]</pre>
-                <p style="font-size:11px;color:var(--color-subtle_text);">Note: <code>[bezier.start.*]</code>, <code>[bezier.end.*]</code>, <code>[bezier.handle.*]</code>, and <code>[bezier.curve=*]</code> are reserved for Bezier IK and skipped by the condition parser.</p>
+                <p style="font-size:11px;color:var(--color-subtle_text);">Note: <code>[bezier.start.*]</code>, <code>[bezier.end.*]</code>, <code>[bezier.handle.*]</code>, and <code>[bezier.curve=*]</code> are reserved for Bezier IK and skipped by condition validation.</p>
             `,
             features: `
                 <h2 style="margin-top:0;">Features &amp; Automatic Optimization</h2>
                 <h3>Resource Pack Optimization (MC 26.2 / 26.3)</h3>
                 <ul>
-                    <li><strong>Rigid-Body Model Merging</strong>: Automatically merges cubes that move rigidly together across all animations, 1P/3P, offhand, blends, and GUI contexts into a single model file (works for cube hand models too).</li>
-                    <li><strong>Definition Tree Compression</strong>: Converts transforms to 4x4 row-major matrices, strips <code>minecraft:</code> prefixes, deduplicates identical frames, and hoists shared branches.</li>
+                    <li><strong>Automatic Model Merging</strong>: Parts that move together are automatically combined into a single model file to reduce total output files (works with standard cube arm models as well).</li>
+                    <li><strong>JSON Size Optimization</strong>: Unchanged frames and redundant entries are automatically simplified or omitted to keep item definition files compact.</li>
                 </ul>
-                <h3>Animation &amp; Workflow Features</h3>
+                <h3>Main Features</h3>
                 <ul>
-                    <li><strong>Arm Modes</strong>: Choose None, Standard Cube Model, or Vanilla Hand Shader (26.3 only, renders player skin arms). Disable "Overwrite Existing Shaders" to protect custom shaders.</li>
-                    <li><strong>3rd-Person &amp; Offhand</strong>: Toggle 3rd-person playback per animation and enable dedicated left-hand cases inheriting left-hand Display settings.</li>
-                    <li><strong>Additive Blending</strong>: Blend secondary animations additively using extra <code>custom_model_data.floats</code> indices.</li>
-                    <li><strong>Safety Tools</strong>: Missing-keyframe check on project save and "View Export Results" summary history.</li>
+                    <li><strong>Arm Model Export</strong>: Choose None, Standard Cube Model, or Vanilla Hand Shader (26.3 only, renders the player's own skin). Turn off "Overwrite Existing Shaders" to keep existing shader files untouched.</li>
+                    <li><strong>3rd-Person &amp; Offhand Support</strong>: Toggle 3rd-person playback per animation, and enable separate left-hand outputs using left-hand Display settings.</li>
+                    <li><strong>Animation Blending</strong>: Layer extra animations over main animations using separate <code>custom_model_data.floats</code> indices.</li>
+                    <li><strong>Save Warnings &amp; Export History</strong>: Warns when saving a project with empty animations, and lets you review frame counts from the last export via "View Export Results".</li>
                 </ul>
             `,
             bezier: `
                 <h2 style="margin-top:0;">Bezier Curve IK</h2>
-                <p>Automatically positions a chain of parts (chains, cables, capes, etc.) along a Bezier curve and bakes them into animation keyframes.</p>
+                <p>Automatically arranges connected parts (such as chains, cables, or capes) along a Bezier curve and bakes them into keyframes.</p>
                 <h3>Setup &amp; Usage</h3>
                 <ol>
                     <li>Create one <code>[bezier.start.ID]</code> group and animate the curve start point.</li>
                     <li>Create one <code>[bezier.end.ID]</code> group and animate the curve end point.</li>
-                    <li>Optionally create one or more <code>[bezier.handle.ID]</code> control point groups.</li>
-                    <li>Create a <code>[bezier.curve=ID]</code> group containing the segment groups in outliner order.</li>
-                    <li>Select your target animation and run <strong>Bake Bezier Curve</strong> (or <strong>Clear Bezier Curve</strong> to reset).</li>
+                    <li>Optionally create one or more <code>[bezier.handle.ID]</code> groups as control points.</li>
+                    <li>Create a <code>[bezier.curve=ID]</code> group and place the joint subgroups inside in outliner order.</li>
+                    <li>Select the target animation and run <strong>Bake Bezier Curve</strong> (or <strong>Clear Bezier Curve</strong> to reset).</li>
                 </ol>
-                <h3>Best Practices &amp; Behavior</h3>
+                <h3>Tips &amp; Behavior</h3>
                 <ul>
-                    <li><strong>Linear Rest Pose</strong>: Align chain parts in a straight line with each segment pivot placed at the joint connecting to the next segment.</li>
-                    <li><strong>Auto Slack / Spacing</strong>: Shorter spans naturally bend toward handles without squashing; longer spans space segments evenly without stretching.</li>
-                    <li><strong>Helper Exclusion</strong>: Cubes inside <code>start / end / handle</code> groups are automatically excluded from model exports.</li>
+                    <li><strong>Align Parts in a Row</strong>: Place segments in a straight line in Edit mode, with each subgroup's pivot positioned at the joint connecting to the next segment.</li>
+                    <li><strong>Automatic Slack &amp; Spacing</strong>: When endpoints are closer than total chain length, segments bend naturally toward handles; when farther apart, they space evenly without stretching.</li>
+                    <li><strong>Guide Cubes Excluded</strong>: Cubes inside <code>start / end / handle</code> groups are automatically excluded on export.</li>
                 </ul>
             `
         };
